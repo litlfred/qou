@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T12:08:51Z",
- "generatedBy": "preview-index.yml run 53294929693",
+ "generatedAt": "2027-01-02T12:11:57Z",
+ "generatedBy": "preview-index.yml run 53295418899",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,13 +60,52 @@
  },
  "prs": [
   {
+   "number": 22857,
+   "title": "Two charged bodies, and gears that line up",
+   "stage": "draft",
+   "labels": [],
+   "head": "aedbd7d0352425634965c1bf5f1304f9f1761377",
+   "branch": "claude/two-bodies-and-gears-2027-01-02",
+   "updatedAt": "2027-01-02T12:11:33Z",
+   "createdAt": "2027-01-02T11:53:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22862,
+   "title": "The strength of the line from matter: duality and loops (research note and Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "14f49d6d441d1779f5e9ac2531ebe1051c2f97c2",
+   "branch": "claude/induced-line-strength-2027-01-02",
+   "updatedAt": "2027-01-02T12:10:52Z",
+   "createdAt": "2027-01-02T12:10:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "26d82cfaf6028e19a31b22d4764b2ceaf73ce39f",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T12:10:32Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22842,
    "title": "Nuclear: droplet terms and the beta-decay angle are choices; two propositions with Lean",
    "stage": "ready",
    "labels": [],
    "head": "0671011419c9f77ecdb65e34e838eed8f9def1dc",
    "branch": "claude/droplet-eigenphase-2027-01-02",
-   "updatedAt": "2027-01-02T12:08:30Z",
+   "updatedAt": "2027-01-02T12:09:13Z",
    "createdAt": "2027-01-02T11:29:13Z",
    "author": "litlfred",
    "thread": {
@@ -75,16 +114,19 @@
    }
   },
   {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "number": 22858,
+   "title": "Notes: the size of a unit of charge, and whether matter can supply it",
    "stage": "draft",
    "labels": [],
-   "head": "390fa2af66abdac409bc34cf604845f73098494d",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T12:08:22Z",
-   "createdAt": "2027-01-02T10:17:27Z",
+   "head": "beae3821d0c8e0c002b6f51633518087201168f9",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T12:09:09Z",
+   "createdAt": "2027-01-02T11:58:39Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
   },
   {
    "number": 22823,
@@ -102,33 +144,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
    }
-  },
-  {
-   "number": 22852,
-   "title": "Refute and restate conj:q-redei-triple-symbol with linking-corrected tangles",
-   "stage": "ready",
-   "labels": [],
-   "head": "89965f7644dcb07465a33fc0982b33821cf90d25",
-   "branch": "claude/q-redei-linking-2027-01-02",
-   "updatedAt": "2027-01-02T12:07:35Z",
-   "createdAt": "2027-01-02T11:39:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
-   "number": 22855,
-   "title": "The electron is counted on V, and only the shift of q costs",
-   "stage": "ready",
-   "labels": [],
-   "head": "e3c569e69a3406a6a7f675759ac708bd240cfd1e",
-   "branch": "claude/electron-on-v-observation-cost-2027-01-02",
-   "updatedAt": "2027-01-02T12:07:13Z",
-   "createdAt": "2027-01-02T11:49:40Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22861,
@@ -153,36 +168,6 @@
    "createdAt": "2027-01-02T12:05:56Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22858,
-   "title": "Notes: the size of a unit of charge, the two-gear sum, and a coupling induced by matter",
-   "stage": "draft",
-   "labels": [],
-   "head": "0285318992f0b748e7451c8ac63afe8b06c3b218",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T12:05:44Z",
-   "createdAt": "2027-01-02T11:58:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22857,
-   "title": "Two charged bodies, and gears that line up",
-   "stage": "draft",
-   "labels": [],
-   "head": "cefe71aeb4294468580ecaf145ed4f1b9c810b48",
-   "branch": "claude/two-bodies-and-gears-2027-01-02",
-   "updatedAt": "2027-01-02T12:00:22Z",
-   "createdAt": "2027-01-02T11:53:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
   },
   {
    "number": 22853,
