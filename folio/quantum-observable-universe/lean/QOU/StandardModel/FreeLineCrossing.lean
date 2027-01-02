@@ -119,4 +119,47 @@ theorem no_function_of_q (hK : IsField K) (s : Kˣ) (hs : ∀ m : ℕ, 0 < m →
   obtain ⟨D, hO, -, i, j, g, M, -, -, q2, q3, hL, -, hA⟩ := exists_standardModel_line hK s u hs hu (k := 1) one_ne_zero
   exact ⟨D, i, j, g, M, u, hO, q2, q3, hL, hf, by simpa using hA⟩
 
+/-- **One scale for the crossings of the charged strands.** With `q = s ^ 6` the trivial volumes give `V` the scale `s ^ (-3)` and `W` the scale
+`s ^ (-2)`. The charged strands `V ⊗ L^(3k)` and `W ⊗ L^(-2k)` have the scales `s ^ (-3) u ^ (9 k²)` and `s ^ (-2) u ^ (4 k²)`, and cross each other
+by `u ^ (-6 k²)`. All three are equal exactly if `s = u ^ (5 k²)`, and then `q = u ^ (30 k²)`. -/
+theorem one_scale_iff {G : Type*} [CommGroup G] (s u : G) (k : ℤ) :
+    (s ^ (-3 : ℤ) * u ^ (9 * k ^ 2) = u ^ (-6 * k ^ 2) ∧ s ^ (-2 : ℤ) * u ^ (4 * k ^ 2) = u ^ (-6 * k ^ 2)) ↔
+      s = u ^ (5 * k ^ 2) := by
+  constructor
+  · rintro ⟨h1, h2⟩
+    have e : s = (s ^ (-2 : ℤ) * u ^ (4 * k ^ 2)) * (s ^ (-3 : ℤ) * u ^ (9 * k ^ 2))⁻¹ * u ^ (5 * k ^ 2) := by
+      rw [mul_inv, ← zpow_neg, ← zpow_neg]
+      have h3 : s ^ (-2 : ℤ) * u ^ (4 * k ^ 2) * (s ^ (-(-3) : ℤ) * u ^ (-(9 * k ^ 2))) * u ^ (5 * k ^ 2) =
+          (s ^ (-2 : ℤ) * s ^ (-(-3) : ℤ)) * (u ^ (4 * k ^ 2) * u ^ (-(9 * k ^ 2)) * u ^ (5 * k ^ 2)) := by
+        simp only [mul_assoc, mul_left_comm, mul_comm]
+      rw [h3, ← zpow_add, ← zpow_add, ← zpow_add]
+      have h4 : 4 * k ^ 2 + -(9 * k ^ 2) + 5 * k ^ 2 = 0 := by ring
+      rw [h4, zpow_zero, mul_one]
+      norm_num
+    rw [h1, h2, mul_inv_cancel, one_mul] at e
+    exact e
+  · rintro rfl
+    constructor <;> rw [← zpow_mul, ← zpow_add] <;> congr 1 <;> ring
+
+/-- **Such a model exists**, for every unit `u` of a field that is not a root of unity and every `k ≠ 0`: the line crosses itself by `u`, both
+strands have `q = u ^ (30 k²)`, and the three scales of `one_scale_iff` agree. -/
+theorem exists_standardModel_one_scale (hK : IsField K) (u : Kˣ) (hu : ∀ m : ℕ, 0 < m → (u : K) ^ m ≠ 1) {k : ℤ}
+    (hk : k ≠ 0) :
+    ∃ (D : UniverseDatum K) (i j : Fin D.n) (g : D.G) (M : Position → D.Cat), Observability D.model ∧
+      (D.strand i).q = u ^ (30 * k ^ 2) ∧ (D.strand j).q = u ^ (30 * k ^ 2) ∧ (β_ (D.line g) (D.line g)).hom = (u : K) • 𝟙 _ ∧
+      Axioms (D.strand i).antiScalar (D.strand j).antiScalar (D.line g) (D.line g⁻¹) (D.Y i) (D.Y' i) (D.Y j) (D.Y' j)
+        (-2 * k) (3 * k) 3 (fun _ => M) := by
+  have hn : 0 < 5 * k.natAbs ^ 2 := by have := Int.natAbs_pos.2 hk; positivity
+  have hs : ∀ m : ℕ, 0 < m → ((u ^ (5 * k.natAbs ^ 2) : Kˣ) : K) ^ m ≠ 1 := fun m hm => by
+    rw [Units.val_pow_eq_pow_val, ← pow_mul]
+    exact hu _ (Nat.mul_pos hn hm)
+  have e : (u ^ (5 * k.natAbs ^ 2)) ^ 6 = u ^ (30 * k ^ 2) := by
+    rw [← pow_mul, ← zpow_natCast]
+    congr 1
+    push_cast
+    rw [sq_abs]
+    ring
+  obtain ⟨D, hO, -, i, j, g, M, -, -, q2, q3, hL, -, hA⟩ := exists_standardModel_line hK (u ^ (5 * k.natAbs ^ 2)) u hs hu hk
+  exact ⟨D, i, j, g, M, hO, q2.trans e, q3.trans e, hL, hA⟩
+
 end QOU.StandardModel

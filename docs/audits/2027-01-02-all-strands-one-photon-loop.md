@@ -121,6 +121,44 @@ That a crossing is an exchange to first order, and that the vacuum has the charg
 quotient only if the charge of the vacuum goes around everything trivially, and this forces `p = 1`, where `p` is the crossing factor of
 `T`, and `c³ = 1` for that of `Y` (Lean, `no_charge_quotient`). Both are excluded by S0. So rule C is first order only.
 
+## States of one object
+
+The curl fails for a reason that holds for any strands.
+
+- **General lemma.** Let `g` be an automorphism of the states of an object that commutes with every process of the object. A rule that reads a
+  state through a process, with a functional that `g` does not change, gives `x` and `g x` the same number (Lean, `same_reading`).
+- **If the processes are numbers**, as for an elementary strand, one number serves all states and no symmetry is needed (Lean, `one_number`).
+- **A chosen state `h` separates.** On two letters the volume `vol(h, x)` is zero only on the multiples of `h` (Lean, `direction_separates`). This is
+  the `det(h, x)` of the general rule. So the Higgs datum is what tells the neutrino from the electron, up from down, and, in a doublet of
+  nucleons, proton from neutron.
+- **What the lemma does not say.** It does not exclude rules that add a choice, and it does not say that the choice must be the Higgs. Any chosen direction
+  does the same work.
+
+## The common factor: two free data, and what would leave one
+
+In rule C let `a` and `b` be the exchanges of weight and line charge, and `(a + b) e = a b`.
+
+- **They are two.** One is the scale of the action: multiplying `a` and `b` by `t` multiplies `e` by `t` (Lean, `factor_scales`). The other is the ratio
+  of `a` to `b`, which the crossing `u` of the line carries: with `a` kept, `e` still takes every value with `a - e` a unit (Lean, `factor_free`).
+  Fixing one leaves the other. The normalisation of the action alone therefore does not fix the factor.
+- **One trace leaves one.** *Premise: one action with one scale `f` and one trace over the states.* Then the inverse exchanges are `f Σ T²` and
+  `f Σ Y²`, and `1/e = f (Σ T² + Σ Y²)` (Lean, `factor_of_one_trace`). The mixed sum `Σ T Y` over all exterior states is zero, because the
+  weights of a strand add to zero and the line charge is the same on its letters (from `sum_mul_exterior`; the last step by hand). So
+  `1/e = f Σ Q²` for any strands, and only `f` is left.
+- **The premise is not an axiom.** The corpus says the same of the trace action in `rem:weak-mixing-angle-what-is-missing`. It fixes the ratio, and it
+  carries the convention on which states are summed: counting antimatter doubles `Σ Q²` and halves `f`, so the two cannot be separated.
+- No value is computed: `f` is free.
+
+## One scale for the charged strands
+
+The two-strands session proposed a premise that ties `u` to `q`: the charged strands `V ⊗ L^(3k)` and `W ⊗ L^(-2k)` cross themselves and each other with one
+scale. Checked against the explicit model, whose scales are `r_V = s⁻³` and `r_W = s⁻²` with `q = s⁶`:
+
+- the three scales agree exactly if `s = u^(5k²)` (Lean, `one_scale_iff`), and then `q = u^(30k²)`;
+- such a Standard Model exists for every unit `u` of a field that is not a root of unity (Lean, `exists_standardModel_one_scale`).
+
+So the premise is consistent with the axioms and not implied by them. The charge unit `k` stays free in it, and so does the scale of the action.
+
 ## Which object is the photon
 
 `γ(φ)` in `H₃` is the wrong object for the line. A Hecke generator acts on copies of a line by `q` or `-q⁻¹` and nothing else (Lean,

@@ -1,5 +1,7 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Powerset
+import Mathlib.CategoryTheory.Linear.LinearFunctor
+import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.Tactic
 
 /-!
@@ -143,6 +145,82 @@ theorem matter_eq_antimatter [Fintype ι] (hn : Odd (Fintype.card ι)) (h0 : ∑
     rw [eq_neg_of_add_eq_zero_left this, neg_sq]
 
 end Sum
+
+/-! ### States of one object -/
+
+section OneObject
+
+open CategoryTheory
+
+variable {R C : Type*} [CommRing R] [Category C]
+
+/-- **No rule built from morphisms separates states of one object.** `F` is a fibre and `g` an automorphism of the space of states that commutes
+with every process of the object. A rule reads a state `x` through a process `f` and a functional that `g` does not change. Then it gives `x` and
+`g x` the same number. -/
+theorem same_reading (F : C ⥤ ModuleCat R) {X : C} (g : F.obj X ≃ₗ[R] F.obj X)
+    (hg : ∀ (f : X ⟶ X) (x : F.obj X), (F.map f).hom (g x) = g ((F.map f).hom x))
+    (ρ : F.obj X → R) (hρ : ∀ x, ρ (g x) = ρ x) (f : X ⟶ X) (x : F.obj X) :
+    ρ ((F.map f).hom (g x)) = ρ ((F.map f).hom x) := by
+  rw [hg, hρ]
+
+/-- **If the processes of the object are numbers, one number serves all states**, with no symmetry assumed. -/
+theorem one_number [Preadditive C] [Linear R C] (F : C ⥤ ModuleCat R) [F.Additive] [F.Linear R] {X : C}
+    (hX : ∀ f : X ⟶ X, ∃ r : R, f = r • 𝟙 X) (f : X ⟶ X) : ∃ r : R, ∀ x : F.obj X, (F.map f).hom x = r • x := by
+  obtain ⟨r, rfl⟩ := hX f
+  exact ⟨r, fun x => by rw [F.map_smul, F.map_id]; rfl⟩
+
+/-- **A chosen direction separates.** On two letters, the volume with a chosen state `h` is zero on the multiples of `h` only, if `h` has an
+entry that is a unit. -/
+theorem direction_separates {h₁ h₂ : R} (hu : IsUnit h₁) (x₁ x₂ : R) :
+    h₁ * x₂ - h₂ * x₁ = 0 ↔ ∃ r, x₁ = r * h₁ ∧ x₂ = r * h₂ := by
+  obtain ⟨v, hv⟩ := hu.exists_left_inv
+  constructor
+  · intro e
+    exact ⟨v * x₁, by linear_combination (-x₁) * hv, by linear_combination v * e - x₂ * hv⟩
+  · rintro ⟨r, rfl, rfl⟩
+    ring
+
+end OneObject
+
+/-! ### The common factor -/
+
+/-- **Two free data.** Multiplying both exchanges by `t`, the scale of the action, multiplies the common factor by `t`. With `factor_free` of
+`PhotonLoopCharges`, where the first exchange is kept and the second changes, the scale and the ratio are two data and neither replaces the
+other. -/
+theorem factor_scales {R : Type*} [CommRing R] (a b e t : R) (h : (a + b) * e = a * b) :
+    (t * a + t * b) * (t * e) = (t * a) * (t * b) := by
+  linear_combination t ^ 2 * h
+
+/-- **One action with one trace leaves the scale only.** If the inverse exchanges are `f n` and `f m`, with one scale `f` and the traces `n`, `m`
+of the squared weight and line charge, the inverse common factor is `f (n + m)`. -/
+theorem factor_of_one_trace {R : Type*} [CommRing R] (a b e f n m : R) (ha : a * (f * n) = 1) (hb : b * (f * m) = 1)
+    (he : e * (f * (n + m)) = 1) : (a + b) * e = a * b := by
+  linear_combination (-(b * e)) * ha - a * e * hb + a * b * he
+
+section Trace
+
+variable {ι R : Type*} [DecidableEq ι] [CommRing R] (c d : ι → R)
+
+/-- The sum of the product of two charges over all exterior states. -/
+theorem sum_mul_exterior (s : Finset ι) :
+    4 * ∑ t ∈ s.powerset, (∑ a ∈ t, c a) * ∑ a ∈ t, d a =
+      2 ^ s.card * (∑ a ∈ s, c a * d a + (∑ a ∈ s, c a) * ∑ a ∈ s, d a) := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert i s hi ih =>
+    have h : ∑ t ∈ s.powerset, (∑ a ∈ insert i t, c a) * ∑ a ∈ insert i t, d a =
+        2 ^ s.card * (c i * d i) + c i * ∑ t ∈ s.powerset, ∑ a ∈ t, d a + d i * ∑ t ∈ s.powerset, ∑ a ∈ t, c a +
+          ∑ t ∈ s.powerset, (∑ a ∈ t, c a) * ∑ a ∈ t, d a := by
+      have : ∀ t ∈ s.powerset, (∑ a ∈ insert i t, c a) * ∑ a ∈ insert i t, d a =
+          c i * d i + c i * ∑ a ∈ t, d a + d i * ∑ a ∈ t, c a + (∑ a ∈ t, c a) * ∑ a ∈ t, d a := fun t ht => by
+        rw [sum_insert fun h => hi (mem_powerset.1 ht h), sum_insert fun h => hi (mem_powerset.1 ht h)]; ring
+      rw [Finset.sum_congr rfl this, sum_add_distrib, sum_add_distrib, sum_add_distrib, sum_const, card_powerset,
+        nsmul_eq_mul, ← mul_sum, ← mul_sum]
+      push_cast; ring
+    rw [sum_powerset_insert hi, h, card_insert_of_notMem hi, sum_insert hi, sum_insert hi, sum_insert hi]
+    linear_combination 2 * ih + 2 * c i * sum_exterior d s + 2 * d i * sum_exterior c s
+
+end Trace
 
 /-! ### The Standard Model as a substitution -/
 
