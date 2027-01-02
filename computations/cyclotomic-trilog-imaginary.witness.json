@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T20:04:35.645396+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T16:29:03.584459+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "theorem_a_im_li3_zeta_n_closed_form",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 344,
+  "durationMs": 416,
   "computation": "cyclotomic-trilog-imaginary",
   "scriptFile": "cyclotomic_trilog_imaginary.py",
   "scriptHash": "66d71efbccf4",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -51,7 +51,7 @@
     "reproduce": "python3 -u computations/cyclotomic_trilog_imaginary.py"
   },
   "description": "Numerical verification at 50 decimal digits of two general closed forms for the depth-3 trilog at roots of unity: (A) Im Li_3(zeta_n) = (n-1)(n-2) pi^3 / (3 n^3) and (B) sum_{k=1..N-1} Cl_3(2 pi k / N) = -(N^2-1)/N^2 zeta(3). Both generalise rounds 10 and 11 of PR #634 from `zeta_5 only` to all roots of unity. Verified at n, N in [3, 4, 5, 6, 7, 10, 11, 12, 13]; max residual below 1e-45 in both theorems.",
-  "timestamp": "2026-12-30T20:04:35.600792+00:00",
+  "timestamp": "2027-01-02T16:29:02.701445+00:00",
   "precision_decimal_digits": 70,
   "tested_indices": [
     3,
