@@ -12,7 +12,7 @@ The categorical action is the trace of an endomorphism of the aether.
 
 * `retract`: if the strands `X` are a retract of the aether, each endomorphism `w` of `X` gives an
   endomorphism of the aether with the same trace, and the trace does not depend on the retraction.
-* `seen_iff`: moving the first label alone by `w` is well defined on the aether exactly when `w`
+* `central_of_seen`, `seen_of_central`: moving the first label alone by `w` is well defined on the aether exactly when `w`
   commutes with every endomorphism of `X`.
 * `span`: the degree of a Laurent polynomial times its mirror image is its span.
 * `state_le`, `span_le`: the bound on the span of a state sum of cups and caps.
@@ -116,7 +116,8 @@ end States
 
 section Order
 
-/-- A state with the fewest crossings and no active pair has the least action `2 n + 8 a`. -/
+/-- For the cost `2 n + 8 a` of `n` crossings and `a` active pairs, a state with the fewest crossings
+and no active pair has the least cost. -/
 theorem least_of_lex {n n' a' : ℕ} (h : n ≤ n') : 2 * n + 8 * 0 ≤ 2 * n' + 8 * a' := by omega
 
 /-- With one active pair and up to three more crossings on the other side the two orders differ. -/
