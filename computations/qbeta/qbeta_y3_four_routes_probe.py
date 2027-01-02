@@ -64,7 +64,18 @@ for nm, E in (("order-zero", E00), ("tower", E00/(1 - hb**2))):
     cand["augmentation " + nm] = pref*1*E
 
 W0 = 1 + Qc/me
-import math as _math
+
+def _int_comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
+
 
 
 def _fermi_spectrum_average(W0, alpha_em):
@@ -96,10 +107,10 @@ def _fermi_spectrum_average(W0, alpha_em):
         B[-m] = (-bd - (m - 4) * B[-(m - 2)]) / (m - 1)
 
     def _int_even(p, k):
-        return mp.fsum(_math.comb(k, j) * _p_int(p + 2 * j, tc, t_hi) for j in range(k + 1))
+        return mp.fsum(_int_comb(k, j) * _p_int(p + 2 * j, tc, t_hi) for j in range(k + 1))
 
     def _int_odd(p, k):
-        return mp.fsum(_math.comb(k, j) * B[p + 2 * j] for j in range(k + 1))
+        return mp.fsum(_int_comb(k, j) * B[p + 2 * j] for j in range(k + 1))
 
     I_hi = (W0**2 + 1) * _p_int(2, tc, t_hi) + _p_int(4, tc, t_hi) - 2 * W0 * B[2]
     I_hi += (a / 2) * ((W0**2 + 1) * B[1] + B[3] - 2 * W0 * _int_even(1, 1))
