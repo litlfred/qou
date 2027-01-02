@@ -1,5 +1,5 @@
 """tr D^4, D^6, D^8 on a square grid, as a sum of products of face turns, for two choices of the first
-corner of the faces. Exact. Note: docs/audits/2027-01-02-why-exactly-one-vacuum-pair.md, section 13."""
+corner of the faces. Exact. Note: docs/audits/2027-01-02-why-exactly-one-vacuum-pair.md, section 12."""
 from collections import Counter
 
 

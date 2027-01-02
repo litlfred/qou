@@ -17,6 +17,8 @@ Known before, from the swarm manager: on one and two triangles tr D² has no pha
 - **P6.** The size: what can fix it is said before any number. If it needs π, the source of π is named.
 - **P7.** The count of choices, and an opponent's section.
 
+The independent reader checked the head 0e9c17dbfa: Lean and both scripts pass, and the numbers 48 and 36 of section 12 were found again with separate code. Three corrections are worked in and marked.
+
 These rules were written after the swarm manager's small cases and after my first look at the base note, and before my own computation. Their fingerprint (sha256) begins 77bac414cc0e5252.
 
 ## 2. Answer
@@ -102,7 +104,7 @@ A letter of charge Q carries H^Q. Take V (charges −1 and 0) and the opposite o
 **(b) The step.** On finitely many cells, tr exp(−tD²) = Σ (−t)^m/m! · tr D^(2m). So D⁴ has the weight t²/2. It depends on the step, and so does every power but the zeroth. In a smooth space of dimension n there is one more factor t^(−n/2). Then D^(2m) has the weight t^(m − n/2), and it is free of the step exactly if 2m = n. This gives D⁴ for n = 4, **and only then**. But:
 
 - n = 4 is put in. In the book it is N64, a choice. The page on heat dimension gives 4 at q = 1 only. At fixed q > 1 it gives 0, and then the term free of the step is the zeroth power, which does not see light.
-- On a surface, such as Bring's, n = 2. The term free of the step is then the one of D². It is the Euler number, and not light.
+- On a surface, such as Bring's, n = 2. The term free of the step is then the one of D². It is −1/3 of the Euler number, and the Euler number itself if the sign of the degree is taken (independent reader). In both cases it is not light.
 - Also for n = 4 the other powers are there. Only their weights depend on t. "Free of the step" picks out D⁴ but does not remove the others.
 - No page says that the action is a sum over steps.
 
@@ -163,7 +165,7 @@ Owner, relayed: "keep trying higher D^k... i thought had result trivial, but reg
 | weight of θ² for long waves, D⁴ | 4 | 4 |
 | weight of θ² for long waves, D⁶ | 48 | 60 − 6·4 = 36 |
 
-So **D⁴ is the only power that sees light and does not depend on the first corner** in this test. D⁶ and D⁸ do. For D⁴ this is proved: the formula contains only H. This is a better reason to stop at D⁴ than those of section 7. It says: *light may enter only through what does not depend on the naming of the corners.* It is still a rule, and with a face map that treats all corners alike it might not select D⁴.
+So **D⁴ is the only power that sees light and does not depend on the first corner** in this test, which goes to D⁸. The reason: another first corner changes the row of the face by a phase, which does no harm, *and* by H on the edges that are passed over, which does (independent reader). D⁶ and D⁸ do. For D⁴ this is proved: the formula contains only H. This is a better reason to stop at D⁴ than those of section 7. It says: *light may enter only through what does not depend on the naming of the corners.* It is still a rule, and with a face map that treats all corners alike it might not select D⁴.
 
 **Long waves.** The guess was that the part of D⁶ that depends on the neighbours goes like (cell/wave length)². This is **refuted as stated**, and half of it is right. With (θ + θ′)² = 2θ² + 2θ′² − (θ − θ′)², the pairs give a part with differences, and this part falls like (cell/wave length)². But they also change the weight of θ² itself, from 60 to 36, and that does not fall.
 
@@ -182,7 +184,9 @@ The book's operator is 𝒟 = q⁻¹N + ħ_q P, with ħ_q = 1 − q⁻¹. On a m
 
 Which one is "at rest"? `module-connection-twist`, item 1, says that the connection is **zero** on the unit. Then P is zero on it too. N is a "representative" of the connection, and a representative that keeps this has N = 0 at rest. The page gives no other rule for N. N = 1 at rest would be a new choice, against the meaning of a connection. **So the cancellation fails, and a touch costs ħ_q.**
 
-**(a) The sum over lengths is not on a page for 𝒟.** I searched Volumes 1 to 3 for log det. There are determinants of closed walks on graphs (`hashimoto-trace-walk-count`) and −½ log det of a Laplacian under hypotheses (`lichnerowicz-wkb-corollary`). None is for 𝒟. It would be a new choice.
+*Limit (independent reader).* Item 1 is about the connection on the algebra A without light. Light needs a module (item 3), and a module has no unit of its own. For a general module the page names no state at rest at all. So the premise N = 1 is without support in every case, and N = 0 is the value only where the page gives one. On a module, N = 0 holds for a section that the connection without light sends to zero.
+
+**(a) The sum over lengths is not on a page for 𝒟.** I searched Volumes 1 to 3 for log det. There are determinants of closed walks on graphs (`hashimoto-trace-walk-count`) and −½ log det of a Laplacian under hypotheses (`lichnerowicz-wkb-corollary`). The independent reader found two more: h·ln det(1 + xJ/q) in `mtower-ladder-log-det`, which *is* a sum over lengths, but of another operator, and a Laplacian in `alpha-em-categorical-trace`. None is for 𝒟. It would be a new choice.
 
 **What the book's own action says.** It has tr 𝒟², and with light: tr 𝒟² + 2ħ_q t(𝒟r) + ħ_q² t(r²), where r is the touch (`trace_sq_module_twist`, on main). So in the book there are **at most two touches, with the weight ħ_q²**. This is one closed line with two touches, and there is no second term to sum. But it is a term in the potential itself and not in the turn H. It is not light's own term.
 
@@ -195,4 +199,4 @@ Which one is "at rest"? `module-connection-twist`, item 1, says that the connect
 - In the repository: `2027-01-02-twisted-dirac-yang-mills-gap.md` (the 4, with conditions), `QOU.BraidsAndKnots.TwistedDiracPlaquette` (the law behind the 4, for any cyclic trace; proved again here for closed walks), `QOU.Electromagnetism.HolonomyInTraces` (one square, powers up to four), `2027-01-02-d4-weight-from-the-two-three-move.md`.
 - General knowledge, not looked up here: the first closed turn of a lattice field appears at the fourth order in the steps; the heat kernel and the spectral action; closed lines and the exponential.
 - By hand, not in Lean: the law n ≥ 4k and its weight; the weights of cells (one exact check on a triangle); the step argument; the long waves and the logarithm; the step from the sum in `face_map` to the entries of d².
-- Scripts: `one_turn_in_dirac_powers.py` and `first_corner_in_dirac_powers.py` in `computations/probes/ribbon_genus_four`, whole numbers and a prime field. The full Lean library was not built. Not yet read by a second session.
+- Scripts: `one_turn_in_dirac_powers.py` and `first_corner_in_dirac_powers.py` in `computations/probes/ribbon_genus_four`, whole numbers and a prime field. The full Lean library was not built.
