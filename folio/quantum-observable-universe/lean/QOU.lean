@@ -7127,6 +7127,7 @@ import QOU.StandardModel.NilssonThomasChamberAndIsotropicTotality
 import QOU.StandardModel.NucleonBraidStatistics
 import QOU.StandardModel.NucleonCloudyBagRadii
 import QOU.StandardModel.NucleonCovariantAxial
+import QOU.StandardModel.AxialTwoStrandCurrent
 import QOU.StandardModel.NucleonEMAxialRadiiAndOctetSumRulesBridge
 import QOU.StandardModel.NucleonPolarizabilitiesAndBaldinSumRuleBridge
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
