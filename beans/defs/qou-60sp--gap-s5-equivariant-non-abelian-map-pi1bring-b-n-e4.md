@@ -2,12 +2,12 @@
 # qou-60sp
 $schema: bean/1.0.0
 title: 'GAP: S5-equivariant non-abelian map pi1(Bring) -> B_n (E4 follow-up)'
-status: in-progress
+status: completed
 type: task
 parent: b9cj
 priority: normal
 created_at: 2026-12-13T22:17:40Z
-updated_at: 2027-01-02T16:29:07Z
+updated_at: 2027-01-02T16:54:09Z
 ---
 
 E4 (issue #14215, PR #14219) shows every S5-equivariant map pi1(Bring) -> B_n has writhe zero on every loop: the abelianised reading fails (trivial and sign characters absent from H1 = 2*(2,1^3); Lean twisted_equivariant_eq_zero). Open: a non-abelian equivariant map, or a reason none exists. Also open: role of (H1 (x) sgn)_{S5} = Z/5 (a sign-equivariant mod-5 label survives). Equivariant AGMV sector labels exist only into lattices with the sign-twisted standard rep (A4 (x) sgn, Z^5 signed perms: rank 2). Audit: docs/audits/2026-12-13-e4-bring-theta-vertex-indexing.md. Parent: structural-gaps synthesis PR #14200.
@@ -37,3 +37,5 @@ Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-re
 - Still open: non-abelian for 10 <= n <= 29; the vanishing for n <= 9 rests on cited braid-group facts. Text on an owner card.
 
 2027-01-02: See qou-7h4w: part (a) is in Lean under the same three named facts, on the same branch. Thread 'Settle the foundations and Bring conjectures'.
+
+2027-01-02: PR #22957 is merged: prop:bring-equivariant-braid-labellings, 10 and 30 strands are exact under three named braid facts. The facts themselves stay with qou-7h4w. Thread 'Settle the foundations and Bring conjectures'.

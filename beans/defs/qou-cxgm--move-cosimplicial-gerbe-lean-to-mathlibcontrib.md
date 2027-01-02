@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-hierarchy
 created_at: 2027-01-02T15:09:38Z
-updated_at: 2027-01-02T16:29:07Z
+updated_at: 2027-01-02T16:54:09Z
 parent: qou-tcvs
 ---
 
@@ -23,3 +23,5 @@ MathlibExt.CrossedGroupoid and MathlibExt.HopfAntipodeAntimul are shims already.
 2027-01-02: PR #22922 is merged, so section Core of CompactQuantumMetrics/OqSU2ThermalField.lean is on main and can move too. Thread 'Settle the foundations and Bring conjectures'.
 
 2027-01-02: Also MathlibExt.TriangleSmall.triangle_rank_two and CompactQuantumMetrics/MaurerCartanInstanton.lean are general and belong in the fork, once branch claude/thirty-strands-instanton-2027-01-02 is merged. Thread 'Settle the foundations and Bring conjectures'.
+
+2027-01-02: PR #22957 is merged, so triangle_rank_two and CompactQuantumMetrics/MaurerCartanInstanton.lean are on main and can move too. Thread 'Settle the foundations and Bring conjectures'.
