@@ -1,9 +1,9 @@
 *Conjecture.* Let $K = \pi_1(\mathcal{B})$ be the fundamental group of :refterm[Bring's surface]{#meqou-foundations:brings-surface} $\mathcal{B}$, with the action of $A_5 \le \mathrm{Aut}^+(\mathcal{B})$ by outer automorphisms. Call a homomorphism $f : K \to B_n$ to the :refterm[braid group]{#meqou-foundations:braid-group} *$A_5$-equivariant* if for every $\delta$ in the orbifold group $\Delta = \Delta(2,5,5)$ of $\mathcal{B} \to \mathcal{B}/A_5$ there is $b_\delta \in B_n$ with $f(\delta k \delta^{-1}) = b_\delta\, f(k)\, b_\delta^{-1}$ for all $k \in K$.
 
 - (a) For $n \le 9$, every $A_5$-equivariant homomorphism $K \to B_n$ is trivial.
-- (b) Open: whether an $A_5$-equivariant homomorphism $K \to B_n$ with non-commutative image exists for some $10 \le n \le 29$.
+- (b) For $n \le 29$, every $A_5$-equivariant homomorphism $K \to B_n$ has commutative image.
 
-From ten strands on non-trivial ones exist, and from thirty strands on there are ones with non-commutative image; both are [proved here](#prop:bring-braid-labellings-tubes).
+Both bounds are sharp. From ten strands on non-trivial ones exist, and from thirty strands on there are ones with non-commutative image; both are [proved here](#prop:bring-braid-labellings-tubes). So thirty would be the least number, three strands for each pair of the five points on which $A_5$ acts.
 
 **Why (a) is expected.** Let $G = f(K)$. Since $\Delta$ normalises $K$, each $b_\delta$ normalises $G$, and $\delta \mapsto b_\delta$ is well defined modulo the centraliser $C(G)$. Read $G$ in $B_n / Z(B_n)$, a subgroup of a mapping class group of the punctured disc. By Ivanov's trichotomy \cite{ivanov1992,birman-lubotzky-mccarthy1983}, the image of $G$ is finite, contains a pseudo-Anosov, or has a non-empty canonical reduction system invariant under the normaliser of $G$.
 
@@ -11,6 +11,13 @@ From ten strands on non-trivial ones exist, and from thirty strands on there are
 - *Pseudo-Anosov in the image.* Its centraliser is $\mathbb{Z}^2$ \cite{gonzalez-meneses-wiest2004}, which leaves no room for a non-abelian $G$. The abelian case is ruled out for $n \le 9$ because $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$ is twice the four-dimensional irreducible representation, which needs an orbit of at least five tubes of at least two strands each.
 - *Reducible image.* The normaliser permutes the outermost tubes. For $n \le 9$ there are at most four of them, and the triangle group $\Delta(2,5,5)$ has no non-trivial homomorphism to a group of order prime to $5$, such as $S_4$. So every $b_\delta$ can be chosen to fix each tube. Collapsing the tubes \cite{paris-rolfsen2000} and restricting to each tube gives equivariant homomorphisms to smaller braid groups, and induction on $n$ finishes.
 
-The braid-group facts in this argument are taken from the literature.
+**Why (b) is expected.** The same three cases, with induction on $n$. Suppose $G$ is not commutative and $n \le 29$.
 
-If (b) has a negative answer, the least $n$ admitting an $A_5$-equivariant homomorphism with non-commutative image is $30$, three strands for each pair of the five points on which $A_5$ acts.
+- *Finite image, or a pseudo-Anosov in the image.* As in (a), the $b_\delta$ commute with a periodic braid or the image is cyclic. A periodic braid moves the problem to at most $(n+1)/2$ strands.
+- *Reducible image.* The braid of the outermost tubes is again equivariant. By the first two cases its image is commutative of rank at most two. It is then trivial, because $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$ is twice an irreducible representation of dimension four. So $K$ keeps every tube, and $\Delta$ permutes the tubes through $A_5$. An orbit of $s$ tubes with $k$ strands each has $sk \le 29$, and $A_5$ has no subgroup of index $2$, $3$ or $4$. So either $s = 1$, and induction applies, or $k \le 2$, where $B_k$ is commutative, or $s = 5$ and $k \le 5$, or $s = 6$ and $k \le 4$.
+- *Five tubes.* The subgroup of $\Delta$ that keeps one tube is the group of a torus with one cone point of order two, $\langle s, g, c \mid [s,g]\,c = c^2 = 1\rangle$. The cone element $c$ is a commutator, so its exponent sum is $0$. In $B_k$ modulo its centre an element of finite order with exponent sum $0$ is trivial. So $c$ acts trivially, $s$ and $g$ commute, and the image is commutative.
+- *Six tubes.* The subgroup is the group of a sphere with cone points $2, 2, 5, 5$. For $k \le 4$ the group $B_k$ modulo its centre has no element of order five, so the image has at most two elements and $G$ is commutative.
+
+In the last two cases the tube may itself split into smaller tubes; then the same argument runs once more, with the infinite dihedral group in place of $B_k$ when two equal tubes are exchanged. The group theory of the last two items is in Lean.
+
+The braid-group facts in this argument are taken from the literature, and the argument as a whole is not in Lean. That is why the statement is called a conjecture here.

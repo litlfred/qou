@@ -274,6 +274,18 @@ theorem existsUnique_integral :
       exact hk (Prod.ext_iff.1 (eq_of_heq (Sigma.mk.inj e).2)).1
     · exact fun h' => absurd (mem_univ _) h'
 
+/-- **Peter–Weyl when every quantum integer is a unit**: the matrix coefficients are a basis, there is
+exactly one normalised invariant integral, and the Fourier transform is a bijection that takes
+convolution to the product of matrices and the counit to the unit matrices. -/
+theorem peter_weyl_quantum_integers :
+    (∃ b : Module.Basis SpinIdx K A, ∀ x, b x = spinCoeff q x.1 x.2.1 x.2.2) ∧
+    (∃! h : A →ₗ[K] K, h 1 = 1 ∧ ∀ x, leftConv q h x = h x • 1) ∧
+    Function.Bijective (fourier (K := K) q) ∧
+    (∀ φ ψ : A →ₗ[K] K, fourier q (dualConv q φ ψ) = fun n => fourier q φ n * fourier q ψ n) ∧
+    fourier q (counit q).toLinearMap = fun _ => 1 :=
+  ⟨⟨spinBasisOfJk q hJ, spinBasisOfJk_apply q hJ⟩, existsUnique_integral q hJ, fourier_bijective q hJ,
+    fourier_dualConv q hJ, fourier_counit q hJ⟩
+
 end QuantumIntegers
 
 end QOU.AlgebraicSubstrate.OqSU2.SpinCorep

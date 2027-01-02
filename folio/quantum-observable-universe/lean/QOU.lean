@@ -201,6 +201,8 @@ import BraidKnotOctonion.OS.MortonPowerSums
 import BraidKnotOctonion.OS.LukacMeridian
 import BraidKnotOctonion.OS.LukacIdempotent
 import BraidKnotOctonion.HabiroReducedJones
+import MathlibExt.TorusOrbifoldCommute
+import MathlibExt.CyclotomicTwoRigid
 import MathlibExt.CategoryTheory.MultiplicityTrace
 import MathlibExt.CoxeterChamber.Tits
 import MathlibExt.CoxeterChamber.TwoInvolutions
@@ -774,6 +776,8 @@ import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.ObjectsWithDuals
 import CompactQuantumMetrics.OqSU2AdjointObject
 import CompactQuantumMetrics.OqSU2HaarUnit
+import CompactQuantumMetrics.OqSU2PeterWeylQuantumIntegers
+import CompactQuantumMetrics.OqSU2CommutativePoints
 import CompactQuantumMetrics.OqSU2AetherFiltration
 import CompactQuantumMetrics.OqSU2BraidedAntipode
 import CompactQuantumMetrics.OqSU2BraidedBialgebra
@@ -6623,6 +6627,8 @@ import QOU.QuantumGroup.PairSumWordIndependent
 import QOU.LeastAction.AlternatingWordDegree
 import QOU.LeastAction.DiracActionMinimum
 import QOU.LeastAction.PricedOrder
+import QOU.LeastAction.CyclotomicTraceFactors
+import QOU.LeastAction.SelectionRulePlaces
 import QOU.QuantumGroup.OverUnder
 import QOU.QuantumGroup.SuperTime
 import QOU.QuantumGroup.PairInteraction
@@ -6985,6 +6991,7 @@ import QOU.StandardModel.HurwitzOmegaCyclesImaginaryUnits
 import QOU.StandardModel.HvpSpectralWeightAndMuonGMinus2Bridge
 import QOU.StandardModel.HydrogenFineStructureLambShiftAnd21cmHyperfineBridge
 import QOU.StandardModel.HyperchargeBatteryReduction
+import QOU.StandardModel.GroupoidHeckeCounterexample
 import QOU.StandardModel.HyperchargeCkmOneOrientationBit
 import QOU.StandardModel.HyperchargeClassInstances
 import QOU.StandardModel.HyperchargeFermatCubic

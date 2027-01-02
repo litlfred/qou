@@ -1,17 +1,9 @@
-One expects the Kummer-tower perpetuity result ([Kummer tower](#rem:kummer-tower)) to lift to a single algebraic statement at the level of the [motivic Galois character](#def:motivic-galois-character). The [motivic perpetual obstruction theorem](#thm:motivic-perpetual-obstruction) proves the almost-everywhere form under a trace-growth hypothesis; the form below, with the exceptional places identified as the divisors of $\chi(A)$, is conjectural.
+Under a trace-growth hypothesis the [motivic perpetual obstruction theorem](#thm:motivic-perpetual-obstruction) makes the [motivic Galois character](#def:motivic-galois-character) $\chi^{\mathrm{mot}}_A$ non-trivial at almost every prime. It is natural to hope that the exceptional primes are the divisors of the Euler number $\chi(A)$. They are not: as the character is defined, whether its component at $p$ is trivial does not depend on $A$.
 
-**Conjecture (motivic perpetual obstruction, Euler form).**
-Let $A$ be a Frobenius–Hopf :refterm[aether]{#meqou-annexes:aether} with motivic class $[A] \in \widehat{\mathcal{M}}$ and motivic Galois character $\chi^{\mathrm{mot}}_A$. If $\chi(A) \neq 0$, then $\chi^{\mathrm{mot}}_A$ is non-trivial at every finite place $p$ of $\mathbb{Q}$ with $p \nmid \chi(A)$. Equivalently, the local Frobenius character $\chi^{\mathrm{mot}}_{A, p}$ has a non-trivial element in
-$$
-  H^1_{\mathrm{Gal}}\!\bigl(\mathrm{Gal}(\bar{\mathbb{Q}}_p/\mathbb{Q}_p),\, \mu_n(1)\bigr)
-$$
-for every $n$ coprime to $p\,\chi(A)$. The obstruction $\kappa_0$ projects to a non-trivial Frobenius character at every such place.
+*The case $p^k = 2$.* The local component at $p$ and level $k$ acts on $\mathbb{Z}[q]/\Phi_{p^k}(q)$. Since $\Phi_2(q) = q + 1$, the ring $\mathbb{Z}[q]/\Phi_2(q)$ is $\mathbb{Z}$, with $q = -1$. Its only ring endomorphism is the identity, so the component is trivial for every $A$, also when $\chi(A)$ is odd.
 
-**Heuristic.**
-One applies the [structural properties of a QOU](#thm:qu-to-qou) to identify $\kappa_0$ with the Euler class $e(\xi)$ of the :refterm[Reeb bundle]{#reeb-bundle}, satisfying, when $\xi$ is the unit tangent bundle of $M_0$, $\langle e(\xi), [M_0] \rangle = \chi_{\mathrm{eu}}(M_0)$ (Poincaré–Hopf). Under the realization $\rho_p \colon \widehat{\mathcal{M}} \to \mathbb{Z}[q]/\Phi_{p^k}(q)$ ([motivic base ring](#def:motivic-base-ring)), the Euler class projects to a Frobenius character whose trace equals $\chi_{\mathrm{eu}}(M_0) \bmod p$. Because $p \nmid \chi(A)$, this trace is non-zero modulo $p$. The character is non-trivial. The class $\kappa_0$ retains a non-trivial Galois-cohomological component at every such place. By [Hochschild–Kummer](#rem:hochschild-kummer-connection), gerbe non-vanishing in $H^2(\mathcal{S}, \mathbb{G}_m)$ and Galois non-vanishing in $H^1_{\mathrm{Gal}}(\dots, \mu_n(1))$ are HKR-equivalent.
-The step that is not derived is the identification of the trace of the Frobenius character with $\chi_{\mathrm{eu}}(M_0) \bmod p$.
+*The case $p^k > 2$.* The polynomial $\Phi_{p^k}$ is irreducible over $\mathbb{Q}_p$. So the Galois group of $\mathbb{Q}_p$ acts on the ring through all of $(\mathbb{Z}/p^k)^\times$, which has more than one element. The component is non-trivial for every $A$, also when $p$ divides $\chi(A)$.
 
-**Arguments it would subsume.**
-This conjecture would subsume the arguments listed below for the non-vanishing of $\kappa_n$ at the Kummer levels $n \nmid \chi(A)$; it does not give non-vanishing at every level, and at $n \mid \chi(A)$ the obstruction vanishes (item 3 of the [structural properties of a QOU](#thm:qu-to-qou)). They are:
-- [The Kummer tower and persistence of the obstruction](#rem:kummer-tower) summary item 6
-- [The Hochschild--Kummer connection](#rem:hochschild-kummer-connection) "Motivic-Galois interpretation"
+*Cohomology.* The group $H^1(\mathbb{Q}_p, \mu_n) = \mathbb{Q}_p^\times/(\mathbb{Q}_p^\times)^n$ is non-zero for every $n \ge 2$, because the valuation maps it onto $\mathbb{Z}/n$. That it has a non-zero element is therefore no information about $A$ either.
+
+*What the Euler number does control.* It controls the obstruction class and not the character. When the Reeb bundle is the unit tangent bundle of $M_0$, the reduction of $\kappa_0$ modulo $n$ is $\chi(A) \bmod n$, and it vanishes exactly for the divisors $n$ of $\chi(A)$ ([structural properties of a QOU](#thm:qu-to-qou), item 3). For a prime $p \nmid \chi(A)$ it is then a unit modulo every power $p^k$: a statement at every level of the [Kummer tower](#rem:kummer-tower) at that prime.
