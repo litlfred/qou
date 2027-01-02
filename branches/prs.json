@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:43:56Z",
- "generatedBy": "preview-index.yml run 53286024259",
+ "generatedAt": "2027-01-02T10:46:57Z",
+ "generatedBy": "preview-index.yml run 53286345015",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,149 @@
  },
  "prs": [
   {
+   "number": 22809,
+   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
+   "stage": "ready",
+   "labels": [],
+   "head": "5b24373e8b86aa3e4908eb71cc9f4dba21a26dfa",
+   "branch": "claude/observation-spectra-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:46:14Z",
+   "createdAt": "2027-01-02T10:25:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
+   }
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "8fd203c7ead07faa0f077ce350740863bd2a3581",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T10:45:49Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22797,
+   "title": "heavy-quark-yukawa-boundary-locks: the conjecture becomes a definition (one-rule ruling)",
+   "stage": "ready",
+   "labels": [],
+   "head": "0887a0b241b60c786cbe5cc523a3103c37f31068",
+   "branch": "claude/heavy-quark-locks-definition-2027-01-02",
+   "updatedAt": "2027-01-02T10:45:20Z",
+   "createdAt": "2027-01-02T10:07:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22822,
+   "title": "Dense matter: claim the speed of sound only where it was computed",
+   "stage": "draft",
+   "labels": [],
+   "head": "34ba49ee8f9be37339e0215320c98d4988246eaf",
+   "branch": "claude/sound-speed-wording-2027-01-02",
+   "updatedAt": "2027-01-02T10:45:04Z",
+   "createdAt": "2027-01-02T10:41:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22823,
+   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "8b50ac488adb30c06609bf86846cb99641f21031",
+   "branch": "claude/em-conjectures-relabel-2027-01-02",
+   "updatedAt": "2027-01-02T10:44:56Z",
+   "createdAt": "2027-01-02T10:41:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
+  },
+  {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c9ed2a35b483321a18363faaee9c227dcb16a0e0",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T10:44:53Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22816,
+   "title": "Settle twelve conjectures in the foundations and on Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "19b60b7e6b2cfc1d43ddb8518040df8e2bfcbd4b",
+   "branch": "claude/foundations-bring-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:44:43Z",
+   "createdAt": "2027-01-02T10:33:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
+   "number": 22827,
+   "title": "Shell volume: literature and reduction; 3d-3d: the h\u2074 coefficient belongs to the trivial flat connection",
+   "stage": "ready",
+   "labels": [],
+   "head": "2a51f5813d88afed2c890a1a2ea880b74ccd7cee",
+   "branch": "claude/s-c-shell-volume-3d3d",
+   "updatedAt": "2027-01-02T10:44:37Z",
+   "createdAt": "2027-01-02T10:44:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22811,
+   "title": "One photon loop on every strand: which charge it sees and what stays free",
+   "stage": "ready",
+   "labels": [],
+   "head": "3d69a3c743825e059e5d514b66f59ce84ff99a50",
+   "branch": "claude/all-strands-fsc-2027-01-02",
+   "updatedAt": "2027-01-02T10:44:02Z",
+   "createdAt": "2027-01-02T10:28:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22791,
+   "title": "Pages stop giving the canonical action a Yang-Mills term; point to the spectral action (owner card 2027-01-02)",
+   "stage": "draft",
+   "labels": [],
+   "head": "a9d2ea0b104a07d69ec7f7f23c8a2a27f39a5986",
+   "branch": "claude/quartic-canonical-action-2027-01-02",
+   "updatedAt": "2027-01-02T10:43:53Z",
+   "createdAt": "2027-01-02T10:00:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+   }
+  },
+  {
    "number": 22826,
    "title": "lean: Stale Lean Cleanup Train 19 (#21501 Wave 4 \u2014 31 clean cone<=15 modules)",
    "stage": "merge",
@@ -74,53 +217,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22811,
-   "title": "One photon loop on every strand: which charge it sees and what stays free",
-   "stage": "draft",
-   "labels": [],
-   "head": "3d69a3c743825e059e5d514b66f59ce84ff99a50",
-   "branch": "claude/all-strands-fsc-2027-01-02",
-   "updatedAt": "2027-01-02T10:43:37Z",
-   "createdAt": "2027-01-02T10:28:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22809,
-   "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
-   "stage": "ready",
-   "labels": [],
-   "head": "5b24373e8b86aa3e4908eb71cc9f4dba21a26dfa",
-   "branch": "claude/observation-spectra-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:43:35Z",
-   "createdAt": "2027-01-02T10:25:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJcQxqwVxu6QfZsEaXmMfFK"
-   }
-  },
-  {
-   "number": 22825,
-   "title": "per-theorem audit & baseline: open-namespace/Resolver upgrade (#21532) + Carl-approved Khesin (#20485) & Rad\u00f3 (#21539) rows",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dd7c8ff3522dfd3beee943976e2ecdc3eb6a23d0",
-   "branch": "claude/per-theorem-audit-baseline-2027-01-02",
-   "updatedAt": "2027-01-02T10:43:07Z",
-   "createdAt": "2027-01-02T10:43:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    }
   },
   {
@@ -139,35 +235,6 @@
    }
   },
   {
-   "number": 22823,
-   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "b14254f904d8ef590216782da4aa58cb71fc34a0",
-   "branch": "claude/em-conjectures-relabel-2027-01-02",
-   "updatedAt": "2027-01-02T10:41:38Z",
-   "createdAt": "2027-01-02T10:41:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
-   "number": 22822,
-   "title": "Dense matter: claim the speed of sound only where it was computed",
-   "stage": "draft",
-   "labels": [],
-   "head": "1504d4228df5dd6ebd43a66caa1f2a517827dc4a",
-   "branch": "claude/sound-speed-wording-2027-01-02",
-   "updatedAt": "2027-01-02T10:41:02Z",
-   "createdAt": "2027-01-02T10:41:02Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22813,
    "title": "Mark seven Habiro and mass-theory conjectures as readings",
    "stage": "ready",
@@ -180,21 +247,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVtFveWL8CAyRXFhUy8SNDj"
-   }
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "ffeb7afe61bf2e439594f05df1a3233b32f045b8",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T10:40:38Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
@@ -240,18 +292,6 @@
    }
   },
   {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "0b3c0f448f4acf193f2929cd6e5da91101503452",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T10:39:11Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22804,
    "title": "Rank two from the degree bound, and the scale over any commutative ring",
    "stage": "ready",
@@ -264,36 +304,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22791,
-   "title": "Pages stop giving the canonical action a Yang-Mills term; point to the spectral action (owner card 2027-01-02)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7e475a522e835e230e70d743e38eb0e49a879684",
-   "branch": "claude/quartic-canonical-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:37:49Z",
-   "createdAt": "2027-01-02T10:00:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
-   }
-  },
-  {
-   "number": 22816,
-   "title": "Settle twelve conjectures in the foundations and on Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "cd29f82b358d58f08f89fc4b18b7bb1bc4476eaf",
-   "branch": "claude/foundations-bring-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:36:45Z",
-   "createdAt": "2027-01-02T10:33:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
    }
   },
   {
@@ -428,21 +438,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
-   }
-  },
-  {
-   "number": 22797,
-   "title": "heavy-quark-yukawa-boundary-locks: the conjecture becomes a definition (one-rule ruling)",
-   "stage": "ready",
-   "labels": [],
-   "head": "77105337a6fb809d6a6bbe3f56f7055aba34c2e6",
-   "branch": "claude/heavy-quark-locks-definition-2027-01-02",
-   "updatedAt": "2027-01-02T10:09:29Z",
-   "createdAt": "2027-01-02T10:07:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
@@ -1092,27 +1087,6 @@
    }
   },
   {
-   "number": 21539,
-   "title": "Per-theorem baseline: admit the last 8 Rad\u00f3 lines (owner card)",
-   "stage": "ready",
-   "labels": [],
-   "head": "18f5d5f5df5d72e8a4d566e4ab40489e30371a29",
-   "branch": "claude/rado-admit-rows-2026-12-29",
-   "updatedAt": "2026-12-29T13:33:54Z",
-   "createdAt": "2026-12-29T13:33:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21538,
    "title": "Rad\u00f3 step 2: ring-first split of 12 arithmetic per-theorem lines",
    "stage": "ready",
@@ -1142,48 +1116,6 @@
    "branch": "claude/strangler-fast-default-2026-12-28",
    "updatedAt": "2026-12-29T11:05:54Z",
    "createdAt": "2026-12-28T14:57:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20485,
-   "title": "per-theorem baseline: record the 41 Khesin helper files Carl allowed, shrink 15 drained modules",
-   "stage": "ready",
-   "labels": [],
-   "head": "90dfddee85493a64d4e6db6ac40df3eb7d16ea6a",
-   "branch": "claude/khesin-per-theorem-rows-2026-12-27",
-   "updatedAt": "2026-12-29T11:04:34Z",
-   "createdAt": "2026-12-27T06:48:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21532,
-   "title": "per-theorem audit: read open namespaces and one-letter definitions as Lean resolves them",
-   "stage": "ready",
-   "labels": [],
-   "head": "9429534acaa7246f4ace9f001b9f4f8f8d4ba6e9",
-   "branch": "claude/per-theorem-audit-open-namespace-2026-12-29",
-   "updatedAt": "2026-12-29T10:56:51Z",
-   "createdAt": "2026-12-29T10:56:45Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
