@@ -815,7 +815,14 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Birman 1974 ───────────────────────────────────────────────
   { id: "bellingeri2004" },
+  { id: "birman-hilden1975" },
   { id: "birman1974" },
+  { id: "garsia-mellit2016" },
+  { id: "grushko1940" },
+  { id: "hu2025-skein-pentagon" },
+  { id: "przytycki1998-3-coloring" },
+  { id: "wada1992" },
+  { id: "zenkevich2023" },
 
   // ── Kassel 1995 ───────────────────────────────────────────────
   { id: "kassel1995" },
@@ -980,6 +987,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Aharonov-Jones-Landau 2009: BQP approx of Jones ───────────
   { id: "aharonov2009" },
+  { id: "kuperberg2015-jones-approx" },
+  { id: "aaronson2005-postbqp" },
 
   // ── Geck-Pfeiffer 2000: Schur elements / symmetrizing trace ───
 

@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-q-plancherel-asymptotic-skeleton",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-plancherel-asymptotic-skeleton",
+  "kind": "proof",
+  "title": "Proof of the limit shape",
+  "uses": [
+    "papers/meqou-empirics/blocks/thm-q-plancherel-asymptotic-skeleton",
+    "papers/meqou-geometry-and-mass/blocks/thm-q-plancherel-row-column-concentration"
+  ],
+  "leanRef": "qou:QOU.QPlancherelProcess.limit_shape",
+  "leanVerified": true,
+  "text": "q-plancherel-asymptotic-skeleton-proof.md",
+  "provenance": "authored"
+}

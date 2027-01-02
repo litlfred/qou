@@ -8,7 +8,7 @@ import BraidKnotOctonion.JetTowerUniformDeltaMax
 
 The proposition `prop:delta-max-uniform-bound` closes the
 **archimedean / rank-1 SDP** regime of the convergence conjecture
-`conj:jet-tower-uniform-delta-max`:
+`prop:jet-tower-uniform-delta-max`:
 
   |Δ⁽ⁿ⁾(ρ)| ≤ 2 · L(β) · ‖ρ(β)‖_op² · 𝔪⁽⁰⁾(ρ_free),
               independent of n.
@@ -100,7 +100,7 @@ theorem delta_max_uniform_bound
     `JetTowerUniformDeltaMax` conjectural class for the same
     vortex `ρ`.  This is the **closure of the archimedean /
     rank-1 SDP regime** of the convergence conjecture
-    (`conj:jet-tower-uniform-delta-max`). -/
+    (`prop:jet-tower-uniform-delta-max`). -/
 def toJetTowerUniformDeltaMax {ρ : Type*}
     (b : OperatorNormBound ρ) :
     QOU.BraidKnot.JetTowerUniformDeltaMax ρ where

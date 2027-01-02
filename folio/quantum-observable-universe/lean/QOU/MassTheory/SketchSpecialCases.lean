@@ -37,7 +37,7 @@ theorem qInt_four (q : Rˣ) :
   simp [sum_range_succ]
   all_goals simp only [zpow_ofNat, ← inv_pow, Units.val_pow_eq_pow_val]
 
-/-! ### `prf:hook-weight-derivation-sketch`
+/-! ### The quantum dimension of `[2,2]`
 
 The hook formula gives `dim_q [2,2] = [4]_q! / ([3]_q [2]_q² [1]_q) = [4]_q / [2]_q`.
 That quotient is the Laurent polynomial `q² + q⁻²`, the q-analogue of

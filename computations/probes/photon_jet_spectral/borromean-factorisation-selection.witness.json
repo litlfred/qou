@@ -76,9 +76,12 @@
    "R7c_weights_in_Zq": false
   }
  },
- "engine": "python",
- "computedAt": "2026-12-23T00:27:37.639431+00:00",
  "scriptFile": "borromean_factorisation_selection_probe.py",
- "scriptHash": "53ff737e325e",
- "commitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf"
+ "scriptHash": "fbc41fb34360",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:48:44.332833+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

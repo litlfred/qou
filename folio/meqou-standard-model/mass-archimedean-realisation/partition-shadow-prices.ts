@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.PartitionShadowPrice.partition_shadow_prices",
   },
   uses: [
-    "conj:q-integer-mass-formula",
+    "rem:q-integer-mass-formula",
     "prop:operator-selection-lp",
     "prop:wedderburn-weight-canonical",
   ],
