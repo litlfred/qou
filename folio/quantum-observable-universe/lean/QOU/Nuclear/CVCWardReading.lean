@@ -55,4 +55,22 @@ theorem split_pos_of_cvcWardReading [IsStrictOrderedRing R] (Λ ε gS δmq : R)
     [h : CVCWardReading Λ ε gS δmq] : 0 < |ε| * Λ := by
   rw [h.ward]; exact mul_pos h.charge_pos h.splitting_pos
 
+/-- **The reading has content only as a factorisation.** With the two factors left free, some
+positive `gS` and `δmq` satisfy the reading exactly when the scored split `|ε|·Λ` is positive:
+take `gS = 1` and `δmq = |ε|·Λ`. So the existence statement adds nothing to `0 < |ε|·Λ`; the
+reading says something only once `gS` or `δmq` is fixed independently of the split. -/
+theorem exists_cvcWardReading_iff [IsStrictOrderedRing R] (Λ ε : R) :
+    (∃ gS δmq : R, CVCWardReading Λ ε gS δmq) ↔ 0 < |ε| * Λ := by
+  constructor
+  · rintro ⟨gS, δmq, h⟩
+    exact split_pos_of_cvcWardReading Λ ε gS δmq
+  · intro hpos
+    exact ⟨1, |ε| * Λ, ⟨one_pos, hpos, (one_mul _).symm⟩⟩
+
+/-- With a positive unit `Λ` and a non-zero decay functional `ε`, the reading holds for some
+positive `gS` and `δmq`. -/
+theorem exists_cvcWardReading [IsStrictOrderedRing R] {Λ ε : R} (hΛ : 0 < Λ) (hε : ε ≠ 0) :
+    ∃ gS δmq : R, CVCWardReading Λ ε gS δmq :=
+  (exists_cvcWardReading_iff Λ ε).2 (mul_pos (abs_pos.2 hε) hΛ)
+
 end QOU.Nuclear.CVCWard

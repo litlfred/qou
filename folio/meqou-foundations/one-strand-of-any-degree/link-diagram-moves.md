@@ -4,7 +4,8 @@
 
 **What is not proved here.**
 
-- A split crossing for strands of degree $k \ge 3$, and for a general model.
+- The region equations for strands of degree $k \ge 3$. There the crossing is a product of $k(k-1)/2$ factors, [each with phases and five tiles](#prop:one-quantum-gives-five-tiles); this is cited and not proved in Lean. The charges between the factors are summed too.
+- A model in which several kinds of quanta are exchanged in one factor.
 - The other solutions of the equations. For each link above one solution is given for each root of its equation, and no statement is made about the rest.
 - A colour with a highest state. The sum then has extra terms at that state.
 

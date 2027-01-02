@@ -21,7 +21,20 @@ Exact rational arithmetic. For a rational trial psi = sum c_ij xi^i eta^(2j) e^{
 from __future__ import annotations
 
 import json
-import math
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
+
+def _lcm(*vals: int) -> int:
+    r = 1
+    for v in vals:
+        v = abs(v)
+        if v == 0:
+            return 0
+        r = r // _gcd(r, v) * v
+    return r
 import sys
 import time
 from fractions import Fraction as F
@@ -39,14 +52,14 @@ from certified_ritz import matrices, xi_moment, eta_moment  # noqa: E402
 import certified_separated as CS  # noqa: E402
 import certified_logint as LI  # noqa: E402
 import certified_exponent as AD  # noqa: E402  (exponent(R) only)
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 
 
 def pmul(P, Q):
     if not P or not Q:
         return {}
-    dP = math.lcm(*(v.denominator for v in P.values()))
-    dQ = math.lcm(*(v.denominator for v in Q.values()))
+    dP = _lcm(*(v.denominator for v in P.values()))
+    dQ = _lcm(*(v.denominator for v in Q.values()))
     Pi = [(a, b, v.numerator * (dP // v.denominator)) for (a, b), v in P.items() if v]
     Qi = [(d, e, v.numerator * (dQ // v.denominator)) for (d, e), v in Q.items() if v]
     acc = {}
@@ -188,9 +201,11 @@ def _write_witness(rows, duration_ms):
                            "passed": all(mp.mpf(r["excited_weight_upper"]) < mp.mpf("1e-10") for r in rows)}],
            "durationMs": int(duration_ms)}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
-    (HERE / "h2plus-certified-c5-residual.witness.json").write_text(
-        json.dumps(q0_stamped(out, "independent",
-            reason="reads no value of q0: exact rational H2+ C5.1 residual bound in atomic units"), indent=2, default=_mpf_strict_json_default) + "\n")
+    atomic_write_json(
+        HERE / "h2plus-certified-c5-residual.witness.json",
+        q0_stamped(out, "independent",
+            reason="reads no value of q0: exact rational H2+ C5.1 residual bound in atomic units"),
+        indent=2, ensure_ascii=True)
     print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
@@ -204,7 +219,7 @@ if __name__ == "__main__":
         dt_ms = int(1000 * (time.time() - t0))
         cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
         cache[str(idx)] = {"row": row, "durationMs": dt_ms}
-        cache_path.write_text(json.dumps(cache, indent=2, default=_mpf_strict_json_default) + "\n")
+        atomic_write_json(cache_path, cache, indent=2, ensure_ascii=True)
         print(json.dumps(row, indent=1, default=_mpf_strict_json_default), dt_ms / 1000.0)
     elif len(sys.argv) == 3 and sys.argv[1] == "--assemble":
         cache = json.loads(Path(sys.argv[2]).read_text())
