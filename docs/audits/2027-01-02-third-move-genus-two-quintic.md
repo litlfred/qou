@@ -64,7 +64,7 @@ I checked the fixed points by computer: four for a 5-cycle; two for a product of
 ## What the reader should know about the Recycle Bin
 
 - **The chapter closing** has a second paragraph on giant dipole resonances and on neutron stars. No other page describes this work. Its Lean files and computations stay where they are; only the paragraph goes.
-- **The unrelated paragraph** is on the weak mixing angle, hyperbolic volumes of leptons and a Stokes multiplier. *Observations* discusses these.
+- **The unrelated paragraph** is on the weak mixing angle, the hyperbolic volumes of knots for the leptons, and a Stokes multiplier. *Observations* has the first and the third. The second is a negative result: with the rule used for the muon, the volumes of a whole class of knots fall short of the tau mass by a factor of at least $4.65$. In the paper it stood only here. It stays recorded in `docs/audits/2026-12-30-f8-f33-f45-strand-equality-volume-and-stokes-audit.md`.
 
 ## Literature
 
