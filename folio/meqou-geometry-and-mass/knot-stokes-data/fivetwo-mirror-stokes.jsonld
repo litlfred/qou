@@ -12,7 +12,7 @@
   ],
   "label": "prop:fivetwo-mirror-stokes",
   "kind": "proposition",
-  "title": "The mirror image of $5_2$ changes the signs of its Stokes constants and does not exchange them",
+  "title": "At $q = 0$ the mirror image of $5_2$ changes the signs of the Stokes constants and does not exchange them",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-fivetwo-stokes-unimodular",
     "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-stokes-leading"
