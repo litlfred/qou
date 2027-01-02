@@ -2,7 +2,8 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:vertex-localisation-model-scope",
-  title: "A model for vertices on the exceptional divisor and a limit on completeness",
+  renamedFrom: ["meqou-foundations:rem:vertex-localisation-model-scope"],
+  title: "A model for vertices on the exceptional divisor",
   interprets: "conj:vertex-is-exceptional-divisor",
   lean: { ref: "qou:QOU.EightfoldWay.ColourVsCharmBoyleResonanceExceptionalVertexAndQDilog.refutes_base_shift_and_unrestricted_noninjective_completeness" },
   uses: ["conj:vertex-is-exceptional-divisor"],

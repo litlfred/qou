@@ -14,7 +14,7 @@
   "kind": "prose",
   "title": "Classification",
   "uses": [
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth"
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth"
   ],
   "text": "intro-classification.md",
   "meta": {
