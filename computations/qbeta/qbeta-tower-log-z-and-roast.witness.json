@@ -243,13 +243,17 @@
     ]
   },
   "provenance": {
-    "headSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
+    "headSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
     "producer": "computations/qbeta/qbeta_tower_log_z_and_roast_probe.py",
-    "elapsed_sec": 4.244
+    "elapsed_sec": 3.45
   },
-  "engine": "python",
-  "computedAt": "2026-12-23T00:07:55.542148+00:00",
   "scriptFile": "qbeta_tower_log_z_and_roast_probe.py",
-  "scriptHash": "7f8ac89ec221",
-  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63"
+  "scriptHash": "6e1f693f2bb4",
+  "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+  "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T11:34:03.890814+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
