@@ -880,3 +880,7 @@ Reader: conj:confinement-phase-boundaries names a program that is strictly feasi
 
 OWNER: "\1/alphua. = 1/80 + 1/some other loop terms ?". Answer, NOT read: in the form 1/alpha = 80.29 + sum 1/r_i, the parallel law with the edge as one path and each charged pair loop as another. The sign found in #22955 (a loop favours the charge) is the one screening needs. Needed sum 56.7, for comparison only. Missing: r per step from the model, the sign of the carriers of V, the length of an edge. With session_01EucfRm6QEdDzqJjxFoTDu5.
 Volume II: BEFORE/AFTER for three remarks is at 1852548ed0 on claude/streamline-core-2027-01-01; second reader checks the final file, then two cards (corrections; conj:confinement-phase-boundaries).
+
+## 2027-01-02, about 16:40Z, swarm manager #2
+
+OWNER: "dual strands are the parrallel..". Reading, NOT read: the parallel path to the edge is a strand X with its dual X*, cup to cap, total charge 0; between them the flux changes by Q. Open: weight of the pair per tick from T, exclusion (so the parallel law may hold only to first order), fermion sign. With session_01EucfRm6QEdDzqJjxFoTDu5.
