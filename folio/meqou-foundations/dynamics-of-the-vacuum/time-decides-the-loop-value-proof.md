@@ -14,4 +14,10 @@ $$
 $$
 Put $\varepsilon = a\, r^{-1} q^{-k}$. Then $\varepsilon^2 = 1$, and $d = \varepsilon\, [k]$.
 
-**Item 4.** We have $T_{\emptystrand} = \mathrm{id}$, and $T$ is natural. So $T$ on $Y^{\otimes k}$, followed by the volume form $\omega \colon Y^{\otimes k} \to \emptystrand$, is $\omega$. The time of $k$ strands is $a^k$ times the full twist, which has $k(k-1)$ crossings. Each crossing multiplies $\omega$ by $-r q^{-1}$. So $a^k\, (r q^{-1})^{k(k-1)} = 1$, because $k(k-1)$ is even. With $a = \varepsilon\, r\, q^k$ this is $\varepsilon^k\, r^{k^2} q^k = (\varepsilon\, r^k q)^k = 1$. By [item 4 of the dimension formula](#prop:strand-dimension-duality) $(r^k q)^2 = 1$, so $(\varepsilon\, r^k q)^2 = 1$. For odd $k$ both together give $\varepsilon\, r^k q = 1$, and $\varepsilon = (r^k q)^{-1} = r^k q$. If $(r q^{-1})^{k-1}\, a = 1$, then $\varepsilon\, r^k q = 1$ directly. $\square$
+**Item 4.** By item 3, $a^2 = r^2 q^{2k}$. So $g^2 = (r q^{-1})^{2k-2}\, r^2 q^{2k} = r^{2k} q^2 = (r^k q)^2$. This is $1$ by [item 4 of the dimension formula](#prop:strand-dimension-duality).
+
+For $g^k = 1$ we use the volume form $\omega \colon Y^{\otimes k} \to \emptystrand$. Since $T$ is natural and $T_{\emptystrand} = \mathrm{id}$, we have $\omega \circ T_{Y^{\otimes k}} = \omega$. By the time axiom, $T_{Y \otimes Y^{\otimes j}}$ is $T_Y \otimes T_{Y^{\otimes j}}$ composed with the double braiding of $Y$ with $Y^{\otimes j}$. This double braiding has $2j$ crossings of neighbours, and each of them multiplies $\omega$ by $-r q^{-1}$. So by induction on the number of strands
+$$
+  \omega = \omega \circ T_{Y^{\otimes k}} = a^k\, (-r q^{-1})^{k(k-1)}\, \omega .
+$$
+The number $k(k-1)$ is even, so $\omega = g^k\, \omega$. By the [page on the coform](#prop:two-eigenvalue-strand) there is a map $\omega^* \colon \emptystrand \to Y^{\otimes k}$ with $\omega\, \omega^* = \mathrm{id}$. So $g^k - 1$ acts as zero on $\emptystrand$, hence on $Y$, and $g^k = 1$. For odd $k = 2m + 1$ we get $1 = g^k = (g^2)^m\, g = g$. $\square$

@@ -14,14 +14,26 @@ We write $[k] = q^{k-1} + q^{k-3} + \dots + q^{1-k}$.
 
 2. *Suppose that only the scalar $0$ acts as zero on $Y$. If $b$ is a unit with $(x + y)\,d = b + x y\, b^{-1}$, then $(a - b)(a b - x y) = 0$. So if $R$ is a domain, then for given $x$, $y$ and $d$ there are at most two times, $a$ and $x y / a$.*
 
-3. *Let $Y$ also be a strand of degree $k \ge 2$ with trivial determinant, as in the [dimension formula](#prop:strand-dimension-duality), with units $r$, $q$ and $x = r q$, $y = -r q^{-1}$. Suppose that only the scalar $0$ acts as zero on $Y$. Then*
+3. *Let $x = r q$ and $y = -r q^{-1}$, where $r$, $q$ and $[1], \dots, [k]$ are units and $k \ge 2$. Let $Y$ be a strand of degree $k$ with trivial determinant, as in the [dimension formula](#prop:strand-dimension-duality): each crossing acts on the volume form $Y^{\otimes k} \to \emptystrand$ by $-r q^{-1}$, and every map from $Y^{\otimes (k+1)}$ on which each crossing acts by $-r q^{-1}$ is zero. Suppose that only the scalar $0$ acts as zero on $Y$. Then*
 $$
   a = \varepsilon\, r\, q^k \qquad \text{and} \qquad d = \varepsilon\, [k] \qquad \text{with } \varepsilon \in R , \; \varepsilon^2 = 1 .
 $$
 
-4. *In item 3, $(\varepsilon\, r^k q)^k = 1$. For odd $k$ this gives $\varepsilon = r^k q$.*
+4. *Under the conditions of item 3, let $g = (r q^{-1})^{k-1}\, a$. Then $g^2 = 1$ and $g^k = 1$. So for odd $k$*
+$$
+  (r q^{-1})^{k-1}\; a = 1 .
+$$
 
-So for a strand of degree $k$ with trivial volume, the value of the loop is the quantum integer $[k]$ up to the factor $\varepsilon$, which is a sign if $R$ is a domain. For a [fundamental strand](#def:fundamental-object), axiom W2 says $(r q^{-1})^{k-1}\, a = 1$. Then $\varepsilon = r^k q$ for even $k$ too.
+So for a strand of degree $k$ with trivial determinant, the value of the loop is the quantum integer $[k]$ up to the factor $\varepsilon$, which is a sign if $R$ is a domain.
+
+*The axiom on antisymmetry.* Axiom W2 of a [fundamental strand](#def:fundamental-object) has several parts. One of them is an equation between the time $a$ and the scalar $c$ by which a crossing acts on the volume form: $(-c)^{k-1}\, a = 1$. Let $Y$ be a fundamental strand that satisfies the conditions of item 3, so $c = -r q^{-1}$. Then the equation is $g = 1$.
+
+- For odd $k$ it follows from the other conditions, by item 4. An example is a strand of degree three whose crossing has two eigenvalues.
+- For even $k$ only $g^2 = 1$ follows, and the axiom fixes the sign.
+
+The other parts of W2 are assumed here. [The notes on the axioms](#rem:qou-axioms-notes) say that the time axiom alone gives $g^k = 1$. The equation $g^2 = 1$ needs also the two eigenvalues and $T_{X^\vee} = (T_X)^\vee$.
+
+*The sign in even degree.* Suppose that every object of $\mathbf{C}$ is the sum of an even and an odd part, that there are no maps between even and odd objects except zero, that the degrees add under $\otimes$, and that $Y$ is odd. Replace $T$ by $-T$ on the odd parts. This is again a time operator that respects duals. The crossing does not change, but $a$, $d$ and $g$ change the sign. So for even $k$ the conditions of item 3 do not decide the sign. For odd $k$ and $R \ne 0$ there is no such grading, because the volume form would be a map from an odd object to an even one.
 
 *Examples.*
 
