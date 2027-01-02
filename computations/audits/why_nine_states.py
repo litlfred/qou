@@ -1,0 +1,160 @@
+"""Points, curves and shapes: exact checks for 2027-01-02-why-nine-states.md. Whole numbers and fractions only."""
+from collections import Counter
+from fractions import Fraction
+from itertools import combinations_with_replacement
+from math import comb, gcd
+
+
+# 1. Weights of the coefficients of x^p = y^m under x -> s^m x, y -> s^p y
+def shapes(p, m):
+    """Coefficients of x^i y^j, i < p-1, j < m-1: the shapes near the tip."""
+    return sorted(p * m - i * m - j * p for i in range(p - 1) for j in range(m - 1))
+
+
+def step(w):
+    d = {b - a for a, b in zip(w, w[1:])}
+    return d.pop() if len(d) == 1 else None
+
+
+assert shapes(3, 5) == [1, 4, 6, 7, 9, 10, 12, 15]
+print("T(3,5) weights", shapes(3, 5), " T(2,9) weights", shapes(2, 9))
+ladders = [(p, m) for m in range(3, 30) for p in range(2, m) if gcd(p, m) == 1
+           and len(shapes(p, m)) > 1 and step(shapes(p, m))]
+assert all(p == 2 for p, _ in ladders) and len(ladders) == 14
+for g in range(1, 14):
+    n = 2 * g + 1
+    w = shapes(2, n)
+    assert w == list(range(4, 2 * n + 1, 2)) and len(w) == 2 * g
+    assert [2] + w == [2 * k for k in range(1, n + 1)]          # with the shift: one for each point
+print("one constant step only for two sheets; 2g shapes, 2g + 1 with the shift")
+
+
+# 2. Swap points: degree in y of the discriminant of a cover with p sheets, and of the closed surface
+for p, m in ((2, 9), (3, 5), (2, 10), (4, 7)):
+    print("sheets", p, "crossings", m, "-> swap points in the window", (p - 1) * m)
+assert [2 * (4 + p - 1) for p in (2, 3)] == [10, 12]            # Riemann-Hurwitz, closed, genus 4
+
+# 3. n points: the configurations kept by the dilation are k points at one end and n-k at the other
+for n in range(1, 12):
+    fixed = [Counter(c) for c in combinations_with_replacement((1, -1), n)]
+    weights = Counter(c[1] - c[-1] for c in fixed)
+    assert weights == Counter(range(-n, n + 1, 2))              # [n+1], each once
+    one_held = Counter({k + 1: 1 for k in range(1 - n, n, 2)})  # q [n]
+    assert weights == one_held + Counter({-n: 1})
+
+# 4. Counts that agree only for genus 4
+assert [g for g in range(2, 200) if 3 * g - 3 == 2 * g + 1] == [4]
+
+
+# 5. Icosahedral group: binary forms as lists, entry i = coefficient of x^(d-i) y^i
+def diff(f, a, b):
+    """a times d/dx, b times d/dy."""
+    for _ in range(a):
+        d = len(f) - 1
+        f = [(d - i) * f[i] for i in range(d)]
+    for _ in range(b):
+        d = len(f) - 1
+        f = [i * f[i] for i in range(1, d + 1)]
+    return f
+
+
+def mul(f, g):
+    r = [Fraction(0)] * (len(f) + len(g) - 1)
+    for i, a in enumerate(f):
+        for j, b in enumerate(g):
+            r[i + j] += a * b
+    return r
+
+
+def transvectant(f, g, k):
+    out = None
+    for i in range(k + 1):
+        t = [(-1) ** i * comb(k, i) * c for c in mul(diff(f, k - i, i), diff(g, i, k - i))]
+        out = t if out is None else [a + b for a, b in zip(out, t)]
+    return out
+
+
+def reduce(rows):
+    rows, piv, r = [[Fraction(x) for x in row] for row in rows], [], 0
+    for c in range(len(rows[0])):
+        k = next((i for i in range(r, len(rows)) if rows[i][c]), None)
+        if k is None:
+            continue
+        rows[r], rows[k] = rows[k], rows[r]
+        rows[r] = [x / rows[r][c] for x in rows[r]]
+        for i in range(len(rows)):
+            if i != r and rows[i][c]:
+                u = rows[i][c]
+                rows[i] = [x - u * y for x, y in zip(rows[i], rows[r])]
+        piv.append(c)
+        r += 1
+    return rows[:r], piv
+
+
+def kernel(m):
+    rows, piv = reduce(m)
+    n = len(m[0])
+    out = []
+    for c in (c for c in range(n) if c not in piv):
+        v = [Fraction(0)] * n
+        v[c] = Fraction(1)
+        for row, p in zip(rows, piv):
+            v[p] = -row[c]
+        out.append(v)
+    return out
+
+
+f12 = [Fraction(0)] * 13                    # Klein: x y (x^10 + 11 x^5 y^5 - y^10)
+f12[1], f12[6], f12[11] = Fraction(1), Fraction(11), Fraction(-1)
+unit = lambda d, i: [Fraction(int(j == i)) for j in range(d + 1)]
+assert not any(transvectant(f12, f12, 4))   # the mark of the icosahedral form
+images = [transvectant(f12, unit(6, i), 6) for i in range(7)]
+op = [[images[j][i] for j in range(7)] for i in range(7)]       # an invariant map on degree 6
+spaces = {}
+scale = op[0][0] if op[0][0] else next(x for r in op for x in r if x)
+for num in range(-400, 401):
+    lam = abs(scale) * Fraction(num, 20)
+    k = kernel([[op[i][j] - (lam if i == j else 0) for j in range(7)] for i in range(7)])
+    if k:
+        spaces[lam / abs(scale)] = k
+print("invariant map on binary forms of degree 6: eigenvalue (scaled) -> dimension",
+      {str(k): len(v) for k, v in spaces.items()})
+three = next(v for v in spaces.values() if len(v) == 3)         # the second 3 of the group
+assert sum(len(v) for v in spaces.values()) == 7
+products = [mul(unit(2, i), v) for i in range(3) for v in three]
+rank = len(reduce(products)[1])
+print("products (degree 2) x (second 3, degree 6) in degree 8: rank", rank, "of 9")
+assert rank == 9
+
+
+# 6. The form V + t V^T of a tree of curves: the chain of 8 and E8
+def padd(a, b, k=1):
+    n = max(len(a), len(b))
+    return [(a[i] if i < len(a) else 0) + k * (b[i] if i < len(b) else 0) for i in range(n)]
+
+
+def pmul(a, b):
+    r = [0] * (len(a) + len(b) - 1)
+    for i, u in enumerate(a):
+        for j, v in enumerate(b):
+            r[i + j] += u * v
+    return r
+
+
+def tree_det(edges, n):
+    """Leaf rule: det = (1+t) det(without leaf) - t det(without leaf and its neighbour)."""
+    def go(left):
+        if not left:
+            return [1]
+        nb = {v: [w for w in left if (v, w) in edges or (w, v) in edges] for v in left}
+        leaf = next(v for v in left if len(nb[v]) <= 1)
+        out = pmul([1, 1], go(left - {leaf}))
+        return padd(out, pmul([0, 1], go(left - {leaf, nb[leaf][0]})), -1) if nb[leaf] else out
+    return go(frozenset(range(n)))
+
+
+a8 = tree_det({(i, i + 1) for i in range(7)}, 8)
+e8 = tree_det({(i, i + 1) for i in range(6)} | {(2, 7)}, 8)
+print("chain of eight:", a8, " E8:", e8, " at t = 1:", sum(a8), sum(e8))
+assert a8 == [1] * 9 and e8 == [1, 1, 0, -1, -1, -1, 0, 1, 1]
+print("all checks pass")
