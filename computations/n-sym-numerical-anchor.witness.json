@@ -1,13 +1,13 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:30:48.863843+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2027-01-02T13:42:09.412588+00:00",
+  "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
   "durationMs": 0,
   "computation": "n-sym-numerical-anchor",
   "scriptFile": "n_sym_numerical_anchor.py",
-  "scriptHash": "b74b659ab96f",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "07117b841b64",
+  "scriptCommitSha": "ae47d76d377cef4eb1e2cd6abcaa9d1355a1a285",
   "precisionMetadata": {
     "compute_dps": 200,
     "output_dps": 60,

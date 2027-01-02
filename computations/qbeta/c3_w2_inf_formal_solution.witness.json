@@ -2,11 +2,11 @@
   "schema": "witness/v1",
   "engine": "python+sympy",
   "scriptFile": "c3_w2_inf_formal_solution.py",
-  "commitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+  "commitSha": "7ede81a042c13d2ed1501d376b704eea03740f87",
   "description": "W2 inf: explicit formal solution of C1 at infinity, c_{m+1}=c_m(1+(q-1)q^m+(q-1)q^{2m}); deg_q(c_n)=n^2 (q-Gevrey-1/2 divergence, the Stokes signature). Symbolic.",
   "computation": {
     "script": "computations/qbeta/c3_w2_inf_formal_solution.py",
-    "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+    "scriptCommitSha": "f235af758730aa6bd06fc9eee3c55f31120d5afc",
     "scriptHash": "c813f2115fe7"
   },
   "results": {
@@ -39,8 +39,8 @@
   "verdict": "CONFIRMED: C1 formal solution at inf has deg_q(c_n)=n^2 exactly (q-Gevrey divergence). The Stokes multipliers U in C^2 (Borel-summed sector difference) remain the RSZ-wild residual.",
   "scope": "Formal solution + growth only; Stokes summation is the residual. No fit.",
   "scriptHash": "c813f2115fe7",
-  "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
-  "computedAt": "2026-12-30T13:53:01.110156+00:00",
+  "scriptCommitSha": "f235af758730aa6bd06fc9eee3c55f31120d5afc",
+  "computedAt": "2027-01-02T14:04:02.059807+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

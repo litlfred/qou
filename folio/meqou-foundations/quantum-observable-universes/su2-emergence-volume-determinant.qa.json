@@ -77,7 +77,7 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:qou-sw31-verifier",
+          "id": "agent:qou-vwl3-proof-reader",
           "version": "v1"
         },
         "reviewed_at": "2027-01-02T10:15:00.000Z",

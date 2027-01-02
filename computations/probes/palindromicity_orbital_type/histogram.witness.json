@@ -82,10 +82,10 @@
   },
   "scriptFile": "histogram_probe.py",
   "scriptHash": "d3f1f602a39f",
-  "scriptCommitSha": "54000809cb631de1f70934b8a90c6b25bebe3313",
-  "commitSha": "54000809cb631de1f70934b8a90c6b25bebe3313",
+  "scriptCommitSha": "251fc667f7e8eeae0cbe7cd41af35c57059f8f0a",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "python-stdlib",
-  "computedAt": "2027-01-02T00:15:01.200410+00:00",
+  "computedAt": "2027-01-02T13:55:20.316481+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

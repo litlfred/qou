@@ -103,7 +103,7 @@
   ],
   "checks_passed": 6,
   "checks_total": 6,
-  "computedAt": "2026-12-22T19:02:34.273658+00:00",
+  "computedAt": "2027-01-02T12:20:28.008068+00:00",
   "conjecture_retracted": "'REV ~ A sqrt(2n)' was conjectured with this probe and is REFUTED as an asymptotic equality by rev_constant_conjecture_correction_probe.py; A sqrt2 = 5.0959 is a LOWER BOUND on the constant, not its value",
   "dps": 60,
   "probe": "rev_sublinearity_closed_probe",
@@ -114,8 +114,11 @@
   "result": "Omega(sqrt n) <= REV_n <= O(n^{3/4}) -- sub-linearity PROVED",
   "still_open": "tightness; the 3/4 exponent is not believed sharp",
   "upper_bound_constant": "5.9923333939318587431",
-  "engine": "python",
   "scriptFile": "rev_sublinearity_closed_probe.py",
-  "scriptHash": "0700756f82f9",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "65fef855f114",
+  "scriptCommitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+  "commitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+  "engine": "mpmath",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

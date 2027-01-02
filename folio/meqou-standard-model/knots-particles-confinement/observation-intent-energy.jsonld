@@ -15,7 +15,8 @@
   "title": "Intent and the energetic cost of observation",
   "uses": [
     "papers/meqou-foundations/blocks/def-observation",
-    "papers/meqou-standard-model/blocks/def-crossing-energy"
+    "papers/meqou-standard-model/blocks/def-crossing-energy",
+    "papers/meqou-foundations/blocks/prop-observation-energy"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-observation",
   "tags": [

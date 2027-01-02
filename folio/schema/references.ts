@@ -1451,6 +1451,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // multiple authors (e.g. `kazhdan-lusztig1979`).
 
   // ── Conway 1976 (On Numbers and Games / surreal numbers) ──────
+  { id: "conway1970" },
   { id: "conway1976" },
 
   // ── Gonshor 1986 (sign-sequence construction) ────────────────
