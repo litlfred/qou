@@ -349,6 +349,8 @@ export default chapter({
         "klein-bring-icosahedral-bridge",
         "klein-bring-icosahedral-bridge-proof",
         "klein-bring-icosahedral-reading",
+        "loop-value-at-a-level-is-rigid",
+        "loop-value-at-a-level-is-rigid-proof",
         "separable-algebras-level-k",
         "separable-algebras-level-k-proof",
         "type-d-algebra-level-k",
