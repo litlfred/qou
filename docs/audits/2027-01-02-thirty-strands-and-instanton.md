@@ -37,7 +37,7 @@ index six, from the action on cosets. This replaces the Riemann–Hurwitz formul
 2. G reducible. If G is finite modulo the centre, it embeds in ℤ as above. Otherwise its canonical reduction system is not empty and is invariant under N(G). Collapse the outermost curves.
    The image of G is irreducible or finite modulo the centre, so if it is commutative it embeds in ℤ². The braid inside a kept tube is found by forgetting the other strands, so it is a homomorphism on the stabiliser.
 
-**What is not claimed.** (T), (Z) and (R) are not proved in Lean. A hypothesis could be inconsistent without anyone noticing; (T), (Z) and (R) are published theorems or follow from them as above.
+**What is not claimed.** (T), (Z) and (R) are not proved in Lean.  (Later the same day (T) and (Z) were proved: 2027-01-02-braid-torsion-and-centre.md.) A hypothesis could be inconsistent without anyone noticing; (T), (Z) and (R) are published theorems or follow from them as above.
 
 **Note on the library.** `triangle_rank_two` extends an existing file of `MathlibExt`. It is general and should move to the mathlib4 fork with that file (bean qou-cxgm).
 

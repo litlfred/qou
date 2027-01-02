@@ -43,6 +43,8 @@ export default chapter({
         "full-turn-reversal",
         "full-turn-reversal-proof",
         "ribbon-full-twist-figure",
+        "braid-group-torsion-centre",
+        "braid-group-torsion-centre-proof",
         "frobenius-integration",
         "yekutieli-stokes-remark",
         "qou-su2",
