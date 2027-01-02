@@ -84,13 +84,12 @@ theorem labelled_unit_not_generated [MonoidalPreadditive (Graded C M)] (h1 : �
 looks at the unit with label `0`. If every natural family `X ⟶ X` passes through the frame, as it does
 for a universal one, then `m = 0`. So the aether of `NeutralCharge.extend`, which does not see the
 label, is only a chosen frame. -/
-theorem frame_sees_label (h1 : 𝟙 (𝟙_ C) ≠ 0) (A : Graded C M) (δ : ∀ X : Graded C M, X ⟶ A ⊗ X)
+theorem frame_sees_label [DecidableEq M] (h1 : 𝟙 (𝟙_ C) ≠ 0) (A : Graded C M) (δ : ∀ X : Graded C M, X ⟶ A ⊗ X)
     (m : M) (hm : (δ (line C m)).1 = (δ (line C 0)).1)
     (hu : ∀ φ : ∀ X : Graded C M, 𝟙_ (Graded C M) ⊗ X ⟶ 𝟙_ (Graded C M) ⊗ X,
       (∀ (X Y : Graded C M) (f : X ⟶ Y), φ X ≫ 𝟙_ _ ◁ f = 𝟙_ _ ◁ f ≫ φ Y) →
       ∃ g : 𝟙_ (Graded C M) ⊗ A ⟶ 𝟙_ (Graded C M),
         ∀ X, φ X = 𝟙_ _ ◁ δ X ≫ (α_ _ _ _).inv ≫ g ▷ X) : m = 0 := by
-  classical
   by_contra h0
   obtain ⟨g, hg⟩ := hu (fun X => if X.deg = 0 then 𝟙 _ else 0) (by
     intro X Y f
@@ -124,7 +123,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [Mon
 
 /-- **No hidden label**, the statements together: the unit with a label that no strand carries has a
 dual, is not built from the strands, and no universal frame looks at it as it looks at `𝟙`. -/
-theorem no_hidden_label {M : Type} [AddCommGroup M] [MonoidalPreadditive (Graded C M)]
+theorem no_hidden_label {M : Type} [AddCommGroup M] [DecidableEq M] [MonoidalPreadditive (Graded C M)]
     (h1 : 𝟙 (𝟙_ C) ≠ 0) {m : M} (hm : m ≠ 0) :
     Nonempty (ExactPairing (line C m) (line C (-m))) ∧
     (∀ S : Graded C M → Prop, (∀ A, S A → A.deg = 0) → ¬ Generated S (line C m)) ∧
@@ -372,9 +371,9 @@ theorem _root_.QOU.StandardModel.Axioms.neutrino [MathlibExt.BalancedCategory C]
     rw [MathlibExt.BalancedCategory.twist_unit, Category.comp_id] at n
     rw [← cancel_mono i.hom, Category.id_comp]
     exact n
-  · let E : (generations g (0, 0) ⊗ generations g' (0, 0) ⟶ 𝟙_ C) ≃ₗ[R] (𝟙_ C ⟶ 𝟙_ C) :=
-      Linear.homCongr R ((i ⊗ᵢ i') ≪≫ λ_ _) (Iso.refl _)
-    exact ⟨fun r => E.symm (r • 𝟙 (𝟙_ C)), E.symm.bijective.comp hR, by simp⟩
+  · let E : (generations g (0, 0) ⊗ generations g' (0, 0) ⟶ 𝟙_ C) ≃ (𝟙_ C ⟶ 𝟙_ C) :=
+      ((i ⊗ᵢ i') ≪≫ λ_ _).homCongr (Iso.refl _)
+    exact ⟨fun r => E.symm (r • 𝟙 (𝟙_ C)), E.symm.bijective.comp hR, by simp [E]⟩
   · intro h0
     apply weinberg_ne_zero h1 vol e
     have hp : doubletHiggs vol e = d.inv ▷ H ≫ p := by simp [p]
