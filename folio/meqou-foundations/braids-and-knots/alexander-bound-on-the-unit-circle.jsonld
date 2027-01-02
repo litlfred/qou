@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-alexander-bound-on-the-unit-circle",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:alexander-bound-on-the-unit-circle",
+  "kind": "proposition",
+  "title": "A bound for the Alexander polynomial on the unit circle from the number of strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-alexander-values-of-closed-three-braids",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-alexander-bound-on-the-unit-circle"
+  ],
+  "cites": [
+    "references/jones1985"
+  ],
+  "tags": [
+    "alexander-polynomial",
+    "burau",
+    "unitary",
+    "braid-index"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.qNat_mul_norm_conway_le",
+  "text": "alexander-bound-on-the-unit-circle.md",
+  "provenance": "authored"
+}
