@@ -453,8 +453,11 @@
  ],
  "q0Anchor": "independent",
  "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor",
- "engine": "python",
- "computedAt": "2027-01-01T23:58:38.442252+00:00",
- "scriptHash": "69cd3fba77bd",
- "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4"
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:23:36.122039+00:00",
+ "scriptHash": "adb80c9878d6",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

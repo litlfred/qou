@@ -14,7 +14,7 @@ export default conjecture({
   ],
   uses: [
     "sec:p-vs-np-boundary-intro",
-    "meqou-standard-model:conj:p-bandwidth-bound",
+    "meqou-standard-model:rem:p-bandwidth-bound",
     "meqou-standard-model:def:polynomial-observable-subcategory",
     "meqou-standard-model:def:computational-boundary",
     "meqou-geometry-and-mass:rem:aether-gm-torsion",

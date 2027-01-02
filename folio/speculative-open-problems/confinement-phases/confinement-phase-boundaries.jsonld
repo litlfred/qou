@@ -22,6 +22,9 @@
     "papers/meqou-standard-model/blocks/thm-parity-regime-selection",
     "papers/meqou-standard-model/blocks/rem-deconfinement-golden-threshold"
   ],
+  "cites": [
+    "references/alizadeh-haeberly-overton-1997"
+  ],
   "tags": [
     "phase",
     "phase-boundary",
