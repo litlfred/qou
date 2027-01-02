@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-neutron-stars-five-equations",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:neutron-stars-five-equations",
+  "kind": "remark",
+  "title": "Neutron stars with five equations of state",
+  "interprets": "papers/meqou-standard-model/blocks/chap-nuclear-interactions",
+  "cites": [
+    "references/fonseca2021-j0740",
+    "references/riley2021-nicer",
+    "references/abbott2018-gw170817",
+    "references/hinderer2008"
+  ],
+  "tags": [
+    "neutron-star",
+    "equation-of-state",
+    "tidal-deformability",
+    "comparison"
+  ],
+  "text": "neutron-stars-five-equations.md",
+  "provenance": "authored"
+}

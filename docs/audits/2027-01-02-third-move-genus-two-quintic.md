@@ -1,6 +1,6 @@
 # The third move: the curve of genus 2, and the end of the nuclear chapter
 
-Draft, 2027-01-02. Nothing is merged before the owner has seen it.
+2027-01-02. The owner agreed to this cut on 2027-01-02, with the paragraph on giant dipole resonances and neutron stars kept in the speculations.
 
 ## What moves
 
@@ -16,7 +16,8 @@ The last section of *Nuclear Interactions and Binding*, "Varying Euler Character
 | `rem:e-minus-one`, `rem:q-zero-stokes-region-identification` | speculations | no word changed |
 | `rem:u1-phase-tube` | stays in the main volumes, beside the one proof that uses it, in *Fluid Dynamics of the Brane* | shortened, 232 words to about 75 |
 | `prop:tetrahedron-edge-q-weyl-bridge` with its proof, and `rem:tetrahedron-compact-vs-noncompact-duality` | stay for now | no word changed; the proposition is planned for MathlibContrib, and the remark explains it |
-| section opening, table, chapter closing | Recycle Bin | |
+| section opening, table | Recycle Bin | |
+| chapter closing | first paragraph to the Recycle Bin; second to the speculations, *Open Questions on Nuclei* | the second is now two pages, checked sentence by sentence (see below) |
 
 The new chapter in the speculations is "Bring's Surface and the Curve $y^2 = x^5 - 1$". The old text of every changed or removed page is in the Recycle Bin, `retired-blocks/2027-01-02-varying-euler`.
 
@@ -61,9 +62,22 @@ I checked the fixed points by computer: four for a 5-cycle; two for a product of
 - The chapter opening no longer announces "other Euler characteristics".
 - In `symmetry-preserving-leptons` the last sentence goes. It said that the electron and the muon "fit into the $\mathbb{Z}_5$-graded structure" of $\mathcal{X}_5$, and pointed to a page that leaves. No page shows such a fit.
 
+## The paragraph that is kept
+
+The chapter closing had one paragraph on giant dipole resonances and neutron stars. It is now `rem:giant-dipole-resonances` and `rem:neutron-stars-five-equations`. I compared each statement with its Lean file and its computation. Three did not hold, or said too much.
+
+| The paragraph said | What is there | The page says |
+|---|---|---|
+| two equations of state clear "all four astrophysical benchmarks" | the second, touching bags, has $\Lambda_{1.4} = 603$; the bound is $580$ | five equations were tried; one meets all four; the model does not say which to take, so this is not a prediction |
+| the stars are "unconditionally causal" | the speed of sound was computed up to eight times the normal density, and one equation is capped by hand | that |
+| the invariants of the lattice "extend directly" to both subjects, "without fitted parameters" | the lattice supplies the density and the symmetry energy; the rest are known models of nuclear physics; for the resonances, twelve combinations of choices are possible and none is selected | both said openly |
+
+The mass $2.02$, the radius $12.60$ km and the relation between polarizability and neutron skin are as in the files. Lean proves the relations between the formulas, not the formulas and not the stars.
+
+A correction to what I wrote before: I had said that no other page covers this work. That is true of the resonances. For neutron stars, *Predictions and Falsifiers* has a passage (`prose:dense-matter-and-palatini-gravity-falsifiers`) with two of the five equations and the other value of the symmetry energy. The new page links to it. That passage is unchanged here.
+
 ## What the reader should know about the Recycle Bin
 
-- **The chapter closing** has a second paragraph on giant dipole resonances and on neutron stars. No other page describes this work. Its Lean files and computations stay where they are; only the paragraph goes.
 - **The unrelated paragraph** is on the weak mixing angle, the hyperbolic volumes of knots for the leptons, and a Stokes multiplier. *Observations* has the first and the third. The second is a negative result: with the rule used for the muon, the volumes of a whole class of knots fall short of the tau mass by a factor of at least $4.65$. In the paper it stood only here. It stays recorded in `docs/audits/2026-12-30-f8-f33-f45-strand-equality-volume-and-stokes-audit.md`.
 
 ## Literature
@@ -72,6 +86,5 @@ Riera and Rodríguez (1992) and Braden and Northover (2012) for the Jacobian of 
 
 ## Before it can merge
 
-- The owner's yes to this cut.
-- A fresh reading of the corrected pages, and of `bn-mtc-action`, where one link in the proof changed.
+- A fresh reading of the two new pages. The corrected pages have been read.
 - No Lean file changes. No Lean build was run.
