@@ -13,3 +13,106 @@ Owner, relayed by the swarm manager: "and need to be able to do tetrahedral flip
 - **F6. The book's operator.** `tr D⁴` of the twisted operator, to second order in the phases, with the two cell conventions of the earlier notes.
 
 Not blind. Known before: the manager's negative result for the 2-3 move, the target `[9][10]`, the state-sum theorem `face_two_three`. My hand argument for F1 to F3 was sketched before this commit; the scripts and the Lean were not written.
+
+The rules were committed in c0953844187.
+
+## 2. Answer
+
+1. **Light as curvature squared, one weight on each face, does not allow the tetrahedral flip.** This holds for every choice of weights, in every dimension from three on, also when the weights depend on `q`.
+2. **It does allow the other move, one new corner inside a cell,** exactly when the weights of the new faces are products (for positive weights). An overall factor passes through, so no strength is fixed.
+3. **The 6j network allows the flip because it has light of strength zero.** A published result says it: three-dimensional SU(2) gauge theory is the 6j network *with one more term*, and that term breaks the invariance. The strength sits in that term and is put in by hand.
+4. **The flip gives `[n][n+1]` if the outer triangle has the vacuum colour and the spokes have the colours `n-1` and `n`.** In general it gives `[a+1][b+1]`. So the last colour follows from the neighbours, each colour counts once by its own loop, and the neighbours 8 and 9 are still put in by hand.
+5. **The book's operator `D⁴` does not allow the flip either,** with or without cells, up to boundary terms on single faces.
+
+## 3. Light and the moves (question a)
+
+**All moves.** Take `N = D + 2` corners, split in `A` (`k` corners) and `B` (`l` corners). Before the move a set of corners is there if it misses a corner of `A`, after it if it misses a corner of `B`. So the new inner faces are the triangles that contain `A`, and the old ones those that contain `B`.
+
+| Move | What is new inside | Light |
+|---|---|---|
+| `1 → l`, `l ≥ 3` | a corner, `l` edges | allowed with product weights |
+| `2 → 2` (two dimensions) | one edge on each side | allowed: two weights in series |
+| `2 → l`, `l ≥ 3` | one edge, `l` faces (the face `B` disappears if `l = 3`) | **not allowed** |
+| `3 → l`, `l ≥ 3` | one face `A`, no edge (the face `B` disappears if `l = 3`) | **not allowed** |
+| `k → l`, both `≥ 4` | no edge and no face | nothing to see |
+
+Three dimensions have `1 → 4` and `2 → 3`; four have `1 → 5`, `2 → 4` and `3 → 3`.
+
+**Why `2 → l` fails.** Let `s, t` be the ends of the new edge, and `u_i` the weight of the face `s t i`. Least action removes the phase of the edge and leaves
+
+> `Σ_{i<j} u_i u_j L_ij² / Σ u`, where `L_ij` is the sum of the phases around `s i t j`.
+
+This contains the product of the phases of the edges `s i` and `t j`. These two edges have four different corners, so no triangle contains both, and no square of a curvature of one triangle gives this product. So `u_i u_j = 0` for all `i ≠ j` (in Lean: `2 (Σu) u_i u_j = 0` in any commutative ring). Nothing was used about the sign or the form of the weights.
+
+**Why `3 → l` fails.** Two edges with a common corner lie in exactly one triangle. So the product of their phases occurs in one square only, and the squares of the curvatures of different triangles are linearly independent. The weight of an inner face cannot be moved to other faces.
+
+**Why `1 → l` works.** With `u_ij = c_i c_j` on the face of the new corner and the old edge `i j`, and `C = Σ c`, least action gives
+
+> `Σ_{i<j} c_i c_j (…)² = (1/C) Σ_{i<j<k} c_i c_j c_k F_ijk²`.
+
+Conversely, for `l ≥ 4` and positive weights, the product form is needed: the phases of two edges without a common corner must not meet, which is the balanced bridge `u_ik u_jl = u_il u_jk` (argument by hand). Both sides scale alike, so the strength stays free.
+
+**As a circuit.** In three dimensions the curvature is a current through the faces, conserved in each tetrahedron, and the weight is a resistance. The move `1 → 4` is the star and its full network of six wires, the star-triangle move with one more lead. The flip would replace two nodes joined by a wire, with three leads each, by a triangle of nodes with two leads each. These have different answers at the six leads.
+
+**What is not excluded.** Without cells, the difference of the two actions is always made of products of two outer faces *that share an edge*: `L_ij` is the difference of the outer faces `s i j` and `t i j`, and the inner face is the sum of three that meet in pairs. So the flip holds if the boundary may carry such bending terms. They are then no longer light with one weight on each face, and each further flip makes new ones. I did not study an action that has them from the start.
+
+**Summed instead of least action.** For a sum over the phase of the new edge, `face_two_three` and `face_two_four` (`docs/audits/2027-01-02-dual-networks-lean.md`) already give a constant weight, for outer weights that vanish nowhere. The only other case I know is the opposite one: every face has curvature zero.
+
+## 4. The 6j network and the strength of light (question a, second part)
+
+- **Source** (abstract read): R. Anishetty, S. Cheluvaraja, H. S. Sharatchandra, M. Mathur, *Dual of 3-dimensional pure SU(2) Lattice Gauge Theory and the Ponzano-Regge Model*, arXiv:hep-lat/9210024. Written in colours, the lattice theory is the "Ponzano-Regge model of 3-dimensional gravity with a term that explicitly breaks general coordinate invariance". Conversely, the 6j network is the lattice gauge theory "where all plaquette variables are constrained to the identity matrix".
+- **My reading.** A face without curvature is light of strength zero. So the flip and a strength exclude each other: the 6j network alone is the point of strength zero, and the breaking term, which depends on the colour of each edge, carries the strength. This agrees with section 3, where only the two ends survive: a constant weight and zero curvature.
+- **Large colours.** For `q = 1` the source of the limit is Ponzano and Regge (1968), proved by J. Roberts (1999): one symbol goes like the cosine of the sum of edge length times angle, over the root of the volume (from memory of the literature, not read for this note). The pages have the version for real `q → 1` (`six-j-hyperbolic-asymptotics-real-q`) and for a root of unity. All are about one symbol. The exponent is an angle times a length, and the weight is a phase. It is the action of gravity in three dimensions. It is not a curvature squared with a positive weight. So I find no limit in which the 6j network becomes light.
+- **At the book's `q`** there is a second reason: the state sum has infinitely many colours and its convergence is not established (`tv-rt-string-net-root-of-unity-only`).
+
+## 5. The sum over the new edge (question b)
+
+On `prop:quantum-six-j-identities` the sum is `Σ_x (-1)^x [x+1]` times three tetrahedra over three face weights, for `x` allowed by the three faces at the new edge. Its colours are given by the neighbours: from the largest difference to the smallest sum.
+
+**The case where the tetrahedra drop out.** Give the triangle `0 2 4` the vacuum colour. Then the three edges from `1` to it have one colour `a`, and the three from `3` one colour `b`. Each tetrahedron cancels one face weight, and the identity becomes
+
+> `Σ_x (-1)^x [x+1] = (-1)^(a+b) [a+1][b+1]`, `x = |a-b|, |a-b|+2, …, a+b`.
+
+- For `a = n-1`, `b = n` the colours are `x = 1, 3, …, 2n-1`, which are `n` colours, and the sum is `[2] + [4] + … + [2n] = [n][n+1]`.
+- So the unweighted sum of the `[2k]` is the flip with a vacuum triangle. **Gain:** each colour counts once because the flip gives each edge one loop `[x+1]`, and the sum stops by the triangle rule.
+- `[a+1][b+1] = [n][n+1]` holds only for the neighbours `n-1` and `n` (compare the highest power of `q` and the value at `q = 1`). For `[9][10]` the spokes have the colours 8 and 9.
+- **Still chosen:** the vacuum triangle, the two colours 8 and 9, and that they are neighbours. The factor `q` does not occur. The flip holds for every `a` and `b`, so it cannot select them.
+- **Not shown:** that this loop on an edge of colour `2k-1` is the same object as the linked loops of colours 2 and `k` in the other note. Only the numbers agree.
+- With other colours on the triangle, the tetrahedra stay. I did not search for further coincidences.
+
+## 6. The flip for general degrees (question c)
+
+**True statement.** For `t ≥ 2`, on `N = 2t-1` corners split in `t-1` and `t`, the exchange is a move of a triangulation of dimension `N-2 = 2t-3`, with `t-1` cells before and `t` after. This is the general complement rule (`TetFlipWindow.pachner_complement`, in Lean). The dimension is three only for `t = 3`, that is `N = 5`.
+
+**Two limits.**
+- A new *edge* appears only for `t = 3`. For `t ≥ 4` the `t-1` corners are already joined, and the new inner piece is a cell with `t-1` corners. Light sees a new face for `t = 4` and nothing for `t ≥ 5`.
+- The figure "one cell for each tip on a common face" of the earlier note is this move only for two tips. For more tips it is another figure.
+
+I built nothing on letters at the corners. No page says it.
+
+## 7. The operator of the book (question d)
+
+The pages have the twisted operator on corners, edges and faces (`twisted-plaquette-curvature`, `curved-hodge-dirac-square`). The square of a curvature occurs first in `tr D⁴` (`dirac-power-expansion-action-terms`). No page gives a rule for solid cells; the one used here is that of the earlier notes.
+
+To second order in the phases, with the new edge by least action (exact):
+
+| | Terms on single outer faces | Also pairs of outer faces at an edge |
+|---|---|---|
+| without cells | no | yes |
+| with cells | no | no |
+
+So the flip fails for `D⁴`. The earlier notes found the same for a fixed phase and for the sum.
+
+## 8. What was checked and how
+
+- **Lean** (compiled directly, standard axioms, no `sorry`): `MathlibExt/Electrical/CurvatureFlip.lean` with `squares_independent`, `new_edge`, `new_edge_pos`, `new_corner`, for any finite set of corners and any commutative ring; `MathlibExt/QuantumSixJ/VacuumTriangle.lean` with `vacuum_triangle`, `sum_even`, `neighbours`. The full library was not built.
+- **Script** `scripts/flip_and_light_check.py`: the table of moves, the equations for `2 → 3`, `3 → 3` and `2 → 4`, the product weights for three to five corners, and section 7.
+- **By hand only:** the need for product weights, the uniqueness of the neighbours in section 5, the bending terms in general, and the circuit picture.
+- **Limits.** One phase on each edge, so light without colour. For a non-abelian field only section 4 speaks. No number was put in to reach nine, and nothing derives `q` or the strength.
+
+## 9. Literature
+
+- Read for this note: the abstract of arXiv:hep-lat/9210024 (section 4), and the pages and notes named above.
+- Found by search, abstracts read, not used: D. Diakonov, V. Petrov, arXiv:hep-th/9912268 (Yang-Mills theory in three dimensions as gravity *plus* a further term, the same pattern); R. Oeckl, H. Pfeiffer, arXiv:hep-th/0008095 (the dual in any dimension).
+- From memory: Ponzano and Regge 1968; J. Roberts 1999.
+- I did not find the statement of section 3 in a source. I do not claim that it is new.

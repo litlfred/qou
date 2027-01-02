@@ -1451,6 +1451,7 @@ import MathlibExt.DualizableFibre
 import MathlibExt.Electrical.AlternatingContraction
 import MathlibExt.Electrical.CartanMaxwellContinuumLimit
 import MathlibExt.Electrical.ConstructiveStrataClassification
+import MathlibExt.Electrical.CurvatureFlip
 import MathlibExt.Electrical.EfficientPerm
 import MathlibExt.Electrical.ElectricalBigCell
 import MathlibExt.Electrical.ElectricalCellRegular
@@ -1895,6 +1896,7 @@ import MathlibExt.QuantumSixJ.Tetrahedron
 import MathlibExt.QuantumSixJ.TetrahedronLabels
 import MathlibExt.QuantumSixJ.TetrahedronSymmetry
 import MathlibExt.QuantumSixJ.TwoColour
+import MathlibExt.QuantumSixJ.VacuumTriangle
 import MathlibExt.QuantumSixJ.ZeroColour
 import MathlibExt.QuantumStrings
 import MathlibExt.QuantumTorus
