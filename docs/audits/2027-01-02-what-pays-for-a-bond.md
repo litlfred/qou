@@ -1,8 +1,8 @@
 # What pays for a nuclear bond? (2027-01-02)
 
 Bean qou-6ldx. Continues [neutral bonds from the fewest crossings](2027-01-02-neutral-bonds-from-least-action.md), which
-leaves open why bonds form at all. No measured value is used, and no alternative is chosen by its number. Nothing in the
-paper changes.
+leaves open why bonds form at all. No measured value is used, and no alternative is chosen by its number. The result is
+`prop:gain-for-neutral-bonds`.
 
 **Answer.** A gain decides the shape of the bonds by what it is counted on.
 
@@ -77,7 +77,7 @@ therefore not be used together with the logarithm as the binding energy.
 
 ## 3. The bond operator with a cost for each bond
 
-Lean: `QOU/Nuclear/BondPairsStrands.lean`, at `q = 1`, over any ordered commutative ring (item 4 over the integers). States
+Lean: `QOU/Nuclear/BondPairsStrands.lean`, at `q = 1`, over any ordered commutative ring. States
 have coefficients in this ring; complex states follow by taking real and imaginary parts. Strands have two states
 (isospin). Two strands have at most one bond with each other. The bond is `e = 1 −` exchange, with value 2 on a pair of lowest spin. Let each bond gain `g` times the value of
 `e` and cost `k`.

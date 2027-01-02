@@ -308,11 +308,19 @@ theorem ring_bonds : ∀ s, ∑ t ∈ ring4 s, bond ringState s t = 36 := by dec
 
 /-- **The lower end of the window is sharp.** If a bond costs less than `g`, four strands in a ring, each with two
 bonds, do better than full pairs. -/
-theorem ring_lt {g k : ℤ} (h : k < g) :
-    energy g k ring4 ringState < Fintype.card (Fin 4) * ((k - 2 * g) * ip ringState ringState) := by
+theorem ring_lt {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {g k : R} (h : k < g) :
+    energy g k ring4 (fun c => (ringState c : R)) <
+      Fintype.card (Fin 4) * ((k - 2 * g) * ip (fun c => (ringState c : R)) (fun c => (ringState c : R))) := by
+  have hi : ip (fun c => (ringState c : R)) (fun c => (ringState c : R)) = 12 := by
+    have := congrArg (Int.cast : ℤ → R) ring_norm
+    unfold ip at this ⊢; push_cast at this; exact this
+  have hb : ∀ s, ∑ t ∈ ring4 s, bond (fun c => (ringState c : R)) s t = 36 := by
+    intro s
+    have := congrArg (Int.cast : ℤ → R) (ring_bonds s)
+    unfold bond ex ip act at this ⊢; push_cast at this; exact this
   have hc : ∀ s, (ring4 s).card = 2 := by decide
   unfold energy
-  simp only [ring_bonds, hc, ring_norm, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+  simp only [hb, hc, hi, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
   push_cast
   linarith
 

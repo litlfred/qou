@@ -122,8 +122,9 @@ theorem loop3_cost : cost loop3 = 2 := by
 
 theorem loop3_ends : ends Prod.fst loop3 = 6 := by decide
 
-/-- Its bonds are not neutral. -/
-theorem loop3_not_neutral : ¬ Neutral (flux Prod.fst loop3 0 1) (flux Prod.fst loop3 1 0) := by
+/-- None of its bonds is neutral. -/
+theorem loop3_not_neutral :
+    ∀ x y, x ≠ y → ¬ Neutral (flux Prod.fst loop3 x y) (flux Prod.fst loop3 y x) := by
   unfold Neutral; decide
 
 /-- **An equal gain for every bond never makes neutral bonds the cheapest.** On three nucleons, as soon as the loop gains
