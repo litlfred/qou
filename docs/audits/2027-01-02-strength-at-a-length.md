@@ -17,3 +17,62 @@ The form is 1/alpha(l) = 1/alpha(l₀) + b · (logarithms of lengths), for l > l
 - **L4, result.** For each condition: alpha at the electron's length as an expression in q and Λ, and the inverse, Λ as an expression in q and alpha. Nothing is solved for a wanted value before all three are written down and committed.
 - **L5, one comparison.** After that commit there is one comparison per condition. It is stated which Λ the measured alpha would need, and whether that Λ is on any page. A Λ found in this way is *fitted* and is called so. No condition, variant or charge content is changed after the comparison.
 - **L6.** That the earlier induced part cannot give q[9][10] is not redone.
+
+## 2. Which lengths does the book give? (L1)
+
+| Length | Page | Ratio to the electron's length λ_e |
+|---|---|---|
+| Electron and pion | `calibration-lengths` | measured inputs. The page proves that these masses give "two length units and no third" |
+| Width length L_β and ħc/E₀ | `calibration-lengths` | rational functions of q, of order 1 to 10. They belong to nucleon decay and not to light |
+| Spacing a of the lattice of N64 | `bring-wall-lattice`, `effective-action-details` | **not given**: "the cutoff in MeV is the energy-scale datum of the units survey" |
+| Correlation length ξ of a strand on this lattice | N64, mass term | q = e^(a/ξ), so **ξ/a = 1/ln q**. Which particle ξ belongs to is not said |
+| Newton–Planck length | `spacetime-length-distance-layers` | measured, through Newton's constant; kept apart from the clock |
+
+- So **no page gives the short end l₀ in units of λ_e** without a measured value.
+- The only ratio with a is ξ/a = 1/ln q. If one reads ξ as the electron's length, this is Λ = 1/ln q. That is a reading and not on a page.
+- The natural short end is a, because the bare part is a coefficient of the lattice action.
+
+## 3. The running between the lengths (L2)
+
+λ = ln q from here on. c = 3/4, with the clause on L (#22870) and the long-distance reading.
+
+**Variant F, charged fermions only.** Over three generations Σ N Q² = 3 · (1 + 3 · (4/9 + 1/9)) = 8. At leading order
+
+1/alpha(λ_e) = 1/alpha(l₀) + (2/(3π)) · (8 ln Λ − S), with Λ = λ_e/l₀ and S = Σ N Q² ln(m/m_e).
+
+S holds the masses. It needs the mass ratios, so it is an input here. Light quarks are confined, so their part is not reliable at leading order.
+
+**Variant S, all fields of the Standard Model above the weak scale.** There the W particles and the Higgs also count, and W has the other sign. The slope of 1/alpha per unit of ln(length) is 11/(6π) in place of 16/(3π), about a third (textbook, one loop: fermions 32/3, W −22/3, Higgs 1/3, sum 11/3, divided by 2π).
+
+**The book's own closed-line sum does not help.** In it the number of turns is cut off at about 1/ln q. It contains no free length, so it cannot run from l₀ to λ_e (`2027-01-02-the-closed-charged-line.md`, `…-what-one-over-alpha-consists-of.md`).
+
+## 4. Three conditions at the short end (L3)
+
+**(i) A meeting takes the light time of r, f = 1.** Then 1/alpha = 1/(2cλ) = 2/(3λ).
+- *First problem:* the premise has no length in it. Read as written, it holds at every r. But with charged matter 1/alpha changes with r, so f = 1 can hold at one length only (Lean, `light_time_at_one_length`). **The premise and the running exclude each other** unless a further premise names the length.
+- (i-a) *At the short end* (added premise): 1/alpha(λ_e) = 2/(3λ) + (2/(3π)) (8 ln Λ − S).
+- (i-b) *At long distance,* beyond λ_e, where nothing runs any more and where a page that names no length is most directly read: 1/alpha = 2/(3λ), **with no free number**.
+
+**(ii) No term of light of its own at the short end, K = 0.** Then 1/alpha(l₀) = 0, and
+
+1/alpha(λ_e) = (2/(3π)) (8 ln Λ − S).
+- Premise: the leading logarithm is enough. A constant beside it is a question of what l₀ means exactly, and it moves Λ by a factor.
+- *In variant S it is excluded.* The photon is a mixture, and the weak part starts at 0 too. Above the weak scale it changes by −19/(12π) per unit of ln(length), since W carries weak charge itself. So it would become negative (Lean, `no_own_term_excluded`, for the sign). K = 0 is possible only if W does not act on itself, or for the hypercharge part alone.
+
+**(iii) A fixed point of the running.**
+- At leading order the change of alpha is −b alpha² with b > 0. Only alpha = 0 is fixed. b = 0 would need matter in which the parts cancel. The matter of the Standard Model does not do that: 16/(3π) in variant F and 11/(6π) in variant S.
+- At the next order the two terms for charged fermions have the same sign (textbook). So again only alpha = 0 (Lean, `no_fixed_strength`).
+- **It gives no value.** Beyond these two orders nothing is claimed.
+
+## 5. Result in q and Λ, before any comparison (L4)
+
+| Condition | 1/alpha(λ_e) | Λ for a given alpha |
+|---|---|---|
+| (i-a) | 2/(3λ) + (2/(3π))(8 ln Λ − S) | ln Λ = (3π/16)(1/alpha − 2/(3λ)) + S/8 |
+| (i-b) | 2/(3λ) | no Λ in it |
+| (ii) | (2/(3π))(8 ln Λ − S) | ln Λ = (3π/16)(1/alpha) + S/8 |
+| (iii) | no value | — |
+
+The second column of (i-a) and (ii) is in Lean with the logarithms as letters (`ratio_of_lengths`). In variant S the formula for (i-a) has the slope 16/(3π) below the weak scale and 11/(6π) above it.
+
+**Fixed now for the comparison (L5).** q = q₀ of the book, alpha at long distance from CODATA. S with the measured masses: charged leptons and heavy quarks (c, b, t) at their masses, and u, d, s once at 2 to 95 MeV (masses of the Lagrangian) and once all at 300 MeV (confined). The spread of the two is given. The Λ found is compared with the two ratios in section 2, 1/ln q and the measured Newton–Planck ratio. For variant S the switch is at the mass of Z.
