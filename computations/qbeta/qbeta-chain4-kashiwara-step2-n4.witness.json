@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T02:08:41.789431+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2027-01-02T15:02:42.771646+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "step2_enumeration_complete",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "qbeta-chain4-kashiwara-step2-n4",
   "scriptFile": "qbeta_chain4_kashiwara_step2_n4.py",
   "scriptHash": "1a7399736ead",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptCommitSha": "9cd6824af687405c94b955f11707b3a552398be3",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

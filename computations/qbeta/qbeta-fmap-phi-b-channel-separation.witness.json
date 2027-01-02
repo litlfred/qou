@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T23:52:38.238672+00:00",
-  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "computedAt": "2027-01-02T14:57:16.076963+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "G1a_unimodular_magnitude",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2906,
+  "durationMs": 3554,
   "computation": "qbeta-fmap-phi-b-channel-separation",
   "scriptFile": "qbeta_fmap_phi_b_channel_separation_probe.py",
   "scriptHash": "608181d9b35c",
-  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

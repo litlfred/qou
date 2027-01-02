@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T23:52:16.074778+00:00",
-  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "computedAt": "2027-01-02T14:57:11.817686+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "alpha1_reproduces_bare_tauN",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2852,
+  "durationMs": 3059,
   "computation": "keystone-valuemap-colored-marks-s013",
   "scriptFile": "keystone_valuemap_colored_marks_s013.py",
   "scriptHash": "50ab73890bc3",
-  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

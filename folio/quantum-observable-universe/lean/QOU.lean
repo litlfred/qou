@@ -2959,6 +2959,7 @@ import QOU.Audit.NineStrandChoices
 import QOU.Audit.NucleonColourCentre
 import QOU.Audit.QuantumLanglandsDual
 import QOU.Audit.SelectedChoiceCuts
+import QOU.Audit.TwistedHeckeLattice
 import QOU.Audit.VertexDivisor
 import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.AJTorusAnnihilation
@@ -5978,6 +5979,7 @@ import QOU.Nuclear.EdgeShareRulesClosedQuartet
 import QOU.Nuclear.EigenphaseAnyAngle
 import QOU.Nuclear.EigenphaseReversalOdd
 import QOU.Nuclear.PortBudgetReading
+import QOU.Nuclear.NeutralBondsLeastAction
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
 import QOU.Nuclear.EntangledLeptonPairTrace
@@ -19089,7 +19091,10 @@ import HeckeTemperleyLieb.WeightReversal
 import HeckeTemperleyLieb.ProjectorWeightStep
 import HeckeTemperleyLieb.JonesWenzlChainCoefficient
 import MathlibExt.QuantumKoszul.TwistedBimodules
+import MathlibExt.CosimplicialGerbe
+import MathlibExt.DualNumberMonad
 import QOU.BraidsAndKnots.NsiKernelEveryItem
+import QOU.BraidsAndKnots.ChargeStrandStokes
 import QOU.Confinement.BetaReceptivity
 import QOU.Confinement.MarkovPeelH3
 import QOU.Confinement.SeparatedSupportEveryItem
@@ -19121,3 +19126,27 @@ import QOU.MassTheory.BringResidueEnergyWeights
 import QOU.MassTheory.ElectronMassChartReading
 import QOU.MathlibExt.LiouvilleThirdLattice
 import QOU.Observations.QCltMarkovJonesVariance
+
+-- Stale Lean Cleanup Train 22 (#21501 Wave 5)
+import BraidKnotOctonion.BorromeanJonesValue
+import BraidKnotOctonion.ConfinementLevelOfBlocks
+import BraidKnotOctonion.FigureEightRowTrace
+import CompactQuantumMetrics.HochschildLowDegrees
+import HeckeTemperleyLieb.ConwayLinking
+import HeckeTemperleyLieb.CoxeterParabolicPair
+import HeckeTemperleyLieb.MeanderArcs
+import HeckeTemperleyLieb.MeanderGram
+import HeckeTemperleyLieb.MeanderRecursion
+import HeckeTemperleyLieb.SpechtHookDual
+import HeckeTemperleyLieb.SpechtHookSumZero
+import HeckeTemperleyLieb.SpechtRecognitionEveryItem
+import HeckeTemperleyLieb.TLRectFibreFusionEveryItem
+import MathlibExt.ExteriorSquareRank
+import QOU.Core.BratteliWalkOrdered
+import QOU.Core.QHankelInversionEveryItem
+import QOU.MassTheory.Backing.YLambdaCyclotomicEveryItem
+import QOU.MassTheory.MassCategoricalDescentEveryItem
+import QOU.Nuclear.NucleonSplitSignEveryItem
+import QOU.Nuclear.TwoWeightPairSumEveryItem
+import QOU.Nuclear.TwoWeightSu4Casimir
+import QOU.Observations.BohrKineticEveryItem
