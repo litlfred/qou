@@ -2,7 +2,7 @@
 $$
   \frac{1}{q\,[9]_q\,[10]_q} .
 $$
-This is the expression that the [bare formula](#meqou-standard-model:prop:em-coupling-projection) assumes for the coupling. The reading uses the chain, whose ribbon surface belongs to $T_{2,9}$. It does not use $T_{3,5}$. It stands beside the pair of knots and is not a further confirmation of it.
+This is the expression that the [bare formula](#meqou-standard-model:prop:em-coupling-projection) assumes for the coupling. Here $9$ and $10$ are the numbers of curves in the two chains plus one, $8 + 1$ and $9 + 1$. They are not crossing numbers. The reading uses the chain, whose ribbon surface belongs to $T_{2,9}$. It does not use $T_{3,5}$. It stands beside the pair of knots and is not a further confirmation of it.
 
 It is not a derivation. The following is chosen:
 
