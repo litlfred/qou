@@ -5907,6 +5907,7 @@ import QOU.Nuclear.ChargeSectorLogEnergy
 import QOU.Nuclear.ChargeSectorWeights
 import QOU.Nuclear.ChargeSymmetryIndependence
 import QOU.Nuclear.ChargedCurrentChiralitySelection
+import QOU.Nuclear.ClosureCurveShellProfile
 import QOU.Nuclear.ChiralHolonomyChargeSymmetry
 import QOU.Nuclear.ChiralOpeFccTensorSymmetryStiffness
 import QOU.Nuclear.ChiralityGradedCount
