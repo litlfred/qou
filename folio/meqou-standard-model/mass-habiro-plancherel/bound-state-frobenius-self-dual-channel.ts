@@ -35,4 +35,7 @@ export default remark({
     "h2-molecule",
     "bound-state",
   ],
+  authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card 2027-01-02, relayed by the swarm manager: \"Correct the two smaller points: equal weak force for electron, muon and tau comes from the axioms, not 'derived'; and both knots are in every channel of the hydrogen-molecule pages?\" \"Yes, correct both (Recommended)\". The page assigned the channel (3,1) to T(3,5) and (2,1,1) to T(2,9). Texts and reasons: docs/audits/2027-01-02-weak-vertex-repairs-and-genus-four-pair.md." },
+  ],
 });

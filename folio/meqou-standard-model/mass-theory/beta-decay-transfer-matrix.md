@@ -1,4 +1,4 @@
-:refterm[Beta decay]{#beta-decay-skein} is mediated by the $T_{3,5}$ torus knot with $10$ crossings. The difference of the crossing transfer matrices before and after a neutron becomes a proton is a universal 2$\times$2 matrix-valued polynomial $\Delta_\beta(q)$ that governs every beta transition in every :refterm[nucleus]{#stable-nucleus}. The :refterm[transfer matrix]{#transfer-matrix-operator} records the crossing weight of each nucleon pair. The matrix $\Delta_\beta$ is computed from these weights alone; no relation between it and the $T_{3,5}$ insertion is proved.
+:refterm[Beta decay]{#beta-decay-skein} is modelled by inserting the $T_{3,5}$ torus knot with $10$ crossings. When a neutron of a pair becomes a proton, the crossing transfer matrix of the pair changes by a 2$\times$2 matrix $\Delta_\beta(q)$ of Laurent polynomials in $q$. It is the same matrix for the step from nn to mixed and for the step from mixed to pp. The :refterm[transfer matrix]{#transfer-matrix-operator} records the crossing weight of each nucleon pair. The matrix $\Delta_\beta$ is computed from these weights alone; no relation between it and the $T_{3,5}$ insertion is proved.
 
 **The three crossing transfer matrices**
 
@@ -48,7 +48,8 @@ holds for $\Delta_\beta$ below.  The pp and nn transfer matrices
 are unimodular: $\det T_{pp} = \det T_{nn} = -1$ (forced by the
 Hecke eigenvalues $q \cdot (-q^{-1}) = -1$).  The mixed weight
 $\frac{1}{2}(\sigma + \sigma^{-1})$ is the trace average of one crossing
-$\sigma^{\pm 1}$, not itself a group element, so $\det T_{\mathrm{mix}} \neq -1$.
+$\sigma^{\pm 1}$, not itself a group element for $q \neq \pm 1$, and its determinant is
+$\det T_{\mathrm{mix}} = -1 - \tfrac{1}{4}(q - q^{-1})^2$.
 
 **The universal beta decay matrix**
 
@@ -73,5 +74,5 @@ $$
 $$
 
 *where $\mathbb{I}$ is the $2 \times 2$ identity.
-The decay matrix is a scalar multiple of the identity — beta decay
-uniformly scales all channels by $\frac{1}{2}(q - q^{-1})$.*
+The decay matrix is a scalar multiple of the identity: each of the two
+steps adds $\frac{1}{2}(q - q^{-1})\,\mathbb{I}$ to the transfer matrix of the pair.*
