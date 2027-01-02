@@ -1,0 +1,137 @@
+name: Lean pages refresh (compiled Lean store)
+
+# Re-renders the compiled Lean pages the site shows, so a new theorem gets a
+# page (owner, 2027-01-01: "Re-render now, then keep it fresh"). The site build
+# compiles no Lean: it reads the store branch cat/folio-assistant-sci/lean-docs,
+# which nothing refreshed on a schedule before.
+#
+# The library is too large to compile in one job. Each run
+#   1. restores the compiled Lean library (the qou Lake cache);
+#   2. compiles, cheapest first and for at most 200 minutes, the modules the
+#      paper names and the ones the store already shows;
+#   3. sends the compiled files back to the cache, so the next run starts
+#      further on;
+#   4. renders every module compiled from today's source, and keeps the earlier
+#      page of every other module still in the source;
+#   5. pushes the store. The next site publish picks it up.
+#
+# Nothing here writes to main. Method and the meaning of "current":
+# scripts/lean-docs-refresh.ts; skill folio-assistant-sci lean-html-docs.
+
+on:
+  schedule:
+    - cron: "27 4 * * *"
+  workflow_dispatch:
+
+# A second run would compile the same modules and race the first to the cache.
+concurrency:
+  group: lean-docs-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # the store branch and the Lake cache branch
+
+env:
+  PKG: folio/quantum-observable-universe/lean
+
+jobs:
+  changed:
+    name: Has any Lean changed since the last render?
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.q.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github
+      - id: q
+        run: |
+          set -euo pipefail
+          git fetch -q --depth=1 origin cat/folio-assistant-sci/lean-docs
+          git show FETCH_HEAD:manifest.json > /tmp/manifest.json
+          last=$(jq -r '.source.qouSha // empty' /tmp/manifest.json)
+          waiting=$(jq -r '.coverage.notCompiled // 1' /tmp/manifest.json)
+          run=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$waiting" = 0 ] && [ -n "$last" ] && git cat-file -e "$last^{commit}" \
+             && git diff --quiet "$last" HEAD -- 'folio/**/*.lean' '**/lakefile.toml' '**/lake-manifest.json' lean-toolchain; then run=false; fi
+          echo "last render $last, $waiting module(s) waiting, run=$run"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  render:
+    name: Compile, render, push the store
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      # Both for the reasons lake-cache-refresh.yml records: hosted runners ran
+      # out of memory on the largest modules.
+      - name: Free disk and add swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo swapoff -a || true
+          sudo fallocate -l 16G /mnt/swapfile && sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          df -h / ; free -h
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Mount the platform
+        run: |
+          bash scripts/mount-platform-lite.sh "$RUNNER_TEMP/platform"
+          echo "QOU_PLATFORM=$RUNNER_TEMP/platform" >> "$GITHUB_ENV"
+
+      - name: Restore the compiled Lean library
+        run: |
+          set -euo pipefail
+          source scripts/lib/lake-cache-family.sh
+          slug=$(grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' lean-toolchain | tr . -)
+          branch=$(lake_cache_write_branch "qou-$slug")
+          echo "CACHE_BRANCH=$branch" >> "$GITHUB_ENV"
+          bash "$QOU_PLATFORM/folio-assistant-sci/scripts/lake-cache.sh" restore --lake-root "$PKG" --package qou --branch "$branch" \
+            || echo "::warning::no compiled library on $branch; compiling from nothing, which takes many runs"
+          # The root workspace knows every paper's library; it shares the packages.
+          mkdir -p .lake && ln -sfn "$PWD/$PKG/.lake/packages" .lake/packages
+          cd "$PKG" && { lake exe cache get || echo "::warning::lake exe cache get failed; Mathlib comes from the restored library"; }
+
+      - name: Build doc-gen4 for this toolchain
+        run: |
+          v=$(grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' lean-toolchain)
+          git clone -q --depth 1 --branch "$v" https://github.com/leanprover/doc-gen4 "$RUNNER_TEMP/doc-gen4"
+          cd "$RUNNER_TEMP/doc-gen4" && lake build doc-gen4
+
+      - name: Mount the store and plan
+        run: |
+          bun "$QOU_PLATFORM/cat-harness-tools/scripts/branch-store.ts" mount --id lean-docs
+          bun scripts/lean-docs-refresh.ts plan --workspace . --out "$RUNNER_TEMP/lean-docs"
+
+      - name: Compile, cheapest first
+        run: |
+          # A module that fails, or the time limit, does not stop the render:
+          # what was compiled is rendered and the failures are badged.
+          timeout 200m lake build $(cat "$RUNNER_TEMP/lean-docs/build.txt") > "$RUNNER_TEMP/lake.log" 2>&1 \
+            || echo "::warning::not every planned module compiled in this run"
+          grep -E '^✖' "$RUNNER_TEMP/lake.log" | head -50 || true
+
+      - name: Keep the compiled files for the next run
+        continue-on-error: true
+        run: bash "$QOU_PLATFORM/folio-assistant-sci/scripts/lake-cache.sh" seed --lake-root "$PKG" --package qou --branch "$CACHE_BRANCH" --push
+
+      - name: Render
+        run: |
+          bun scripts/lean-docs-refresh.ts render --workspace . --out "$RUNNER_TEMP/lean-docs" \
+            --doc-gen4 "$RUNNER_TEMP/doc-gen4/.lake/build/bin/doc-gen4" --ref "$GITHUB_SHA" --lake-log "$RUNNER_TEMP/lake.log"
+
+      - name: Push the store
+        run: bun scripts/lean-docs-refresh.ts push --out "$RUNNER_TEMP/lean-docs"

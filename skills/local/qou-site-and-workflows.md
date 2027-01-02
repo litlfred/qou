@@ -19,6 +19,7 @@ describe the state of 2026-09-27 and are kept for the reasoning only.
 |---|---|---|
 | `site-publish.yml` | hourly, if `main` moved | builds and publishes [the site](https://litlfred.github.io/qou/) |
 | `paper-pdf.yml` | hourly, if a paper path changed | builds every paper and its chapter PDFs |
+| `lean-docs-refresh.yml` | nightly, if Lean changed or modules are waiting | compiles what it can in 200 minutes, renders the compiled Lean pages into the Lean store the site reads, and returns the compiled files to the Lake cache (`scripts/lean-docs-refresh.ts`) |
 | `readme-sync.yml` | after a Paper PDF run, if `main` moved | regenerates README.md between its `folio:*` markers and commits it to `main` (by hand: `bun run cat readme:sync --fetch`) |
 | `publish-health.yml` | after each publish, and every three hours | opens an issue when a publish fails or lags |
 
