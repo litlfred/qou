@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2027-01-01T21:33:22.623707+00:00",
-  "commitSha": "768ec7cac164caaf55364e77208148c0515911bd",
+  "computedAt": "2027-01-02T09:41:49.476528+00:00",
+  "commitSha": "e4013ca6c459caa5ee1de09ba334950388af4ac9",
   "assertions": [
     {
       "name": "old letter at t=(1/2,1/2)",
@@ -237,11 +237,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 13,
   "computation": "flavour-rule-recompute-audit",
   "scriptFile": "flavour_rule_recompute_audit.py",
-  "scriptHash": "7be25bd665ff",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "9cbcf5a66482",
+  "scriptCommitSha": "64b9988cbc1992c641f52336b29653707280329c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
