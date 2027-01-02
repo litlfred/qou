@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T03:10:22Z",
- "generatedBy": "preview-index.yml run 53239829457",
+ "generatedAt": "2027-01-02T04:18:54Z",
+ "generatedBy": "preview-index.yml run 53247141279",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,23 @@
   }
  },
  "prs": [
+  {
+   "number": 22755,
+   "title": "lean: Stale Lean Cleanup Train 18 (#21501 Wave 3 \u2014 45 clean non-Transcendental modules)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b29e3b4a74f52ae4dd23419adba172df47273e00",
+   "branch": "claude/stale-lean-rescue-train-18-2027-01-02",
+   "updatedAt": "2027-01-02T03:27:21Z",
+   "createdAt": "2027-01-02T03:27:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22651,
    "title": "MathlibContrib: next batches (survey) and the ruling on QOU names",
