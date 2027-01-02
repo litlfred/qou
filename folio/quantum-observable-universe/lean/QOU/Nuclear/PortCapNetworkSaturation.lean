@@ -3,6 +3,7 @@ Copyright (c) 2027 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+import Mathlib.Tactic.Linarith
 
 /-!
 # Saturation of the port cap on a whole network, at equal bond energies
@@ -27,9 +28,18 @@ P1 and the budget, from colour neutrality of an isolated bond (`3 ∣ o - i` at 
 * `card_le_three_of_ports`: with six ports, at most three occupied bonds, and with exactly three
   each uses two ports, which `one_each_way_of_neutral` makes one strand each way.
 
-No measured value enters. What is not proved: that a saturated placement exists on the larger
-production clusters (checked by computation, not here), and anything about unequal bond energies,
-where P2 fails (see `PortCapRestated`).
+When no saturated placement exists, and unequal bond energies:
+
+* `not_saturated_of_odd`: if `Σ_v min(b, deg_G v)` is odd there is no saturated placement; with
+  `b = 3` this rules out every cluster of odd size whose nucleons all have three or more bonds.
+* `sixCluster_not_saturated`: the six-nucleon production cluster has none either, although its
+  total is even: its four nucleons of degree three force four bonds on nucleon `0`.
+* `saturated_of_maximal_weight`: with bond energies in `[m, M]`, `0 < m`, and a saturated
+  placement of `N` bonds, `(N - 1)·M < N·m` makes every placement of largest weight saturated.
+
+No measured value enters. What is not proved: that a saturated placement exists on the even
+production clusters beyond `⁴He` (found by exact integer search for `A = 8, 10, …, 60`, not in
+Lean), and P2 for unequal energies outside the window above.
 -/
 
 set_option autoImplicit false
@@ -149,5 +159,112 @@ theorem card_le_three_of_ports {ι : Type*} {S : Finset ι} (p : ι → ℕ) (hp
     refine le_antisymm ?_ (sum_le_sum hp)
     rw [sum_const, smul_eq_mul, h3]; omega
   exact le_antisymm ((sum_eq_sum_iff_of_le hp).1 heq.symm j hj ▸ le_rfl) (hp j hj)
+
+/-! ## When no saturated placement exists -/
+
+/-- **Parity.** If `Σ_v min(b, deg_G v)` is odd, no placement is saturated: the degrees of a
+saturated placement add up to twice its number of edges. On a cluster of odd size where every
+nucleon has at least three bonds, `b = 3` gives the odd total `3·A`. -/
+theorem not_saturated_of_odd {G H : SimpleGraph V} [DecidableRel G.Adj] [DecidableRel H.Adj]
+    {b : ℕ} (hodd : Odd (∑ v, min b (G.degree v))) : ¬ IsSaturated G H b := by
+  intro hs
+  rw [← two_mul_card_of_saturated hs] at hodd
+  exact Nat.not_even_iff_odd.2 hodd (even_two_mul _)
+
+/-- If the `H`-degree of `v` equals its `G`-degree and `H ≤ G`, every `G`-neighbour of `v` is an
+`H`-neighbour. -/
+theorem adj_of_degree_eq {G H : SimpleGraph V} [DecidableRel G.Adj] [DecidableRel H.Adj]
+    (hle : H ≤ G) {v u : V} (hd : H.degree v = G.degree v) (hu : G.Adj v u) : H.Adj v u := by
+  have hsub : H.neighborFinset v ⊆ G.neighborFinset v := fun w hw => by
+    rw [SimpleGraph.mem_neighborFinset] at hw ⊢; exact hle hw
+  have heq : H.neighborFinset v = G.neighborFinset v :=
+    eq_of_subset_of_card_le hsub (by
+      rw [SimpleGraph.card_neighborFinset_eq_degree, SimpleGraph.card_neighborFinset_eq_degree, hd])
+  have : u ∈ G.neighborFinset v := (SimpleGraph.mem_neighborFinset _ _ _).2 hu
+  rw [← heq] at this
+  exact (SimpleGraph.mem_neighborFinset _ _ _).1 this
+
+/-- The six-nucleon production cluster: nucleons `0` and `1` are joined to everything, and the
+other four form the two bonds `2–3` and `4–5`. -/
+def sixCluster : SimpleGraph (Fin 6) :=
+  SimpleGraph.fromEdgeSet {s(0, 1), s(0, 2), s(0, 3), s(0, 4), s(0, 5), s(1, 2), s(1, 3),
+    s(1, 4), s(1, 5), s(2, 3), s(4, 5)}
+
+instance : DecidableRel sixCluster.Adj := fun a b => by
+  unfold sixCluster; infer_instance
+
+theorem sixCluster_degree :
+    sixCluster.degree 0 = 5 ∧ sixCluster.degree 2 = 3 ∧ sixCluster.degree 3 = 3 ∧
+      sixCluster.degree 4 = 3 ∧ sixCluster.degree 5 = 3 := by decide
+
+/-- **The six-nucleon cluster has no saturated placement with budget three.** Nucleons `2` to `5`
+have three bonds each, so a saturated placement uses all of them, and nucleon `0` then carries
+four. -/
+theorem sixCluster_not_saturated (H : SimpleGraph (Fin 6)) [DecidableRel H.Adj]
+    (hp : IsPlacement sixCluster H 3) : ¬ IsSaturated sixCluster H 3 := by
+  intro hs
+  obtain ⟨_, h2, h3, h4, h5⟩ := sixCluster_degree
+  have hadj : ∀ u : Fin 6, sixCluster.degree u = 3 → sixCluster.Adj u 0 → H.Adj 0 u :=
+    fun u hu hA => (adj_of_degree_eq hp.1 (by rw [hs u, hu]; rfl) hA).symm
+  have hsub : ({2, 3, 4, 5} : Finset (Fin 6)) ⊆ H.neighborFinset 0 := by
+    intro u hu
+    rw [SimpleGraph.mem_neighborFinset]
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hu
+    rcases hu with rfl | rfl | rfl | rfl
+    · exact hadj 2 h2 (by decide)
+    · exact hadj 3 h3 (by decide)
+    · exact hadj 4 h4 (by decide)
+    · exact hadj 5 h5 (by decide)
+  have h4le := card_le_card hsub
+  rw [SimpleGraph.card_neighborFinset_eq_degree] at h4le
+  have := hp.2 0
+  simp at h4le
+  omega
+
+/-! ## Unequal bond energies
+
+Give bond `e` the energy `-c e` with `0 < m ≤ c e ≤ M`. -/
+
+/-- The weight of a placement: the sum of its bond energies. -/
+def weight {K : Type*} [AddCommMonoid K] (c : Sym2 V → K) (H : SimpleGraph V)
+    [DecidableRel H.Adj] : K :=
+  ∑ e ∈ H.edgeFinset, c e
+
+/-- **P2 for nearly equal bond energies.** Let a saturated placement `H₀` have `N` bonds. If the
+bond energies on `G` lie in `[m, M]` with `(N - 1)·M < N·m`, every placement of largest weight is
+saturated. -/
+theorem saturated_of_maximal_weight {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : Sym2 V → K} {m M : K} {G H H₀ : SimpleGraph V} [DecidableRel G.Adj] [DecidableRel H.Adj]
+    [DecidableRel H₀.Adj] {b : ℕ} (hp : IsPlacement G H b) (hp₀ : IsPlacement G H₀ b)
+    (hs₀ : IsSaturated G H₀ b) (hm : ∀ e ∈ G.edgeFinset, m ≤ c e)
+    (hM : ∀ e ∈ G.edgeFinset, c e ≤ M) (hM0 : 0 ≤ M)
+    (hgap : ((#H₀.edgeFinset : K) - 1) * M < (#H₀.edgeFinset : K) * m)
+    (hmax : weight c H₀ ≤ weight c H) : IsSaturated G H b := by
+  by_contra hns
+  have hle : ∀ v ∈ (univ : Finset V), H.degree v ≤ min b (G.degree v) :=
+    fun v _ => degree_le_min hp v
+  have hlt : ∑ v, H.degree v < ∑ v, min b (G.degree v) := by
+    refine lt_of_le_of_ne (sum_le_sum hle) fun heq => hns fun v => ?_
+    exact (sum_eq_sum_iff_of_le hle).1 heq v (mem_univ v)
+  rw [SimpleGraph.sum_degrees_eq_twice_card_edges, ← two_mul_card_of_saturated hs₀] at hlt
+  have hcard : #H.edgeFinset + 1 ≤ #H₀.edgeFinset := by omega
+  have hsubG : ∀ {F : SimpleGraph V} [DecidableRel F.Adj], F ≤ G → F.edgeFinset ⊆ G.edgeFinset :=
+    fun hF => by
+      intro e he
+      rw [SimpleGraph.mem_edgeFinset] at he ⊢
+      exact SimpleGraph.edgeSet_mono hF he
+  have hup : weight c H ≤ (#H.edgeFinset : K) * M := by
+    unfold weight
+    rw [← nsmul_eq_mul, ← sum_const]
+    exact sum_le_sum fun e he => hM e (hsubG hp.1 he)
+  have hlow : (#H₀.edgeFinset : K) * m ≤ weight c H₀ := by
+    unfold weight
+    rw [← nsmul_eq_mul, ← sum_const]
+    exact sum_le_sum fun e he => hm e (hsubG hp₀.1 he)
+  have hcardK : (#H.edgeFinset : K) ≤ (#H₀.edgeFinset : K) - 1 := by
+    rw [le_sub_iff_add_le]; exact_mod_cast hcard
+  have : (#H.edgeFinset : K) * M ≤ ((#H₀.edgeFinset : K) - 1) * M :=
+    mul_le_mul_of_nonneg_right hcardK hM0
+  linarith
 
 end QOU.Nuclear.PortCapNetworkSaturation
