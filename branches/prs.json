@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T01:09:15Z",
- "generatedBy": "preview-index.yml run 53227344748",
+ "generatedAt": "2027-01-02T01:12:18Z",
+ "generatedBy": "preview-index.yml run 53227625881",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,24 @@
   }
  },
  "prs": [
+  {
+   "number": 20052,
+   "title": "Frame coaction: universal in axiom 2, adjoint on the aether",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
+   "branch": "claude/project-thread-l02lr3",
+   "updatedAt": "2027-01-02T01:10:38Z",
+   "createdAt": "2026-12-26T16:29:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
+   },
+   "preview": "claude-project-thread-l02lr3"
+  },
   {
    "number": 22722,
    "title": "Interactive page: particles folded on tetrahedra",
@@ -644,21 +662,6 @@
    "thread": {}
   },
   {
-   "number": 22457,
-   "title": "Draft: conjecture lot (6j lane), Lean only: degenerate dilog-pentagon carrier; Markov trace at q = 1 with 2z = 1",
-   "stage": "draft",
-   "labels": [],
-   "head": "4c3bdea8c21d15fdbcaf9b34d3c8c367d34b68d0",
-   "branch": "claude/conjecture-lot-6j-lean",
-   "updatedAt": "2027-01-01T13:47:29Z",
-   "createdAt": "2027-01-01T13:37:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
    "number": 22400,
    "title": "Draft: proof that the figure-eight Turaev-Viro-type state sum diverges at real q; abstract Lean step (qou-xg15)",
    "stage": "draft",
@@ -672,18 +675,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
-  },
-  {
-   "number": 22469,
-   "title": "Habiro S3: augmentation-ideal filtration and the lower central series (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "b82d9ccd771c7b1f59b781a20aa1b46ca5c35bed",
-   "branch": "claude/habiro-augmentation-filtration-2027-01-01",
-   "updatedAt": "2027-01-01T13:45:04Z",
-   "createdAt": "2027-01-01T13:45:04Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22401,
@@ -1202,24 +1193,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
    }
-  },
-  {
-   "number": 20052,
-   "title": "Frame coaction: universal in axiom 2, adjoint on the aether",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
-   "branch": "claude/project-thread-l02lr3",
-   "updatedAt": "2026-12-28T21:23:05Z",
-   "createdAt": "2026-12-26T16:29:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
-   },
-   "preview": "claude-project-thread-l02lr3"
   },
   {
    "number": 21390,
