@@ -14,17 +14,18 @@ argument here. `QOU/Nuclear/BondsCountPairs.lean` holds the counting of section 
    neutrons and on two protons. This is the strength that the port matrices of the paper assume.
 2. **It survives the step from quarks to nucleons** (Lean). Take each nucleon as a pair of isospin zero and one more strand. The
    nine crossings of one nucleon with another are then `q⁴` times one crossing of the two single strands.
-3. **But it is weak evidence for binding.** The gyrator has the value zero in every real state (Lean). It shows only in a
-   determinant, `1 + (q − q⁻¹)²` against `1`. It vanishes at `q = 1`. And it does not keep the isospin (Lean), so its gain belongs
+3. **But it is weak evidence for binding.** The gyrator has the value zero in every real state (Lean). It has no real energy; it shows in
+   the determinant, `1 + (q − q⁻¹)²` against `1`. It vanishes at `q = 1`. And it does not keep the isospin (Lean), so its gain belongs
    to proton and neutron together, not to the deuteron.
-4. **The bond `q − σ` between whole nucleons does the job better** (Lean). It is `q + q⁻¹` on the pair of nucleons of isospin
-   zero and zero on all three states of isospin one. So it can bind the deuteron and gives two neutrons nothing. It is
+4. **The bond `q − σ` between whole nucleons does the job better** (values: Lean; symmetry and isospin: by hand). It is `q + q⁻¹` on the pair of nucleons of isospin
+   zero and zero on all three states of isospin one. If this bond lowers the energy, it can bind the deuteron, and it gives two neutrons nothing. It is
    symmetric and keeps the isospin. No gyrator is needed.
-5. **On quarks, one rule for all bonds unbinds two neutrons and binds the deuteron** (Lean, given a published theorem). Let every
-   pair of strands, inside a nucleon or between two, cost `k` and gain by the same bond, with `g < k < 2g`. Then `Z` protons and `N` neutrons
+5. **On quarks, one rule for all bonds gives two neutrons no gain and binds the deuteron** (upper bound: Lean, given a published
+   theorem; reached: by hand). Take `q = 1`. Let every
+   pair of strands, inside a nucleon or between two, have at most one bond, with one cost `k` and one strength `g`, and let `g < k < 2g`. Then `Z` protons and `N` neutrons
    are bound by exactly `min(Z, N)·(2g − k)`.
 6. **The same rule fails from tritium on.** Tritium is then bound as the deuteron, and helium-4 as two deuterons. For `k < g` the bonds do not
-   saturate. So this kind of bond cannot be all that holds a nucleus together.
+   saturate. So this one rule, with isospin alone, cannot be all that holds a nucleus together.
 
 ## 1. What the paper has
 
@@ -63,24 +64,26 @@ two nucleons.
 |---|---|---|---|
 | 2, 0 or 2 | 1 | `1` | two ports; the paper's determinant comes from `L` alone and is less than `1` |
 | 2, 1 | 2 | `1 + h²` | the same |
-| 3, 1 or 2 | 3 | `1 + 3h²` | the same with equal strengths `h` |
-| 4, 1 | 4 | `1 + 6h² + h⁴` | the same with equal strengths `h` |
+| 3, 1 or 2 | 3 | `1 + 3h²` | same determinant, different signs: the paper's triangle is cyclic, `T` is not, so the two differ once `L` is added |
+| 4, 1 | 4 | `1 + 6h² + h⁴` | the same with strengths `±h` and the signs of `T`; other signs can give `9h⁴` |
 | 4, 2 (helium-4) | 6 | `1 + 12h² + 16h⁴` | **different:** the paper uses four ports |
 
 What this does not give:
 
 - **The symmetric part `L`.** Two neutrons have one state here and two ports in the paper. So the loss for two neutrons does not come out.
   They gain nothing, and any cost of crossings leaves them unbound.
+- **The cyclic signs on the triangle.** The paper's determinant with `L` uses them.
 - **The factors `√2` and `√3`** on the triangle and the tetrahedron.
 - **Helium-4 with four ports.** The states with two protons are six.
 - **A reason to use this difference and its determinant.** It compares two orders of the nucleons. No page says that nature does.
 
-So the reading splits into a part that is now a statement, for one proton or one neutron, and a part that is false as a reduction of this operator.
-Another operator could still give the rest.
+So the reading splits into a part that is now a statement, for one proton or one neutron (for three nucleons, its determinant only), and a
+part that this operator does not give. Another operator could still give the rest.
 
 ## 4. Why the isospin decides against it
 
-An operator on two nucleons that commutes with `U_q(sl₂)` is `a + bσ` (Schur–Weyl–Jimbo). It is symmetric in this basis, so it has no gyrator
+An operator on the two single strands that commutes with `U_q(sl₂)` is `a + bσ` when `q + q⁻¹` is not a zero divisor
+(`prop:rank-two-fibre-jimbo-braiding`, item 2). It is symmetric in this basis, so it has no gyrator
 part. It has one value on all three states of isospin one, so it treats two neutrons like a proton and a neutron of isospin one. It can still
 separate the deuteron, which has isospin zero: `q − σ` is `q + q⁻¹` there and zero on the other three.
 
@@ -90,7 +93,7 @@ deuteron is bound and the proton–neutron state of isospin one is not.
 ## 5. One rule for all bonds
 
 In [what pays for a nuclear bond](2027-01-02-what-pays-for-a-bond.md) two neutrons bind because the strands inside a nucleon have no bond. That
-treats the inside and the outside of a nucleon differently, without a reason. Drop the difference: at `q = 1`, every pair of strands may have a
+treats the inside and the outside of a nucleon differently, without a reason. Drop the difference: at `q = 1`, every pair of strands may have one
 bond, which costs `k` and gains `g` times the value of `e = 1 − P`.
 
 **Bound.** Let `m` pairs have a bond, and let `p` strands have the rarer isospin state. The sum of the `e` is at most `2m`, and at most `m + p`. The second
@@ -116,10 +119,12 @@ bringing such pairs together.
 
 **Below that window, `k < g`,** a strand gains from several bonds at once. For equal numbers of the two states, a bond between every strand of one
 half and every strand of the other has value `m + p` with `m = p²` (by hand). The energy is then `−(g − k)p² − gp`, which grows with the square of the number of nucleons
-(Lean for the sign, `no_saturation`). Real nuclei are not of that kind, and [the limit of three bonds for each nucleon](2027-01-02-neutral-bonds-from-least-action.md) is lost.
+(Lean, `no_saturation`: more bonds lower the energy when the value is `m + p`). Real nuclei are not of that kind, which is a known fact and not derived
+here, and [the limit of three bonds for each nucleon](2027-01-02-neutral-bonds-from-least-action.md) is lost.
 
 **If the bonds inside a nucleon cost nothing** and only bonds between nucleons cost `k`, with the same `g`, two neutrons are unbound for `k` above about `1.1215 g`, and
-the deuteron is bound for `k < 2g` (numeric, all sets of up to six bonds for two neutrons). A local search for tritium at five values of `k` found
+the deuteron is bound for `k < 2g` (numeric, all sets of bonds). The deuteron is by hand:
+one bond between the single strands has the value 2 and breaks no inner pair, and no bond is worth more than 2. A local search for tritium at five values of `k` found
 nothing below the deuteron; it is not a proof.
 
 **What is not in this.** Space, spin and colour. The rule uses isospin alone, so no exclusion principle acts on the strands.
@@ -130,7 +135,7 @@ nothing below the deuteron; it is not a proof.
 |---|---|
 | Why are two neutrons unbound and the deuteron bound? | one bond rule for all strands gives it, with `g < k < 2g` as premise |
 | Is a gyrator needed for that? | no |
-| Why does helium-4 gain more than two deuterons? | open: not from pairs of isospin zero alone |
+| Why does helium-4 gain more than two deuterons? | open: not under this rule with `g < k < 2g`. That it does gain more is a known fact, not derived here |
 
-**Smallest missing premise:** a gain that does not use up strands when nucleons already paired come together. Spin is the first place to look: with
-spin and isospin together a strand has four states, and four strands, not two, close to a state with no spin and no isospin.
+**A candidate for the missing premise:** a gain that does not use up strands when nucleons already paired come together. Spin is the first place to look: with
+spin and isospin together a strand has four states, and an invariant of the full SU(4) needs four strands, not two.
