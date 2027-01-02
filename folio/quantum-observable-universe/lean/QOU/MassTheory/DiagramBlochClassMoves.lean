@@ -7,20 +7,25 @@ import QOU.MassTheory.DiagramBlochClass
 the regions, and at every crossing the four differences of neighbours and `w_l w_r - w_t w_b`, before and after the move. They
 say that all shapes `z` and all `1 - z` are units.
 
+* `two_smul_turn`: **a quarter turn** of the picture keeps the class, up to `2`.
 * `two_smul_kink`: **first move.** The class of a curl is zero, up to `2`. One five-term relation is enough, at `(v, v²)` with
   `v = (b - l) / b`.
 * `two_smul_bigon_of_good`: **second move.** The same conclusion as `two_smul_bigon`, without its hypotheses on squares.
 * `two_smul_triangle`: **third move**, for three crossings of sign `1`. The class of the three crossings is the same before and
   after, up to `2`. Six five-term relations are enough, and every unit in them is a product of the units that are given.
 
+* `two_smul_triangle_rot`, `two_smul_triangle_rot_rot`, `diagramClass_neg`: the third move for the **other signs**. The six outer
+  regions are rotated by two or four places, with the quarter turn at single crossings (`two_smul_crossing_turn`), or all signs
+  change. This gives the six sign patterns of a third move.
+
+`two_smul_moves` puts the quarter turn and the three moves together.
+
 No element such as `2`, `3` or `1 + v²` has to be a unit, and the constant `[x] + [1 - x]` cancels. The factor `2` comes from
-`[x] + [1/x]`. Third moves with other signs follow from this one and second moves [polyak2010], if the values in between are
-units too; that step is not done here.
+`[x] + [1/x]`. By the quarter turn the same holds for the moves in every position.
 
 The six relations were found by a computer search; the proof does not depend on it.
 
 -- Ref: [cho-murakami2015] Cho, Murakami, Reidemeister transformations of the potential function and the solution, arXiv:1509.02378.
--- Ref: [polyak2010] Polyak, Minimal generating sets of Reidemeister moves, Quantum Topology 1 (2010) 399-411.
 -/
 
 set_option autoImplicit false
@@ -113,6 +118,42 @@ theorem q_refl {a b c d a₁ b₁ c₁ d₁ : F} (ha : IsUnit a) (hb : IsUnit b)
 theorem crossingClass_q {κ : Type*} (c : Crossing κ) (w : κ → F) : crossingClass c w =
     q (w c.rgt) (w c.bot) + q (w c.lft) (w c.bot) + q (w c.top * w c.bot) (w c.lft * w c.rgt) - q (w c.top) (w c.lft) -
       q (w c.top) (w c.rgt) := rfl
+
+/-! ## A quarter turn of the picture -/
+
+/-- **One crossing after a quarter turn**: its class changes the sign, up to `2`. The two differ by the sums `[z] + [1/z]` for
+`z = w_l/w_b`, `w_t w_b/(w_l w_r)` and `w_t/w_r`. -/
+theorem two_smul_crossing_turn {κ χ : Type*} {c : χ → Crossing κ} {w : κ → Fˣ} (hg : Good (R := F) c w) (x : χ) :
+    (2 : ℕ) • crossingClass (c x).turn (fun r => (w r : F)) = -((2 : ℕ) • crossingClass (c x) fun r => (w r : F)) := by
+  have u := fun r => (w r).isUnit
+  have h1 := (hg.br x).neg
+  have h2 := hg.bl x
+  have h3 := hg.lt x
+  have h4 := hg.rt x
+  have h5 : IsUnit ((w (c x).lft : F) * w (c x).rgt - w (c x).top * w (c x).bot) := hg.x x
+  have n5 := h5.neg
+  have n4 := h4.neg
+  have n2 := h2.neg
+  have k1 : (2 : ℕ) • (q (w (c x).lft : F) (w (c x).bot) + q (w (c x).bot : F) (w (c x).lft)) = 0 :=
+    q_inv (u _) (u (c x).top) (u _) (u _) (by simpa using n4) h2 (by convert n5 using 1; ring) (u _) (by ring)
+  have k2 : (2 : ℕ) • (q (w (c x).top : F) (w (c x).rgt) + q (w (c x).rgt : F) (w (c x).top)) = 0 :=
+    q_inv (u (c x).bot) (u (c x).lft) (u _) (u _) (by simpa using n2) h4 (by convert h5 using 1; ring) (u _) (by ring)
+  have k3 : (2 : ℕ) • (q ((w (c x).top : F) * w (c x).bot) (w (c x).lft * w (c x).rgt) +
+      q ((w (c x).rgt : F) * w (c x).lft) (w (c x).top * w (c x).bot)) = 0 :=
+    q_inv (u (c x).lft) (u (c x).bot) ((u _).mul (u _)) ((u _).mul (u _)) h2 h5
+      (by convert ((u (c x).bot).mul (u (c x).lft)).mul h4 using 1; ring) ((u _).mul (u _)) (by ring)
+  rw [crossingClass_q, crossingClass_q]
+  simp only [Crossing.turn]
+  linear_combination (norm := module) k1 - k2 + k3
+
+/-- **A quarter turn keeps the class**, up to `2`: the class of a diagram does not depend on the direction in which it is
+read. -/
+theorem two_smul_turn {κ χ : Type*} [Fintype χ] {c : χ → Crossing κ} {w : κ → Fˣ} (hg : Good (R := F) c w) :
+    (2 : ℕ) • diagramClass (fun x => (c x).turn) (fun r => (w r : F)) = (2 : ℕ) • diagramClass c fun r => (w r : F) := by
+  simp only [diagramClass, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [smul_comm, two_smul_crossing_turn hg, smul_comm (2 : ℕ)]
+  simp [Crossing.turn]
 
 /-! ## First move -/
 
@@ -535,7 +576,333 @@ theorem two_smul_triangle {w : Fin 8 → Fˣ} (hb : Good (R := F) before w) (ha 
     (e5 ▸ (w 5).isUnit) (e6 ▸ (w 6).isUnit) (e7 ▸ (w 7).isUnit) b0 b1 b2 b3 b4 b6 b7 b8 b9 b10 a0 a1 (by linear_combination he)
     (by linear_combination e ^ 2 * hG - G * ((L - X) * e + 1) * he) (by linear_combination e ^ 2 * hY - Y * ((L - X) * e + 1) * he)
 
+/-! ### Other signs -/
+
+/-- The crossings of `c` with the signs `s`. -/
+def signs {κ : Type*} (s : Fin 3 → ℤˣ) (c : Fin 3 → Crossing κ) (x : Fin 3) : Crossing κ := ⟨(c x).bot, (c x).rgt, (c x).top, (c x).lft, s x⟩
+
+/-- **All signs change**: the class changes its sign, and the region equations stay the same (`regNum_neg`). So each third move
+gives the one with the opposite signs. -/
+theorem diagramClass_neg {κ : Type*} (s : Fin 3 → ℤˣ) (c : Fin 3 → Crossing κ) (w : κ → F) :
+    diagramClass (signs (fun x => -s x) c) w = -diagramClass (signs s c) w := by
+  simp [diagramClass, signs, crossingClass]
+
+omit [Nontrivial F] [DecidableEq F] in
+theorem regNum_neg {κ : Type*} [DecidableEq κ] (c : Crossing κ) (w : κ → F) (r : κ) :
+    (⟨c.bot, c.rgt, c.top, c.lft, -c.s⟩ : Crossing κ).regNum w r = c.regDen w r ∧
+      (⟨c.bot, c.rgt, c.top, c.lft, -c.s⟩ : Crossing κ).regDen w r = c.regNum w r := by
+  obtain ⟨b, g, t, l, s⟩ := c
+  rcases Int.units_eq_one_or s with rfl | rfl <;>
+    constructor <;> simp [Crossing.regNum, Crossing.regDen, Crossing.upper, Crossing.lower, Crossing.xx]
+
+omit [Nontrivial F] [DecidableEq F] in
+theorem _root_.MathlibExt.TileIntegral.Good.turn {κ χ : Type*} {c : χ → Crossing κ} {w : κ → Fˣ} (h : Good (R := F) c w) :
+    Good (R := F) (fun x => (c x).turn) w := by
+  refine ⟨fun x => ?_, h.lt, fun x => ?_, h.br, fun x => ?_⟩
+  · simpa [Crossing.turn] using (h.bl x).neg
+  · simpa [Crossing.turn] using (h.rt x).neg
+  · have := (h.x x).neg
+    change IsUnit ((w (c x).top : F) * w (c x).bot - w (c x).rgt * w (c x).lft)
+    change IsUnit (-((w (c x).lft : F) * w (c x).rgt - w (c x).top * w (c x).bot)) at this
+    convert this using 1; ring
+
+/-- **Third move with the signs `+ - -`** before and `- - +` after. It is `two_smul_triangle` with the six outer regions rotated by two
+places. -/
+theorem two_smul_triangle_rot {w : Fin 8 → Fˣ} (hb : Good (R := F) before w) (ha : Good (R := F) after w)
+    (h : (fun r => (w r : F)) = outside L B₁ B₂ G T₁ T₂ X Y)
+    (hG : T₁ * (B₂ - X) ^ 2 = G * B₂ * L - G * B₁ * X + T₂ * B₂ * B₁ - 2 * T₂ * B₂ * L + T₂ * L * X)
+    (hY : Y * (B₂ - X) ^ 2 = G * B₂ * B₁ - 2 * G * B₁ * X + G * L * X - T₂ * B₂ * L + T₂ * B₁ * X) :
+    (2 : ℕ) • diagramClass (signs ![1, -1, -1] before) (fun r => (w r : F)) =
+      (2 : ℕ) • diagramClass (signs ![-1, -1, 1] after) fun r => (w r : F) := by
+  have e0 : (w 0 : F) = L := congrFun h 0
+  have e1 : (w 1 : F) = B₁ := congrFun h 1
+  have e2 : (w 2 : F) = B₂ := congrFun h 2
+  have e3 : (w 3 : F) = G := congrFun h 3
+  have e4 : (w 4 : F) = T₁ := congrFun h 4
+  have e5 : (w 5 : F) = T₂ := congrFun h 5
+  have e6 : (w 6 : F) = X := congrFun h 6
+  have e7 : (w 7 : F) = Y := congrFun h 7
+  have gb : Good (R := F) before (fun i => w (![2, 3, 5, 4, 1, 0, 6, 7] i)) := by
+    constructor
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 3 : F) - w 5) := hb.rt 1
+        change IsUnit ((w 3 : F) - w 5)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 5 : F) - w 4) := hb.rt 2
+        change IsUnit ((w 5 : F) - w 4)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 0 : F) - w 6) := hb.lt 0
+        change IsUnit ((w 6 : F) - w 0)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 2 : F) - w 3) := hb.br 1
+        change IsUnit ((w 3 : F) - w 2)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 6 : F) - w 5) := hb.lt 1
+        change IsUnit ((w 5 : F) - w 6)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 2 : F) - w 6) := hb.rt 0
+        change IsUnit ((w 6 : F) - w 2)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 2 : F) - w 6) := hb.rt 0
+        change IsUnit ((w 2 : F) - w 6)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 0 : F) - w 6) := hb.lt 0
+        change IsUnit ((w 6 : F) - w 0)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) - w 2) := hb.br 0
+        change IsUnit ((w 2 : F) - w 1)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 6 : F) - w 5) := hb.lt 1
+        change IsUnit ((w 5 : F) - w 6)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 0 : F) - w 4) := hb.lt 2
+        change IsUnit ((w 4 : F) - w 0)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) - w 0) := hb.bl 0
+        change IsUnit ((w 0 : F) - w 1)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 6 : F) * w 3 - w 5 * w 2) := hb.x 1
+        change IsUnit ((w 2 : F) * w 5 - w 6 * w 3)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 0 : F) * w 5 - w 4 * w 6) := hb.x 2
+        change IsUnit ((w 6 : F) * w 4 - w 0 * w 5)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 0 : F) * w 2 - w 6 * w 1) := hb.x 0
+        change IsUnit ((w 2 : F) * w 0 - w 1 * w 6)
+        convert h using 1 <;> ring
+  have ga : Good (R := F) after (fun i => w (![2, 3, 5, 4, 1, 0, 6, 7] i)) := by
+    constructor
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 5 : F) - w 4) := hb.rt 2
+        change IsUnit ((w 5 : F) - w 4)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 3 : F) - w 7) := ha.rt 0
+        change IsUnit ((w 3 : F) - w 7)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 7 : F) - w 4) := ha.rt 1
+        change IsUnit ((w 7 : F) - w 4)
+        convert h using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 3 : F) - w 5) := hb.rt 1
+        change IsUnit ((w 5 : F) - w 3)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 2 : F) - w 3) := hb.br 1
+        change IsUnit ((w 3 : F) - w 2)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) - w 7) := ha.lt 0
+        change IsUnit ((w 7 : F) - w 1)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 3 : F) - w 7) := ha.rt 0
+        change IsUnit ((w 3 : F) - w 7)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) - w 2) := hb.br 0
+        change IsUnit ((w 2 : F) - w 1)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) - w 0) := hb.bl 0
+        change IsUnit ((w 1 : F) - w 0)
+        convert h using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 7 : F) - w 4) := ha.rt 1
+        change IsUnit ((w 4 : F) - w 7)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) - w 7) := ha.lt 0
+        change IsUnit ((w 7 : F) - w 1)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 0 : F) - w 4) := hb.lt 2
+        change IsUnit ((w 4 : F) - w 0)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 4 : F) * w 3 - w 5 * w 7) := ha.x 2
+        change IsUnit ((w 3 : F) * w 4 - w 7 * w 5)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) * w 3 - w 7 * w 2) := ha.x 0
+        change IsUnit ((w 2 : F) * w 7 - w 1 * w 3)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 0 : F) * w 7 - w 4 * w 1) := ha.x 1
+        change IsUnit ((w 1 : F) * w 4 - w 0 * w 7)
+        convert h.neg using 1 <;> ring
+  have t := two_smul_triangle gb ga (L := B₂) (B₁ := G) (B₂ := T₂) (G := T₁) (T₁ := B₁) (T₂ := L) (X := X) (Y := Y)
+    (by funext i; fin_cases i <;> simp [outside, e0, e1, e2, e3, e4, e5, e6, e7]) hG hY
+  have b00 := two_smul_crossing_turn (hb) 1
+  have b01 := two_smul_crossing_turn (hb.turn) 1
+  have b02 := two_smul_crossing_turn (hb.turn.turn) 1
+  have b10 := two_smul_crossing_turn (hb) 2
+  have b11 := two_smul_crossing_turn (hb.turn) 2
+  have b12 := two_smul_crossing_turn (hb.turn.turn) 2
+  have b20 := two_smul_crossing_turn (hb) 0
+  have b21 := two_smul_crossing_turn (hb.turn) 0
+  have a00 := two_smul_crossing_turn (ha) 2
+  have a01 := two_smul_crossing_turn (ha.turn) 2
+  have a10 := two_smul_crossing_turn (ha) 0
+  have a11 := two_smul_crossing_turn (ha.turn) 0
+  have a12 := two_smul_crossing_turn (ha.turn.turn) 0
+  have a20 := two_smul_crossing_turn (ha) 1
+  have a21 := two_smul_crossing_turn (ha.turn) 1
+  have a22 := two_smul_crossing_turn (ha.turn.turn) 1
+  simp only [diagramClass, Fin.sum_univ_three, crossingClass_q] at t ⊢
+  simp only [crossingClass_q] at b00 b01 b02 b10 b11 b12 b20 b21 a00 a01 a10 a11 a12 a20 a21 a22
+  simp only [Crossing.turn, before, after, signs] at t b00 b01 b02 b10 b11 b12 b20 b21 a00 a01 a10 a11 a12 a20 a21 a22 ⊢
+  simp at t b00 b01 b02 b10 b11 b12 b20 b21 a00 a01 a10 a11 a12 a20 a21 a22 ⊢
+  linear_combination (norm := module) t - b00 + b01 - b02 - b10 + b11 - b12 + b20 - b21 - a00 + a01 + a10 - a11 + a12 + a20 - a21 + a22
+
+/-- **Third move with the signs `- - +`** before and `+ - -` after: the outer regions rotated by four places. -/
+theorem two_smul_triangle_rot_rot {w : Fin 8 → Fˣ} (hb : Good (R := F) before w) (ha : Good (R := F) after w)
+    (h : (fun r => (w r : F)) = outside L B₁ B₂ G T₁ T₂ X Y)
+    (hG : B₁ * (T₂ - X) ^ 2 = T₁ * T₂ * B₂ - T₁ * G * X + L * T₂ * G - 2 * L * T₂ * B₂ + L * B₂ * X)
+    (hY : Y * (T₂ - X) ^ 2 = T₁ * T₂ * G - 2 * T₁ * G * X + T₁ * B₂ * X - L * T₂ * B₂ + L * G * X) :
+    (2 : ℕ) • diagramClass (signs ![-1, -1, 1] before) (fun r => (w r : F)) =
+      (2 : ℕ) • diagramClass (signs ![1, -1, -1] after) fun r => (w r : F) := by
+  have e0 : (w 0 : F) = L := congrFun h 0
+  have e1 : (w 1 : F) = B₁ := congrFun h 1
+  have e2 : (w 2 : F) = B₂ := congrFun h 2
+  have e3 : (w 3 : F) = G := congrFun h 3
+  have e4 : (w 4 : F) = T₁ := congrFun h 4
+  have e5 : (w 5 : F) = T₂ := congrFun h 5
+  have e6 : (w 6 : F) = X := congrFun h 6
+  have e7 : (w 7 : F) = Y := congrFun h 7
+  have gb : Good (R := F) before (fun i => w (![5, 4, 0, 1, 3, 2, 6, 7] i)) := by
+    constructor
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 0 : F) - w 4) := hb.lt 2
+        change IsUnit ((w 4 : F) - w 0)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) - w 0) := hb.bl 0
+        change IsUnit ((w 0 : F) - w 1)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 2 : F) - w 6) := hb.rt 0
+        change IsUnit ((w 6 : F) - w 2)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 5 : F) - w 4) := hb.rt 2
+        change IsUnit ((w 4 : F) - w 5)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 0 : F) - w 6) := hb.lt 0
+        change IsUnit ((w 0 : F) - w 6)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 6 : F) - w 5) := hb.lt 1
+        change IsUnit ((w 6 : F) - w 5)
+        convert h using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 6 : F) - w 5) := hb.lt 1
+        change IsUnit ((w 5 : F) - w 6)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 2 : F) - w 6) := hb.rt 0
+        change IsUnit ((w 6 : F) - w 2)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 3 : F) - w 5) := hb.rt 1
+        change IsUnit ((w 5 : F) - w 3)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 0 : F) - w 6) := hb.lt 0
+        change IsUnit ((w 0 : F) - w 6)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) - w 2) := hb.br 0
+        change IsUnit ((w 1 : F) - w 2)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 2 : F) - w 3) := hb.br 1
+        change IsUnit ((w 2 : F) - w 3)
+        convert h using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 0 : F) * w 5 - w 4 * w 6) := hb.x 2
+        change IsUnit ((w 5 : F) * w 0 - w 6 * w 4)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 0 : F) * w 2 - w 6 * w 1) := hb.x 0
+        change IsUnit ((w 6 : F) * w 1 - w 2 * w 0)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 6 : F) * w 3 - w 5 * w 2) := hb.x 1
+        change IsUnit ((w 5 : F) * w 2 - w 3 * w 6)
+        convert h.neg using 1 <;> ring
+  have ga : Good (R := F) after (fun i => w (![5, 4, 0, 1, 3, 2, 6, 7] i)) := by
+    constructor
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 1 : F) - w 0) := hb.bl 0
+        change IsUnit ((w 0 : F) - w 1)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 7 : F) - w 4) := ha.rt 1
+        change IsUnit ((w 4 : F) - w 7)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) - w 7) := ha.lt 0
+        change IsUnit ((w 7 : F) - w 1)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 0 : F) - w 4) := hb.lt 2
+        change IsUnit ((w 0 : F) - w 4)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 5 : F) - w 4) := hb.rt 2
+        change IsUnit ((w 4 : F) - w 5)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 3 : F) - w 7) := ha.rt 0
+        change IsUnit ((w 7 : F) - w 3)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 7 : F) - w 4) := ha.rt 1
+        change IsUnit ((w 4 : F) - w 7)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 3 : F) - w 5) := hb.rt 1
+        change IsUnit ((w 5 : F) - w 3)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 2 : F) - w 3) := hb.br 1
+        change IsUnit ((w 3 : F) - w 2)
+        convert h.neg using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 1 : F) - w 7) := ha.lt 0
+        change IsUnit ((w 1 : F) - w 7)
+        convert h using 1 <;> ring
+      · have h : IsUnit ((w 3 : F) - w 7) := ha.rt 0
+        change IsUnit ((w 7 : F) - w 3)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) - w 2) := hb.br 0
+        change IsUnit ((w 1 : F) - w 2)
+        convert h using 1 <;> ring
+    · intro x; fin_cases x
+      · have h : IsUnit ((w 0 : F) * w 7 - w 4 * w 1) := ha.x 1
+        change IsUnit ((w 4 : F) * w 1 - w 7 * w 0)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 4 : F) * w 3 - w 5 * w 7) := ha.x 2
+        change IsUnit ((w 5 : F) * w 7 - w 3 * w 4)
+        convert h.neg using 1 <;> ring
+      · have h : IsUnit ((w 1 : F) * w 3 - w 7 * w 2) := ha.x 0
+        change IsUnit ((w 3 : F) * w 1 - w 2 * w 7)
+        convert h using 1 <;> ring
+  have t := two_smul_triangle gb ga (L := T₂) (B₁ := T₁) (B₂ := L) (G := B₁) (T₁ := G) (T₂ := B₂) (X := X) (Y := Y)
+    (by funext i; fin_cases i <;> simp [outside, e0, e1, e2, e3, e4, e5, e6, e7]) hG hY
+  have b00 := two_smul_crossing_turn (hb) 2
+  have b01 := two_smul_crossing_turn (hb.turn) 2
+  have b10 := two_smul_crossing_turn (hb) 0
+  have b20 := two_smul_crossing_turn (hb) 1
+  have a00 := two_smul_crossing_turn (ha) 1
+  have a10 := two_smul_crossing_turn (ha) 2
+  have a20 := two_smul_crossing_turn (ha) 0
+  have a21 := two_smul_crossing_turn (ha.turn) 0
+  simp only [diagramClass, Fin.sum_univ_three, crossingClass_q] at t ⊢
+  simp only [crossingClass_q] at b00 b01 b10 b20 a00 a10 a20 a21
+  simp only [Crossing.turn, before, after, signs] at t b00 b01 b10 b20 a00 a10 a20 a21 ⊢
+  simp at t b00 b01 b10 b20 a00 a10 a20 a21 ⊢
+  linear_combination (norm := module) t + b00 - b01 - b10 - b20 + a00 + a10 - a20 + a21
+
 end Triangle
+
+/-- **The Bloch class of a link diagram is kept by a quarter turn and by the three Reidemeister moves**, up to `2`: a curl has class zero, two
+crossings of opposite signs one above the other have class zero, and three crossings of sign `1` have the same class before
+and after the third move. -/
+theorem two_smul_moves :
+    (∀ {κ χ : Type} [Fintype χ] (c : χ → Crossing κ) (w : κ → Fˣ), Good (R := F) c w →
+      (2 : ℕ) • diagramClass (fun x => (c x).turn) (fun r => (w r : F)) = (2 : ℕ) • diagramClass c fun r => (w r : F)) ∧
+    (∀ (b l : F) (s : ℤˣ), IsUnit b → IsUnit l → IsUnit (2 * b - l) → IsUnit (b - l) →
+      (2 : ℕ) • diagramClass (fun _ : Unit => (⟨0, 1, 0, 2, s⟩ : Crossing (Fin 3))) ![b, 2 * b - l, l] = 0) ∧
+    (∀ w : Fin 5 → Fˣ, Good (R := F) bigon w → (w 0 : F) = w 4 → (2 : ℕ) • diagramClass bigon (fun r => (w r : F)) = 0) ∧
+    ∀ (w : Fin 8 → Fˣ) (L B₁ B₂ G T₁ T₂ X Y : F), Good (R := F) before w → Good (R := F) after w →
+      (fun r => (w r : F)) = outside L B₁ B₂ G T₁ T₂ X Y →
+      G * (L - X) ^ 2 = B₁ * L * T₂ - B₁ * T₁ * X + B₂ * L * T₁ - 2 * B₂ * L * T₂ + B₂ * T₂ * X →
+      Y * (L - X) ^ 2 = B₁ * L * T₁ - 2 * B₁ * T₁ * X + B₁ * T₂ * X - B₂ * L * T₂ + B₂ * T₁ * X →
+      (2 : ℕ) • diagramClass before (fun r => (w r : F)) = (2 : ℕ) • diagramClass after fun r => (w r : F) :=
+  ⟨fun _ _ hg => two_smul_turn hg, fun _ _ s hb hl hg hd => two_smul_kink s hb hl hg hd, fun _ hg h => two_smul_bigon_of_good hg h,
+    fun _ _ _ _ _ _ _ _ _ hb ha h hG hY => two_smul_triangle hb ha h hG hY⟩
 
 end
 

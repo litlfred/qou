@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/one-strand-of-any-degree/bloch-class-under-the-moves",
+    "path": "folio/meqou-foundations/one-strand-of-any-degree/bloch-class-under-the-moves"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3fa920d6b882",
+          "ts": "f1ea0c84f95f",
+          "lean": "8bb951ae37f8",
+          "lean_statement": "d9456dba17cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6697cb4559d8a5c38e3799e5eb7f8e5c9773d9ff",
+        "evidence": "Compared 2027-01-02 by a second reader (a fresh agent that did not write the page) with two_smul_moves and its definitions: units, regions and their order, words, signs and the factor 2 agree; the table of six pairs was recomputed by exact factorisation. The reader asked for the moves in other positions; item 1 (quarter turn, two_smul_turn) was added for this and compared by the author."
+      },
+      {
+        "field_hash": {
+          "md": "cf2e24d13867",
+          "ts": "3ec0b932c298",
+          "lean": "e8e3b9151c9b",
+          "lean_statement": "ebb51ab25123"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "35e2144168e6051569e05b07b918af49783b4613",
+        "evidence": "Compared 2027-01-02 by a second reader (a fresh agent that did not write the page) with two_smul_moves and its definitions: units, regions and their order, words, signs and the factor 2 agree; the table of six pairs was recomputed by exact factorisation. Item 1 and the paragraph on the other signs were compared by the same reader in later passes; the hypotheses for the other signs were checked symbolically against the region equations."
+      }
+    ]
+  }
+}
