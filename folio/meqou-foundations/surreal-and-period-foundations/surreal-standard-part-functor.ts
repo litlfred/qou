@@ -11,5 +11,8 @@ export default definition({
   },
   uses: ["def:surreal-birthday-grading"],
   cites: ["robinson1966", "alling1987"],
+  authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Bean qou-elyb. Lean for the functor and its properties 1 to 3: QOU.AppendixSurreals.standard_part_functor_every_item in QOU/Transcendental/Observations/SurrealCoefficientRings.lean, from MathlibExt.StructureConstants.structure_constant_functor_every_item (MathlibExt/CategoryTheory/StructureConstantFunctor.lean), for every commutative ring, subring and ring homomorphism." },
+  ],
   tags: ["surreal-numbers", "standard-part", "infinitesimal", "functor", "archimedean-limit"],
 });

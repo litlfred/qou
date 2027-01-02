@@ -1,5 +1,6 @@
 import QOU.Observations.SurrealBirthdayOmega
 import QOU.Transcendental.Observations.ConwaySurrealField
+import Mathlib.Analysis.Real.Pi.Irrational
 
 /-!
 # The numbers that are born by day `ω`
@@ -32,6 +33,26 @@ namespace QOU.AppendixSurreals
 open MathlibExt.SurrealNumbers
 
 
+/-- `1 / 2` is born on day `2`. -/
+theorem birthday_inv_two : birthday (2⁻¹ : Surreal.{u}) = 2 := by
+  have h1 : birthday (2⁻¹ : Surreal.{u}) ≤ 2 := by
+    have h := birthday_inv_two_pow_le.{u} 1
+    rw [pow_one] at h
+    exact h.trans (by norm_num)
+  refine h1.antisymm (not_lt.1 fun h => ?_)
+  have h2 : birthday (2⁻¹ : Surreal.{u}) ≤ (1 : Ordinal.{u}) := Order.lt_succ_iff.1 (by rwa [Order.succ_eq_add_one, one_add_one_eq_two])
+  have h3 : birthday (2⁻¹ : Surreal.{u}) ≤ birthday ((1 : ℕ) : Surreal.{u}) := by rw [birthday_natCast]; simpa using h2
+  have h4 := (isCut_natCast_succ.{u} 0).eq_of_birthday_le (fun _ => by rw [Nat.cast_zero]; exact inv_pos.2 two_pos) (fun j => j.elim)
+    (by rw [← Nat.cast_succ]; exact h3)
+  norm_num at h4
+
+/-- `1 + 2ε` is born after day `ω`. -/
+theorem lt_birthday_one : ω < birthday (1 + 2 * omega.{u}⁻¹) := not_le.1 fun hb => by
+  have p := posInf_inv_omega.{u}
+  have b : birthday (1 : Surreal.{u}) < ω := by rw [birthday_one]; exact one_lt_omega0
+  have h := eq_dyadic_add b (by rw [add_sub_cancel_left, two_mul]; exact p.add p) hb
+  linarith [p.1]
+
 /-- The set of the numbers born by day `ω`. -/
 def ByOmega : Set Surreal.{u} := {x | birthday x ≤ ω}
 
@@ -44,6 +65,9 @@ theorem birthday_strata_every_item :
     ((∀ x : Surreal.{u}, (0 < x ∧ ∀ n : ℕ, x < (2 ^ n)⁻¹) → (birthday x ≤ ω ↔ x = omega⁻¹)) ∧
       ∀ x : Surreal.{u}, (∀ n : ℕ, (n : Surreal.{u}) < x) → (birthday x ≤ ω ↔ x = omega)) ∧
     -- birthdays
+    (birthday (0 : Surreal.{u}) = 0 ∧ (∀ n : ℕ, birthday (n : Surreal.{u}) = n) ∧ birthday (2⁻¹ : Surreal.{u}) = 2 ∧
+      birthday (ofReal.{u} Real.pi) = ω ∧ ω < birthday (1 + 2 * omega.{u}⁻¹)) ∧
+    (∀ o : Ordinal.{u}, birthday (toSurreal o) = o) ∧
     (birthday (omega.{u}⁻¹) = ω ∧ birthday omega.{u} = ω ∧ birthday (1 + omega.{u}⁻¹) = ω ∧
       birthday (2 * omega.{u}⁻¹) = ω + 1 ∧ (∀ n : ℕ, birthday (omega.{u}⁻¹ * (2 ^ n)⁻¹) = ω + n) ∧
       birthday (omega.{u}⁻¹ ^ 2) = ω * 2 ∧ birthday (omega.{u} ^ 2) = ω ^ 2) ∧
@@ -138,8 +162,10 @@ theorem birthday_strata_every_item :
     exact (dyadic_iff _).2 ⟨m * m', k + k', by rw [div_mul_div_comm, pow_add]; push_cast; rfl⟩
   have e1 : birthday (omega.{u}⁻¹) = ω := birthday_inv_omega
   have n2 : 2 * omega⁻¹ ∉ ByOmega.{u} := fun h => absurd (b2.symm.trans_le h) (not_le.2 (lt_add_one _))
+  have hpi : birthday (ofReal.{u} Real.pi) = ω := birthday_ofReal_eq_omega0 fun ⟨m, k, h⟩ =>
+    irrational_pi ⟨(m : ℚ) / 2 ^ k, by rw [h]; push_cast; rfl⟩
   refine ⟨fun x => ⟨key x, ?_⟩, ⟨fun x hx => ⟨eq_inv_omega hx, fun h => h ▸ e1.le⟩, fun x hx => ⟨eq_omega hx,
-      fun h => h ▸ birthday_omega.le⟩⟩,
+      fun h => h ▸ birthday_omega.le⟩⟩, ⟨birthday_zero, bn, birthday_inv_two, hpi, lt_birthday_one⟩, birthday_toSurreal,
     ⟨e1, birthday_omega, birthday_dyadic_add (by rw [birthday_one]; exact one_lt_omega0), b2, fun n => (birthday_epsPow n).1,
         birthday_sq, birthday_omega_sq⟩,
     ⟨lt_birthday_parameters.2.1, lt_birthday_parameters.2.2.1, lt_birthday_four, fun x hx h => lt_birthday_of_sq_le hx h⟩,

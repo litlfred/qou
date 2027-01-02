@@ -126,10 +126,25 @@ theorem eq_stab_of_index_five (H : Subgroup (Perm (Fin 5))) [DecidablePred (· �
     ∃ i : Fin 5, ∀ g, g ∈ H ↔ g ∈ stab i :=
   eq_stab_of_card H (card_of_index_five H h)
 
+/-- Two transitive actions of a group with equal point stabilisers are isomorphic. -/
+theorem exists_equivariant_equiv {G X Y : Type*} [Group G] [MulAction G X] [MulAction.IsPretransitive G X] [MulAction G Y]
+    [MulAction.IsPretransitive G Y] (x : X) (y : Y) (h : MulAction.stabilizer G x = MulAction.stabilizer G y) :
+    ∃ e : X ≃ Y, ∀ (g : G) (z : X), e (g • z) = g • e z := by
+  let e : X ≃ Y := (MulAction.equivQuotientStabilizer G x).trans
+    ((Subgroup.quotientEquivOfEq h).trans (MulAction.equivQuotientStabilizer G y).symm)
+  have he : ∀ g : G, e (g • x) = g • y := fun g => by
+    have h1 : MulAction.equivQuotientStabilizer G x (g • x) = (g : G ⧸ MulAction.stabilizer G x) :=
+      (Equiv.apply_eq_iff_eq_symm_apply _).2 (MulAction.equivQuotientStabilizer_symm_apply G x g).symm
+    change (MulAction.equivQuotientStabilizer G y).symm (Subgroup.quotientEquivOfEq h (MulAction.equivQuotientStabilizer G x (g • x))) = _
+    rw [h1, Subgroup.quotientEquivOfEq_mk, MulAction.equivQuotientStabilizer_symm_apply]
+  refine ⟨e, fun g z => ?_⟩
+  obtain ⟨k, rfl⟩ := MulAction.exists_smul_eq G x z
+  rw [he, smul_smul, he, mul_smul]
+
 /-- **Every item of the page.** In `S₅` index `5` and order `24` are the same condition; a subgroup
 with it is the stabiliser of one of the five strands, and each of these five stabilisers has index
 `5`. So for every transitive action of `S₅` on five points each point stabiliser is the stabiliser
-of a strand. -/
+of a strand, and the action is isomorphic to the action on the strands. -/
 theorem index_five_every_item :
     (∀ H : Subgroup (Perm (Fin 5)), H.index = 5 ↔ Nat.card H = 24) ∧
     (∀ (H : Subgroup (Perm (Fin 5))) [DecidablePred (· ∈ H)], H.index = 5 →
@@ -137,7 +152,8 @@ theorem index_five_every_item :
     (∀ i : Fin 5, (MulAction.stabilizer (Perm (Fin 5)) i).index = 5) ∧
     ∀ {X : Type*} [MulAction (Perm (Fin 5)) X] [MulAction.IsPretransitive (Perm (Fin 5)) X],
       Nat.card X = 5 → ∀ (x : X) [DecidablePred (· ∈ MulAction.stabilizer (Perm (Fin 5)) x)],
-      ∃ i : Fin 5, MulAction.stabilizer (Perm (Fin 5)) x = MulAction.stabilizer (Perm (Fin 5)) i := by
+      (∃ i : Fin 5, MulAction.stabilizer (Perm (Fin 5)) x = MulAction.stabilizer (Perm (Fin 5)) i) ∧
+      ∃ e : X ≃ Fin 5, ∀ (g : Perm (Fin 5)) (z : X), e (g • z) = g (e z) := by
   have h120 : Nat.card (Perm (Fin 5)) = 120 := by
     rw [Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]; rfl
   have h1 : ∀ (H : Subgroup (Perm (Fin 5))) [DecidablePred (· ∈ H)], H.index = 5 →
@@ -147,10 +163,11 @@ theorem index_five_every_item :
     rw [MulAction.mem_stabilizer_iff]
     simp [stab]
   refine ⟨fun H => ⟨card_of_index_five H, fun h => ?_⟩, fun H _ h => h1 H h, fun i => ?_,
-    fun {X} _ _ hX x _ => h1 _ ?_⟩
+    fun {X} _ _ hX x _ => ?_⟩
   · have := H.card_mul_index
     rw [h, h120] at this; omega
   · rw [MulAction.index_stabilizer_of_transitive, Nat.card_eq_fintype_card, Fintype.card_fin]
-  · rw [MulAction.index_stabilizer_of_transitive, hX]
+  · obtain ⟨i, hi⟩ := h1 _ ((MulAction.index_stabilizer_of_transitive (Perm (Fin 5)) x).trans hX)
+    exact ⟨⟨i, hi⟩, exists_equivariant_equiv x i hi⟩
 
 end QOU.StandardModel.IndexFive

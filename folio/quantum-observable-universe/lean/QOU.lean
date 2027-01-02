@@ -18871,6 +18871,8 @@ import QOU.Transcendental.BraidKnotOctonion.MarkovHilbertSpace
 import MathlibExt.AlgebraicDeRhamPullback
 import QOU.Observations.SurrealBirthdayOmega
 import QOU.Transcendental.Observations.SurrealBirthdayStrata
+import QOU.Transcendental.Observations.SurrealCoefficientRings
+import MathlibExt.CategoryTheory.StructureConstantFunctor
 import QOU.Observations.SurrealDifferenceQuotient
 import HeckeTemperleyLieb.ConwayLinking
 import HeckeTemperleyLieb.HalfStepIdentities
