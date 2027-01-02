@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-borromean-least-action-2026-12-28",
+  "branch": "claude/borromean-least-action-2026-12-28",
+  "pr": 21374,
+  "prClosedAt": "2027-01-02T00:09:00Z",
+  "prMerged": false,
+  "buildRecord": {
+    "builtAt": "2026-12-28T23:13:40Z",
+    "commit": "f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
+    "base": "223b7a7fc05414729a764bc91f67bef9c1328b9f",
+    "builder": "agent"
+  }
+}

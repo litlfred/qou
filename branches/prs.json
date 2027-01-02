@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:07:19Z",
- "generatedBy": "preview-index.yml run 53220344923",
+ "generatedAt": "2027-01-02T00:10:17Z",
+ "generatedBy": "preview-index.yml run 53220857266",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -26,11 +26,6 @@
    "commit": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
    "builtAt": "2026-12-29T00:03:41Z",
    "newPages": 15
-  },
-  "claude-borromean-least-action-2026-12-28": {
-   "commit": "f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
-   "builtAt": "2026-12-28T23:13:40Z",
-   "newPages": 7
   },
   "claude-project-thread-dhqf0z": {
    "commit": "90e63eeadfcf85bf4216c06f5b66e0160c004b62",
@@ -69,6 +64,35 @@
   }
  },
  "prs": [
+  {
+   "number": 22710,
+   "title": "Stale Lean Cleanup Train 8: salvage #20351, #20580, #21352, #21393 (KOY \u03b3 = \u03a6 types A\u2013G + 3 Lean modules)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ca4637d408e3ed577ca3ee429b13349d6bf119de",
+   "branch": "claude/stale-lean-rescue-train-8-2027-01-01",
+   "updatedAt": "2027-01-02T00:09:18Z",
+   "createdAt": "2027-01-02T00:09:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 19480,
+   "title": "Volume of \u210d\u00b3/\u0393_V is 2\u00b7Vol(4\u2081) with no hypothesis (Poincar\u00e9's theorem for the \u0393_V domain)",
+   "stage": "ready",
+   "labels": [],
+   "head": "10a6fd64cccbb27ab9f05a51b033274cdd3cf2e5",
+   "branch": "claude/s-c-gammav-volume",
+   "updatedAt": "2027-01-02T00:07:40Z",
+   "createdAt": "2026-12-25T18:25:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22708,
    "title": "The neutrino from three strands: its own antiparticle, Majorana mass allowed",
@@ -182,24 +206,6 @@
    "createdAt": "2027-01-01T22:13:21Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 19480,
-   "title": "Volume of \u210d\u00b3/\u0393_V is 2\u00b7Vol(4\u2081) with no hypothesis (Poincar\u00e9's theorem for the \u0393_V domain)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7fe833eab500896812c83d696c70848174c5eae6",
-   "branch": "claude/s-c-gammav-volume",
-   "updatedAt": "2027-01-01T23:26:03Z",
-   "createdAt": "2026-12-25T18:25:26Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22664,
@@ -1177,18 +1183,6 @@
    }
   },
   {
-   "number": 20886,
-   "title": "The curl of a crossing is the twist: pivotal structures are balancing twists",
-   "stage": "draft",
-   "labels": [],
-   "head": "fcf9df8eeb5cc040b31f82cb10493be018e30ce8",
-   "branch": "claude/curl-is-twist-g0novz",
-   "updatedAt": "2026-12-29T08:19:31Z",
-   "createdAt": "2026-12-27T16:48:43Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21077,
    "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
    "stage": "ready",
@@ -1334,21 +1328,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
    },
    "preview": "claude-project-thread-l02lr3"
-  },
-  {
-   "number": 21374,
-   "title": "Borromean word has least action among linking-free three-braids",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
-   "branch": "claude/borromean-least-action-2026-12-28",
-   "updatedAt": "2026-12-28T21:18:17Z",
-   "createdAt": "2026-12-28T18:38:59Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-borromean-least-action-2026-12-28"
   },
   {
    "number": 21352,
