@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-particle-word-vertex-letters",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:particle-word-vertex-letters",
+  "kind": "proof",
+  "title": "Traces of products of blocks",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-particle-word-vertex-letters",
+    "papers/meqou-standard-model/blocks/prop-particle-word-duals"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Particles.SectorTwists.particle_letters",
+  "text": "particle-word-vertex-letters-proof.md",
+  "provenance": "authored"
+}

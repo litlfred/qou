@@ -12,7 +12,7 @@ export default definition({
   lean: { ref: "qou:QOU.StandardModel.Particles.neutronContent",
     validation: "not_checked",
   },
-  uses: ["def:categorical-proton"],
+  uses: ["def:categorical-proton", "def:antiparticle"],
   computation: {
     engine: "python",
     script: "computations/codata_masses.py",

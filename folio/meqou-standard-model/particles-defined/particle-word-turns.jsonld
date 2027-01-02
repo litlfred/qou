@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-particle-word-turns",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:particle-word-turns",
+  "kind": "proposition",
+  "title": "The turns of the particle words",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-strand-turn",
+    "papers/meqou-standard-model/blocks/def-antiparticle",
+    "papers/meqou-standard-model/blocks/prop-particle-word-duals",
+    "papers/meqou-standard-model/blocks/def-pion",
+    "papers/meqou-standard-model/blocks/def-w-boson",
+    "papers/meqou-standard-model/blocks/def-z-boson",
+    "papers/meqou-standard-model/blocks/def-higgs-boson",
+    "papers/meqou-standard-model/blocks/def-neutrino-knot",
+    "papers/meqou-standard-model/blocks/def-muon",
+    "papers/meqou-standard-model/blocks/def-tau-lepton",
+    "papers/meqou-standard-model/blocks/def-electron-knot"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-particle-word-turns"
+  ],
+  "tags": [
+    "braid-group",
+    "full-twist",
+    "w-boson",
+    "z-boson",
+    "muon",
+    "tau",
+    "electron"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Particles.SectorTwists.particle_turns",
+  "text": "particle-word-turns.md",
+  "provenance": "authored"
+}

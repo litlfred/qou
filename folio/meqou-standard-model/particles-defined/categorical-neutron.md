@@ -3,3 +3,5 @@ The **:defterm[neutron]{#neutron}**, or **:defterm[categorical neutron]{#categor
 $$
   \mathfrak{n} = \mathcal{B}_3(\mathfrak{u},\mathfrak{d},\mathfrak{d})
 $$
+
+The antineutron is the [antiparticle](#def:antiparticle) of the neutron. The dual word of the Borromean word is conjugate to it, so the antineutron differs from the neutron only by its weights.

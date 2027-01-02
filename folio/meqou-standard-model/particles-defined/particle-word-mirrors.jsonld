@@ -1,0 +1,46 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-particle-word-mirrors",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:particle-word-mirrors",
+  "kind": "proposition",
+  "title": "Which particle words are conjugate to their mirrors",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-antiparticle",
+    "papers/meqou-standard-model/blocks/prop-particle-word-duals",
+    "papers/meqou-standard-model/blocks/def-antiparticle-mass-readout",
+    "papers/meqou-standard-model/blocks/def-particle-conjugacy-class",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/def-electron-knot",
+    "papers/meqou-standard-model/blocks/def-muon",
+    "papers/meqou-standard-model/blocks/def-tau-lepton",
+    "papers/meqou-standard-model/blocks/def-neutrino-knot",
+    "papers/meqou-standard-model/blocks/def-pion",
+    "papers/meqou-standard-model/blocks/def-w-boson",
+    "papers/meqou-standard-model/blocks/def-z-boson",
+    "papers/meqou-standard-model/blocks/def-higgs-boson",
+    "papers/meqou-standard-model/blocks/def-higgs-field",
+    "papers/meqou-standard-model/blocks/def-categorical-proton"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-particle-word-mirrors"
+  ],
+  "tags": [
+    "antiparticle",
+    "braid-group",
+    "conjugation",
+    "chirality",
+    "writhe"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Particles.SectorTwists.particle_mirrors",
+  "text": "particle-word-mirrors.md",
+  "provenance": "authored"
+}

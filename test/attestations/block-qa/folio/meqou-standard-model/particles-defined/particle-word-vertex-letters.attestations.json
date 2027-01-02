@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/particles-defined/particle-word-vertex-letters",
+    "path": "folio/meqou-standard-model/particles-defined/particle-word-vertex-letters"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "aab51e238d96",
+          "ts": "a4e47ab25b9c",
+          "lean": "13fc284ae10b",
+          "lean_statement": "b39e9d31cc56"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "21fbb5045a74cc57222363aa24c27207bcbfeeba",
+        "evidence": "Items 1-4 match particle_letters: no letter for powers of sigma_0 and for the electron word and its mirror; one letter for muon, antimuon, muon mirror, tau, antitau, tau mirror; trace times (-1)^k under full twists. The positron sentence follows from item 3 of prop:particle-word-duals."
+      }
+    ]
+  }
+}
