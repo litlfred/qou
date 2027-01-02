@@ -106,6 +106,10 @@ The second route needs less, and it holds for every datum. Both stop at the same
 
 **Which charges?** On one tetrahedron: a whole number on each edge, with sum 0 at every corner. Then opposite edges have the same number, and 2 numbers are free. They are the two charges of the index. On the 9 edges of two joined tetrahedra 4 numbers are free, which are exactly the 2 + 2 of the two tetrahedra. After the move there are 6, with one condition, that the tenth edge has total 0. That leaves 5, and one of them does not show on any edge. It is the one that is summed.
 
+*Checked on the identity itself (second reader).* Put `m`, `e`, `−m−e` on the three pairs of opposite edges of a tetrahedron. After the move take `(m₁, e₁+e₃, −m₁−e₁−e₃)`, `(m₂, e₂+e₃, −m₂−e₂−e₃)` and `(−e₃, −m₁−m₂, m₁+m₂+e₃)`; the third uses `I(m,e) = I(−e,−m)`. The tenth edge gets 0, the triangle gets `m₁, m₂, −m₁−m₂` before and after, and the edges to the tips agree. `e₃` shows on no edge.
+
+These numbers have no direction. They only add up to 0 at a corner. A charge that flows along an edge has a direction, so the two are not the same kind of number.
+
 (The index also has a fixed part, a shift from the angles. It is left out here.)
 
 **Do V, W and L give them? No, not if the three letters of `W` are treated alike.**
@@ -137,7 +141,7 @@ So the index sees charges that depend on colour and position, and not the charge
 
 ## 9. Which process acts by all diagonal parts? (A8)
 
-**The process.** It is the full turn of two bodies. For two states with the weights `λ` and `μ` the part that leaves both states as they are is `q^(2(λ,μ))`, and under one scale `(λ,μ)` is the sum of all diagonal parts. Beside it there are parts that change the states, by exchange of carriers. They do not drop out. So no process on a page acts by the diagonal parts *alone*. Keeping only them is a reading, as is "long distance" for light.
+**The process.** It is the full turn of two bodies. For two states with the weights `λ` and `μ` the factor *without any exchange* is `q^(2(λ,μ))`, and under one scale `(λ,μ)` is the sum of all diagonal parts. Beside it there are parts that change the states, by exchange of carriers. They do not drop out. Two exchanges can even bring the states back, so what leaves both states as they are is more than this factor. (Example of the second reader: for two different letters of one strand, without scale, the full turn leaves the state alone with 1 in one order and with `1 + (q − 1/q)²` in the other. The factor is 1.) So no process on a page acts by the diagonal parts *alone*. Keeping only them is a reading, as is "long distance" for light.
 
 **The share of light is fixed by projection, yes.** Under one scale the form on the letters is given, and light is the direction `Q`. The part along `Q` is `Q_A Q_B/∑Q_i²`, so `3/4 · Q_A Q_B`. Nothing is free once the scale and `Q` are given.
 
@@ -149,7 +153,7 @@ So the half turn of all strands knows that light is one direction of four. It do
 
 - Script `computations/probes/least_action_pairs/checks.py`, exact: least words for 3, 4 and 5 strands, each pair left out, equal weight for degrees 2 to 8, the dimensions in section 7.
 - Lean `QOU/Electromagnetism/PairsOfLetters.lean`, compiled directly, no `sorry`, standard axioms. It holds the theorem of section 4, "if and only if one scale", and the sum over pairs of section 9. The full library was not built.
-- By hand, one reader: the rest.
+- By hand, with a second reader: the rest.
 - Not shown: that no other object sees all pairs alike.
 
 ## Literature
