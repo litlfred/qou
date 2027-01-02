@@ -204,6 +204,10 @@ import BraidKnotOctonion.HabiroReducedJones
 import MathlibExt.TorusOrbifoldCommute
 import MathlibExt.EquivariantNormaliser
 import MathlibExt.TriangleSmallRank
+import MathlibExt.NormalKernels
+import MathlibExt.PeriodicElements
+import MathlibExt.PeterWeylCounterexample
+import MathlibExt.PeterWeylSchurFamily
 import MathlibExt.CyclotomicTwoRigid
 import MathlibExt.CategoryTheory.MultiplicityTrace
 import MathlibExt.CoxeterChamber.Tits
@@ -4754,6 +4758,7 @@ import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
 import QOU.Electromagnetism.StarPlaquetteField
 import QOU.Electromagnetism.StrandVacuumResponse
+import QOU.Electromagnetism.ZeroModeReadingFree
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
@@ -6047,6 +6052,7 @@ import QOU.Nuclear.HeckeCommutesCoproductEveryN
 import QOU.Nuclear.HeckeSeriesCollapse
 import QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha
 import QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge
+import QOU.Nuclear.HexadecapoleShapeCost
 import QOU.Nuclear.HigherCellStateKeyedProjectors
 import QOU.Nuclear.HolonomySpectrumSignObstruction
 import QOU.Nuclear.HoyleStateTripleAlphaAndQSensitivityBridge
@@ -6225,6 +6231,8 @@ import QOU.Nuclear.OptionELevelAcceptanceTest
 import QOU.Nuclear.OrientationProjector
 import QOU.Nuclear.OrientedCyclePortUse
 import QOU.Nuclear.OtsukaMonopoleTensor
+import QOU.Nuclear.PackedHopBound
+import QOU.Nuclear.PackedNoFermiLadder
 import QOU.Nuclear.PairActivation
 import QOU.Nuclear.PairClassEnergyRing
 import QOU.Nuclear.PairClosure27
@@ -6668,6 +6676,7 @@ import QOU.QBeta.ClaspTrace
 import QOU.QBeta.HabiroDigitExpansion
 import QOU.QBeta.LadderKernelConstraints
 import QOU.QBeta.QDifferenceLadder
+import QOU.QGeometricLanglands.DqModule
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QGeometricLanglands.BringTwistedAveragesVanish
 import QOU.QuantumGroup.BringSharedCircle
@@ -19019,6 +19028,7 @@ import QOU.Nuclear.UniformSphereEveryItem
 import QOU.Nuclear.VertexWordsEveryItem
 import QOU.Observations.LeptonConnectorEveryItem
 import QOU.Observations.PalindromicityOrbitalType
+import QOU.Observations.VevNoPowerLaw
 import QOU.StandardModel.MixedCableEveryItem
 
 -- Stale Lean Cleanup Train 21 (#20480 + #21540)

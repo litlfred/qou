@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T18:16:38.234397+00:00",
-  "commitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "computedAt": "2027-01-02T14:18:28.718250+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "three_hecke_natural_forms_all_match_upstream_sym",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 155,
+  "durationMs": 156,
   "computation": "qbeta-sym-part-hecke-natural-form",
   "scriptFile": "qbeta_sym_part_hecke_natural_form.py",
   "scriptHash": "c9d2de2a5feb",
-  "scriptCommitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "scriptCommitSha": "6967e6f9b7a0a140e73b553b051ee1042742217c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

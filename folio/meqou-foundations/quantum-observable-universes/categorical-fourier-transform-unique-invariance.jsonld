@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Uniqueness and the harmonic decomposition",
   "uses": [
-    "papers/meqou-foundations/blocks/conj-categorical-fourier-peter-weyl"
+    "papers/meqou-foundations/blocks/prop-categorical-fourier-peter-weyl"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-categorical-fourier-unique",
   "tags": [

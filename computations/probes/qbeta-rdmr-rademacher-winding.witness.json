@@ -1,8 +1,8 @@
 {
   "engine": "python-exact+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T23:20:57.187315+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T14:22:37.792278+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "map_and_formula_gate",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "qbeta-rdmr-rademacher-winding",
   "scriptFile": "qbeta_rdmr_rademacher_winding_probe.py",
   "scriptHash": "7e0c9c1b922d",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

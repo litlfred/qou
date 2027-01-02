@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "long1986",
+  "type": "article-journal",
+  "title": "A note on the normal subgroups of mapping class groups",
+  "author": [
+    {
+      "family": "Long",
+      "given": "D. D."
+    }
+  ],
+  "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+  "volume": "99",
+  "issue": "1",
+  "page": "79-87",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "note": "[unreviewed] by agent (claude-opus-5-6) 2027-01-02. Full text not held. Record and the statement used (a direct sum of representations of a braid group is faithful only if a summand is) read in Bigelow, arXiv:math/0505064, section 2 and entry [Lon86]."
+}

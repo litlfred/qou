@@ -18,7 +18,7 @@ export default remark({
     "meqou-empirics:def:muon-lepton-relation",
     "meqou-empirics:rem:alpha-decay-gamow-tunneling",
     "meqou-standard-model:def:decay-energy-scale",
-    "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
+    "meqou-empirics:def:alpha-em-two-loop-bloch-schwinger",
     "alg:tetrahedral-simplicial-nuclear-binding",
   ],
   authorNotes: [

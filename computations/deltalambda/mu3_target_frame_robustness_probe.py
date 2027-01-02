@@ -140,10 +140,9 @@ def rho_grad(qint, A, q):
 
 def simplex(M):
     """exact 0-parameter simplex (Mayer) coefficients over derived C(A,k) counts."""
-    from math import comb
     mu2 = M[2]                                    # C(2,2)=1
-    mu3 = M[3] - comb(3, 2) * mu2                 # C(3,2)=3
-    mu4 = M[4] - comb(4, 2) * mu2 - comb(4, 3) * mu3   # C(4,2)=6, C(4,3)=4
+    mu3 = M[3] - 3 * mu2                          # C(3,2)=3
+    mu4 = M[4] - 6 * mu2 - 4 * mu3                # C(4,2)=6, C(4,3)=4
     return mu2, mu3, mu4
 
 
