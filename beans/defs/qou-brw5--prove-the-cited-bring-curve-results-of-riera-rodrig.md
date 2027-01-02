@@ -103,3 +103,6 @@ PR #21404 (owner card, DR-3664) is with the merge manager: the period matrix, Th
 
 ## 2027-01-02 16:15Z
 PR #21404 was closed into #21506 and is NOT on main: the period matrix, Theorems 1-3 and Prop. 4.6 are there on Lean 4.24 only. session_01Qmmkt4y4ks9fy9jda4aR4p ports these files to Lean 4.35.
+
+## 2027-01-02 18:20Z
+The port to Lean 4.35 is done on branch claude/project-thread-e5cdx0-bring435 (session_01Qmmkt4y4ks9fy9jda4aR4p): `exists_bring_period_matrix`, `exists_bring_riemann_matrix`, `exists_bring_schottky`, `exists_bring_jacobian`. An owner card asks whether to open and merge the PR.

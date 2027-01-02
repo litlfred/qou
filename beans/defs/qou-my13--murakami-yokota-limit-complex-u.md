@@ -89,3 +89,7 @@ Re-pointed `parent` from task `qou-sfms` to nearest legal ancestor `qou-swrm` (`
 ## 2027-01-02 16:15Z
 Owner card answered 2026-12-29 07:55Z, "Open and merge it" (DR-3667). PR #22748 merged 2027-01-02: the variation formula, `kirkKlassen_section`, `exists_totalIntegral_sub` and `totalIntegral_eq` are on main, on Lean 4.35. PRs #21431 and #21445 were closed into #21506.
 Not on main yet, only in #21506 on Lean 4.24: `SimplicialSumEq`, `DeformationIff`, `SurgeryChernSimons` (HyperbolicVolume/Neumann/FigureEight), `SolidTorus` (ChernSimonsForm) and their imports. session_01Qmmkt4y4ks9fy9jda4aR4p ports them to Lean 4.35.
+
+## 2027-01-02 18:20Z
+The port to Lean 4.35 is done on branch claude/project-thread-e5cdx0-bring435 (session_01Qmmkt4y4ks9fy9jda4aR4p): `eventually_deformation_iff`, `figureEight_surgery_chernSimons`, `solidTorus_normalPath`. 131 files, cone compiled, ratchets clean. An owner card asks whether to open and merge the PR.
+Still missing for the theorem: existence of the path of flat connections in normal form for the representations near u = 0.
