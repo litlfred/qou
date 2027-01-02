@@ -1,0 +1,7 @@
+This section uses the chapter [*Mass Analysis*](#meqou-standard-model:chap:mass-theory) of the monograph \cite{leitner2026}.
+
+A dark sector is a family of particles that do not feel the forces of the Standard Model. The model does not derive one. This chapter adds one by hand and asks what follows. No result of the monograph depends on it.
+
+The question here is a count. Add one for every state of a boson and subtract one for every state of a fermion. In the Standard Model the result is negative. [The theorem](#thm:generic-qou-supertrace-diophantine-and-veltman) finds the dark sectors that bring it to zero, if the strong force of the dark sector has $r_D$ colours and $n_f$ kinds of matter. With right-handed neutrinos and without gravitons there are two: seven colours with one kind of matter, and thirty-five colours with seventeen. With the two states of a graviton there is none. The theorem also rewrites a second sum, in which each state counts with the square of its mass.
+
+Two points are open. The first is the dark sector itself: its number of colours and its matter are choices. The pages of the monograph do not agree on the matter. [One](#meqou-standard-model:prose:eightfold-way-chapter-thread) gives the sector with seven colours one kind of matter, [another](#meqou-standard-model:rem:three-calibration-inputs-context) gives it none. Without matter the sum is $28$ and not zero. The second is the use of the count. A sum of zero is a condition in the first order of approximation only, and it does not explain why the energy of the vacuum is small.
