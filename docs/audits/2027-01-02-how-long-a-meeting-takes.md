@@ -67,7 +67,7 @@ Two more reasons against the orbit:
 
 So alpha = 2 f c ln q can be **any positive number** at a given q. The conditions say nothing about its size.
 
-**It is the photon's own term again.** Let the photon's own term have the coefficient K, with the usual static field. Then the energy is Q_A Q_B/(4πK r), so alpha = 1/(4πK) and
+**It is the photon's own term again.** Let the photon's own term have the coefficient K at long wavelength, that is (K/4) F_ij F_ij, with the usual static field. (A coefficient in front of the faces of a lattice is in general another number.) Then the energy is Q_A Q_B/(4πK r), so alpha = 1/(4πK) and
 
 K = 1/(8π f c ln q).
 
@@ -113,7 +113,7 @@ One number for the other (by hand). The earlier note on the form of the Coulomb 
 - one that gives the duration of a meeting at the distance r as a number times r/c_q, or
 - one that gives the coefficient K of the photon's own term.
 
-Either fixes the other. Among the statements tested here none does. They are either without a distance (turn, meeting, thermal step, Haar state) or without a number for the duration (cone, units). The book has a place for K: the named choice N64 assumes the gauge action at quadratic order on the lattice. But it leaves the coefficient open ("dimensionless couplings lie in the vacuum ring"), so K is a free input there. It does not follow from the clock and these four principles.
+Either fixes the other. Among the statements tested here none does. They are either without a distance (turn, meeting, thermal step, Haar state) or without a number for the duration (cone, units). The book has a place for K: the terms of the hypercharge field and of the weak field are rows 1 and 2 of its Standard-Model table, as conditional entries, and the photon is a mixture of the two. Their strengths are inputs there. K does not follow from the clock and these four principles.
 
 By rule H5 there is no comparison with a measured value.
 
