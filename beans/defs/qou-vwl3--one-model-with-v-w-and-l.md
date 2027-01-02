@@ -1641,3 +1641,7 @@ LANDED: #23060 (D^4, c01d5815ff). STEP NINE TO TEN, draft #23066 (session_01Eucf
 ## 2027-01-03, about 10:45 UTC by these headings, swarm manager #2
 
 LANDED: #23065 (why nine with 3c and 3d, what Bring's five are, degrees two and three with the double tetrahedron; c7f9905320, checker PASS, preflight green, merge 42ae23964a) and #23066 (step nine to ten: a reason for the last step, not for its size; 3fa306eb80, checker PASS, docs only, no preflight applies). OPEN REQUESTS: #23051 (PASS at ec1eef8051, waits for main to be merged in). RUNNING: session_01EucfRnEmnZw1188mv9C5Em on why the closings vanish; session_01EucfRoDDZKZe7AcLxLm1US on missing rows for owner-rulings.md. FREE: session_01EucfRm6QEdDzqJjxFoTDu5, session_01EucfRqUgHj8WssG2gQj3in.
+
+## 2027-01-03, about 10:50 UTC by these headings, swarm manager #2
+
+CHECKER'S REMARK on #23066 (landed): the surface sees the last loop only at q^2 = -1, the circuit only at real q. "A last step" and "the size of the drop" come from ONE form at two different values of q; so the one cannot give the other. A link between the two would have to go through q (a turn from q^2 = -1 to the real value), and no page has it.
