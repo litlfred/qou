@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T12:12:33Z
+updated_at: 2027-01-02T12:16:16Z
 parent: qou-x2v3
 ---
 
@@ -571,3 +571,7 @@ Checker: #22857 PASS at aedbd7d035; #22862 Lean PASS, one number in the note to 
 CORRECTION of the 19:20Z and 19:30Z entries (checker, #22803 at e248bed924, Lean PASS, note NOT YET): the quadratic term of tr D^2 is NOT the exchange between two charges. It has no derivative, so separated charges do not act on each other; gauge invariance needs it to vanish, and then the formula fails; otherwise the photon has a mass. "hbar_q cancels" holds only for the weight in front of the twist; the current still contains q and hbar_q. So with the book's action the full twisted Dirac operator gives no long-range force and no fine-structure constant (same finding as #22858). The trace ratio de/(d+e) remains arithmetic under the unsupported premise "strength = constant/B".
 WITHDRAWAL of 1/((3/4) hbar_q^2) = 135.8 stays: two factors from two different operators multiplied without a reason.
 Left: (a) tr D^4 with a free coefficient, (b) the meeting time on the Reeb clock; no page found yet that turns a meeting time into a force at a distance.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 15 (#22803, fef906eaa6e). Owner 'resolve time'. A charge enters the clock generator as one more Clifford letter: the form is forced (a commuting term gives a cross term), the size is free, so k is free. The meeting exponent is 2kxy. D_nabla's twist (right multiplication, commuting, with a cross term) is a different operator from the charge letter (anticommuting), so hbar_q is not in the meeting time. The thermal step sigma_q = phi_{q^-2} (KMS) plus the categorical Wick rotation take q^{2kxy} to e^{-beta E}; the thermal-step-to-duration conversion is not fixed. Gears addendum: the book's turn is T, with no exact gears. Lean ChargedDiracClock.
