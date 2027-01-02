@@ -9,11 +9,13 @@ export default conjecture({
   },
   interprets: "thm:optimal-normal-form-valley",
   uses: [
+    "prop:neutron-normal-form-support",
     "thm:optimal-normal-form-valley",
     "meqou-standard-model:prop:shell-closure-normal-form",
   ],
   tags: ["groebner-basis", "normal-form", "valley-of-stability", "nuclear-structure"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 09:58:00Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMJp6JHeuBVshZ4dqPV1qFFy), option \"Yes, all nine pages\". The case Z = 0 is proved as prop:neutron-normal-form-support, and the computation is extended from A <= 8 to A <= 11. The conjecture stays open with protons. Bean qou-5q6x. The former text is in the Recycle Bin (fsh-guts/retired-blocks/one-rule-2027-01-02-observations-spectra/)." },
     {
       kind: "status",
       date: "2027-01-01",

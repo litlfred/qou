@@ -12,7 +12,7 @@ Three measured numbers are admitted, and only three. They are the
 calibration inputs, and they match one for one the three real degrees
 of freedom of the first cohomology of the genus-four state space
 ([calibration–cohomology alignment](#meqou-standard-model:rem:calibration-cohomology-alignment);
-[three calibration inputs](#meqou-standard-model:conj:three-calibration-inputs)):
+[three calibration inputs](#meqou-standard-model:rem:three-calibration-inputs)):
 
 - the electron mass $m_e$ fixes the unit of mass, the *scale*;
 - the proton-to-electron mass ratio $m_{\mathfrak{p}}/m_e$ fixes the

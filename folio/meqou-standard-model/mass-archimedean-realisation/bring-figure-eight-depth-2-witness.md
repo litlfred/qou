@@ -83,4 +83,4 @@ or (b) a multiple zeta value such as $\zeta(3)$. A Chern--Simons invariant
 does not qualify: it is [the other part of the same dilogarithm value as the
 volume](#meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume), so it has depth 2. The Bring-natural
 choice is (a) at the primitive 5th root of unity $\zeta_5$; see
-[Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)](#conj:bring-trilog-depth-3-witness).
+[The trilogarithm at $\zeta_5$ as a depth-3 value (a reading)](#rem:bring-trilog-depth-3-witness).

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-feynman-classical-limit-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:feynman-classical-limit-reading",
+  "kind": "remark",
+  "title": "What the values at $q = 1$ suggest for the path integral (a reading)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-feynman-classical-limit",
+    "papers/meqou-geometry-and-mass/blocks/prop-feynman-categorical-trace",
+    "papers/meqou-geometry-and-mass/blocks/def-q-energy",
+    "papers/meqou-annexes/blocks/prop-classical-limit-stpart",
+    "papers/meqou-annexes/blocks/rem-classical-limit-functor-question"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-feynman-classical-limit",
+  "tags": [
+    "path-integral",
+    "feynman",
+    "classical-limit",
+    "reading"
+  ],
+  "text": "feynman-classical-limit-reading.md",
+  "provenance": "authored"
+}

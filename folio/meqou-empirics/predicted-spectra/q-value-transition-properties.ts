@@ -17,7 +17,7 @@ export default remark({
   ],
   uses: [
     "meqou-standard-model:def:Q-value-transition",
-    "meqou-standard-model:conj:q-integer-mass-formula",
+    "meqou-standard-model:rem:q-integer-mass-formula",
     "meqou-standard-model:prop:nuclear-groebner-reduction",
     "meqou-standard-model:def:hadron-q-self-correction",
     "meqou-standard-model:prop:hadron-q-self-correction-sign",

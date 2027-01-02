@@ -1,14 +1,15 @@
 /-!
 # A one-point limit space makes "there is a space and maps such that … converges" empty
 
-Clause 3 of `conj:q-plancherel-asymptotic-skeleton` asks for a space and maps
-from the partitions of `n` such that the images of the `q`-Plancherel measures
-converge, with the space and the maps left free. Take the one-point space.
-Every map into it is the constant map, so whatever is transported along the
-maps is a constant sequence, and a constant sequence converges in every
-topology. The two facts below are the whole content; no measure theory is
-needed for them and none is imported. The clause has content only once the
-space and the maps are fixed.
+Suppose a statement asks for a space and maps from the partitions of `n` such
+that the images of the `q`-Plancherel measures converge, with the space and the
+maps left free. Take the one-point space. Every map into it is the constant map,
+so whatever is transported along the maps is a constant sequence, and a constant
+sequence converges in every topology. The two facts below are the whole content;
+no measure theory is needed for them and none is imported. So the limit shape has
+content only once the space and the maps are fixed, as they are in
+`thm:q-plancherel-asymptotic-skeleton`: real sequences, and the rescaled rows or
+columns.
 -/
 
 namespace QOU.Foundations.OnePointLimitSpace

@@ -37,13 +37,15 @@ def main() -> int:
         rel = mp.mpf(model.numerator) / model.denominator / ame - 1
         rows.append({"nuclide": n, "model_ratio_vs_Fe56": f"{model.numerator}/{model.denominator}",
                      "ame_ratio_vs_Fe56": mp.nstr(ame, 12), "model_over_ame_minus_1": mp.nstr(rel, 8)})
-        print(f"{n:6s} model {float(model):.5f}  AME {mp.nstr(ame, 6):>9s}  rel {mp.nstr(rel, 5)}")
+        print(f"{n:6s} model {mp.nstr(mp.mpf(model.numerator) / model.denominator, 6)}  AME {mp.nstr(ame, 6):>9s}  rel {mp.nstr(rel, 5)}")
     he_d_model = rank(4) / rank(2)
     he_d_ame = B["He4"] / B["H2"]
     print(f"He4/H2 model {he_d_model} AME {mp.nstr(he_d_ame, 6)}")
     out = {"model": "B_F(A) = eps*(3A-1)", "prereg": "PREREGISTRATION.md Addendum C", "rows": rows,
            "He4_over_H2": {"model": str(he_d_model), "ame": mp.nstr(he_d_ame, 12)}}
     out.update({"q0Anchor": "independent", "q0AnchorReason": "exact rational model against AME ratios; no q0"})
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor=False)
     (HERE / "forest-count-binding.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
     return 0
 

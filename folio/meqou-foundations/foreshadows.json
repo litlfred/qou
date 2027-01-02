@@ -203,7 +203,7 @@
         "tbl:shell-transition-knot-table3-data"
       ]
     },
-    "conj:three-calibration-inputs": {
+    "rem:three-calibration-inputs": {
       "derived": [
         "rem:three-calibration-inputs-context"
       ],
@@ -1029,11 +1029,11 @@
     },
     "prop:habiro-tail-cyclotomic-iff-n-le-5": {
       "derived": [
-        "conj:cyclotomic-boundary-at-keystone"
+        "rem:cyclotomic-boundary-at-keystone"
       ],
       "declared": [],
       "effective": [
-        "conj:cyclotomic-boundary-at-keystone"
+        "rem:cyclotomic-boundary-at-keystone"
       ]
     },
     "prop:hoefsmit-is-surreal-construction": {
@@ -1101,11 +1101,11 @@
     },
     "prop:kz-flat-every-n": {
       "derived": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ],
       "declared": [],
       "effective": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ]
     },
     "prop:local-aether-q": {
@@ -1164,11 +1164,11 @@
     },
     "prop:pre-archimedean-figure-eight-bloch-class": {
       "derived": [
-        "conj:archimedean-realisation-volume-compatibility"
+        "rem:archimedean-realisation-volume-compatibility"
       ],
       "declared": [],
       "effective": [
-        "conj:archimedean-realisation-volume-compatibility"
+        "rem:archimedean-realisation-volume-compatibility"
       ]
     },
     "prop:q-beta-over-e0-classical-vanishing": {
@@ -1488,7 +1488,7 @@
     "prose:intro-model-and-measurement": {
       "derived": [
         "rem:calibration-cohomology-alignment",
-        "conj:three-calibration-inputs",
+        "rem:three-calibration-inputs",
         "def:three-calibration-discipline",
         "rem:epistemic-status-of-calibrations",
         "rem:spacetime-length-distance-layers",
@@ -1497,7 +1497,7 @@
       "declared": [],
       "effective": [
         "rem:calibration-cohomology-alignment",
-        "conj:three-calibration-inputs",
+        "rem:three-calibration-inputs",
         "def:three-calibration-discipline",
         "rem:epistemic-status-of-calibrations",
         "rem:spacetime-length-distance-layers",
@@ -2150,11 +2150,11 @@
     },
     "rem:lie-transfer-integrated": {
       "derived": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ],
       "declared": [],
       "effective": [
-        "conj:hecke-monodromy-step-two"
+        "prop:hecke-monodromy-step-two"
       ]
     },
     "rem:linking-relations-table": {

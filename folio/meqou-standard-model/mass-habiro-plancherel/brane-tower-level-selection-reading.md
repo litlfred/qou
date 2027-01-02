@@ -1,4 +1,4 @@
-*This is a reading, not a theorem.* It concerns the brane-tower sum $\Phi_{\mathrm{mass}}^{\mathrm{trans}}(\beta) = \sum_i \Phi_q(z_i)$ of [the $z$-Habiro conjecture](#conj:brane-tower-z-habiro).
+*This is a reading, not a theorem.* It concerns the brane-tower sum $\Phi_{\mathrm{mass}}^{\mathrm{trans}}(\beta) = \sum_i \Phi_q(z_i)$ of the brane-tower model, whose summands are [not elements of the $z$-Habiro ring](#prop:quantum-dilogarithm-not-z-habiro).
 
 **Context.** For low :refterm[isotopes]{#isotope-word} $\{D, T, {}^3\mathrm{He}\}$, the per-generator volumes satisfy $z_i \in [0.85, 1.0]$, just below the first pole of $\Phi_q$ at $z = q_0 \approx 1.11$. Numerical evaluations $\Phi_q(0.989) \approx 6.7 \times 10^5$ and $\Phi_q(1) \approx 9 \times 10^5$ exceed the empirical binding scale by five orders of magnitude, causing the analytic :refterm[brane]{#meqou-annexes:brane} tower to dominate the mass formula.
 

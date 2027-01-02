@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-reeb-linking-cwf-normalization",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:reeb-linking-cwf-normalization",
+  "kind": "proof",
+  "title": "A square root decides the normalisation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-reeb-linking-cwf-normalization"
+  ],
+  "text": "reeb-linking-cwf-normalization-proof.md",
+  "provenance": "authored"
+}

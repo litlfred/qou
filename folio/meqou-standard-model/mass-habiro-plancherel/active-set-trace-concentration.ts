@@ -1,4 +1,4 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
 /**
  * Fusion bound on the trace-active set.
@@ -17,10 +17,11 @@ import { conjecture } from "../../schema/builders";
  * separately verified prop:he4-two-row-dominance and is compatible
  * with, but not implied by, this support bound.
  */
-export default conjecture({
-  label: "conj:active-set-trace-concentration",
-  title:
-    "Trace concentration via Littlewood--Richardson fusion of nucleon ground states",
+export default proposition({
+  label: "prop:active-set-trace-concentration",
+  lean: { ref: "qou:QOU.MassTheory.ActiveSetTwoRows.trace_eq_sum_rows_le", validation: "validated" },
+  renamedFrom: ["conj:active-set-trace-concentration"],
+  title: "The trace of a braid on 3A strands is carried by the blocks with at most A rows",
   uses: [
     "prop:he4-two-row-dominance",
     "def:two-row-stratum",
@@ -33,6 +34,7 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture drain of 2027-01-02 (owner card tap 10:12Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y, option \"Apply all, two PRs\"; old text in fsh-guts retired-text/habiro-mass-theorems-2027-01-02): the displayed bound is proved for A >= 2 from the weights of the trace. Lean: trace_eq_sum_rows_le and active_rows_le; the equality of the two sets uses QOU.MassTheory.ActiveSetDominance.dominatesRect_iff_length_le and the classical Kostka criterion. The factorisation through nucleon ground states is not used and is marked as a reading." },
     { kind: "status", date: "2026-12-25", body: "He-4 figures corrected on the owner's card (thread \"Write proof sketches out as full proofs\"): the earlier 92.7 %, (9,3) 29.0 %, (8,4) 23.6 %, (8,3,1) about 4 % and sign block about 5e-10 came from the convention-C weights (bean qou-bm4i). Under the canonical weights the two-row stratum carries the whole trace and every block with three or more rows is 0 (prop:he4-two-row-dominance). The conjecture (support bound l(lambda) <= A) is unchanged." },
     { kind: "note", date: "2026-12-15", body: "Proved sub-result for the second equality of the display: a partition λ of cA, written as a weakly decreasing list, dominates the rectangle (c^A) if and only if it has at most A parts (`QOU.MassTheory.ActiveSetDominance.dominatesRect_iff_length_le`, c = 3 here). With the classical fact that K_{λμ} > 0 exactly when λ dominates μ (Macdonald I.6), this gives {λ : K_{λ,(3^A)} > 0} = {λ : ℓ(λ) ≤ A}. The first inclusion (that the atom braid factors through (H_3)^{⊗A} in the ground state) stays open, bean qou-cj05. Owner card tap 17:32:25Z 2026-12-15, verbatim option \"That, plus bin refuted blocks\" (issue #14945)." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
@@ -68,6 +70,5 @@ export default conjecture({
     "kostka",
     "wedderburn",
     "he4",
-    "open-conjecture",
   ],
 });
