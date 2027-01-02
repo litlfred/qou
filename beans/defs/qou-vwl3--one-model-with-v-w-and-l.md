@@ -1436,3 +1436,9 @@ LANDED: #23039 (tetrahedral flip and light; two loops as one object; the share 1
 
 NINE POINTS, read by an opponent (session_01EucfRm6QEdDzqJjxFoTDu5): at present a PICTURE, not a reason. Against: Bring has no two-sheeted map (page quantum-gap-collapse-serre-remark); the closed surface has ten swap points, nine only with one at infinity; a shift by one against the chain on main, where [9] and [10] belong to 8 and 9 CURVES; genus four put in; q = 1 only. Passed to session_01EucfRnEmnZw1188mv9C5Em with the alternative: 8 and 9 as the curves of the chain on the surface of genus four with one and with two holes (2g, 2g+1), general genus.
 EQUAL SHARING of the vacuum over its joint states gives 1/([n][n+1]) without q; not a weaker premise. #23043 new head aa6e2470b6, with the checker.
+
+## 2027-01-02, about 23:45 UTC, swarm manager #2
+
+WHY 9 STATES. W-FSC (owner's relay): only Sym^8 V has loop value [9], only Sym^9 V has [10]; so 3g-3 shapes, W x W*, and the 12-3 free swap points give a count and no bracket. Route: one V per handle loop, 2g = 8, top part Sym^2g V: [2g+1][2g+2], every genus.
+TESTS, computed, NOT read: (A) YES, least cost picks the top part: with a non-negative cost for every cap and cup between neighbours the states of cost zero in n strands V are Sym^n V, n+1 states (n = 2..6 computed, in general the Jones-Wenzl projector). Choice left: that closing neighbours costs. (B) NO for handle loops as such: q S + q^-1 S^T has determinant [9] for the eight curves of T(2,9) in a row, [10] for nine, but about 2.10 (1 at q = 1) for the eight curves of T(3,5), the three-sheeted surface that fits Bring. So genus alone is no reason; the loops must lie in a ROW.
+OPEN SENTENCE: why a row (two sheets) and not the tree of T(3,5). With session_01EucfRnEmnZw1188mv9C5Em; W-FSC plans it as Phase 7.
