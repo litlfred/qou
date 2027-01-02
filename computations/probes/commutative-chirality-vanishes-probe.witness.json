@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T11:23:09.954548+00:00",
-  "commitSha": "cfd5362382e0e03fa2d1cf969e0bb614ff179a62",
+  "computedAt": "2027-01-02T21:15:59.622907+00:00",
+  "commitSha": "96dae937ab65dca73948f1ba4cbda1f29f65e920",
   "assertions": [
     {
       "name": "H_A_squared_decreases_monotonically",
@@ -24,20 +24,20 @@
     },
     {
       "name": "quadratic_asymptotic_holds_at_n_20",
-      "computed": "0.000000000000000000009999999999999999999875000000000369740368250913165522494074601160675671",
+      "computed": "9.99999999999999999987500000000036974036825091316552249407460e-21",
       "expected": 0.0,
       "passed": true,
-      "tolerance": "1e-15",
+      "tolerance": "0.00000000000000100000000000000000000000000000000000000000000000000000000000",
       "unit": "|H_A²/(4·(q−1)²) − 1| at q = 1 + 10⁻²⁰",
       "source": "Leading-order Taylor: H_A = q − q⁻¹ ≈ 2(q − 1) + O((q−1)²)."
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "commutative-chirality-vanishes-probe",
   "scriptFile": "commutative_chirality_vanishes_probe.py",
-  "scriptHash": "0bfc0c862325",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "f9680f451fd3",
+  "scriptCommitSha": "92357eb1506aa6d4afef51014ebed7e553a4a1da",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,14 +45,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

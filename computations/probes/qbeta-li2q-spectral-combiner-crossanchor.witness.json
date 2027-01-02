@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T18:46:53.826066+00:00",
-  "commitSha": "46a6820abea9d2ba3c7db4f64b32d64169e0725b",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T21:44:24.671337+00:00",
+  "commitSha": "5fa13ace27733556c37598b440cf0fa4a48465dc",
   "assertions": [
     {
       "name": "spectral_measure_normalised_at_both_anchors",
@@ -14,11 +14,11 @@
     },
     {
       "name": "candidate_swing_is_q_independent",
-      "computed": "1.125878e-07",
+      "computed": "1.125878e-7",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-4",
-      "source": "|candidate swing / empirical swing| = 1.1259e-07; the candidate moves 3.16e-07% between the anchors while the empirical c_3 moves -2.8108%. Above the pre-registered 1e-4 the verdict switches to anchor-precision-limited"
+      "source": "|candidate swing / empirical swing| = 1.1259e-7; the candidate moves 3.16e-7% between the anchors while the empirical c_3 moves -2.8108%. Above the pre-registered 1e-4 the verdict switches to anchor-precision-limited"
     },
     {
       "name": "c3_candidate_miss_at_proton_anchor_pct",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 67,
+  "durationMs": 233,
   "computation": "qbeta-li2q-spectral-combiner-crossanchor",
   "scriptFile": "qbeta_li2q_spectral_combiner_crossanchor_probe.py",
-  "scriptHash": "0f55173d102b",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "1093de64dbbb",
+  "scriptCommitSha": "5fa13ace27733556c37598b440cf0fa4a48465dc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -82,7 +82,7 @@
       },
       "c3_candidate": "-1.82102125025610075349235762974006513293254848671444289095473821349654",
       "c3_empirical": "-1.760454858332441137299412485379266227850949316971429314554471911423402",
-      "err_pct": -3.440383128087137
+      "err_pct": "-3.4403831280871371"
     },
     "at_q_muon": {
       "chi_lambda": {
@@ -97,16 +97,16 @@
       },
       "c3_candidate": "-1.821021256018844791831018070350556811879052705919502515728878161472309",
       "c3_empirical": "-1.710972779731951766977740858105015545131909460037379923551144293125622",
-      "err_pct": -6.431924434480698
+      "err_pct": "-6.4319244344806984"
     },
     "cross_anchor_analysis": {
       "candidate_swing_abs": "0.000000005762744038338660440610491678946504219205059624774139947975769001798882",
-      "candidate_swing_pct": 3.1645671556705956e-07,
+      "candidate_swing_pct": "3.1645671556705955e-7",
       "empirical_swing_abs": "-0.04948207860048937032167162727425068271903985693404939100332761829778082",
-      "empirical_swing_pct": -2.8107553207788794,
-      "swing_ratio_candidate_to_empirical": -1.1258778493724144e-07,
+      "empirical_swing_pct": "-2.8107553207788793",
+      "swing_ratio_candidate_to_empirical": "-1.1258778493724145e-7",
       "interpretation_pre_stated": "If swing_ratio << 1: candidate q-independent ⟹ structural refutation strong (13% mismatch is real). If swing_ratio ≈ 1: anchor-precision-limited (extraction noise). If swing_ratio >> 1: candidate has wrong q-dependence direction.",
-      "verdict": "STRUCTURAL REFUTATION CONFIRMED — candidate is essentially q-independent (swing 3.16e-07% << empirical -2.8108%). The 13% miss at q_proton reflects a TRUE structural mismatch, not extraction noise. Refutation stands strong."
+      "verdict": "STRUCTURAL REFUTATION CONFIRMED — candidate is essentially q-independent (swing 3.16e-7% << empirical -2.8108%). The 13% miss at q_proton reflects a TRUE structural mismatch, not extraction noise. Refutation stands strong."
     },
     "upstream_witness_hashes": [
       {

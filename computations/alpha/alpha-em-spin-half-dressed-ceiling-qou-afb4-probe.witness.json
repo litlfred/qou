@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T19:04:52.937449+00:00",
-  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "computedAt": "2027-01-02T19:52:31.073594+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "cl_a4star_5_generator_relations_exact",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 11,
   "computation": "alpha-em-spin-half-dressed-ceiling-qou-afb4-probe",
   "scriptFile": "alpha_em_spin_half_dressed_ceiling_qou_afb4_probe.py",
   "scriptHash": "df7284a7b036",
-  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "scriptCommitSha": "c3146c8112981666432e8da940379092787512db",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 52,

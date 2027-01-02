@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T22:44:36.490471+00:00",
-  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "computedAt": "2027-01-02T19:56:08.821577+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "coinvariant_hilbert_series_is_qfactorial",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 17,
   "computation": "deltalambda-grho-nakayama-morphism",
   "scriptFile": "deltalambda_grho_nakayama_probe.py",
   "scriptHash": "de2e8d453377",
-  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "scriptCommitSha": "a2bcee1f55793bd4b11ee3820465fc8d9d83880e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

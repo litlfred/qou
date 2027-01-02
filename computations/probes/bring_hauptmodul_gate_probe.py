@@ -152,11 +152,17 @@ def main():
         "eta_quotient_lands_on_minus_10",
         computed=resid,
         expected=0.0,
-        tolerance=1e-3,
+        tolerance=mpf("1e-3"),
         source="|(η(τ₀)/η(5τ₀))⁶ + 10| at the 6-d.p. BDH22 τ₀; residual is "
                "τ₀-truncation-limited (~2e-5 observed).",
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "Pure Gamma_0(5) modular-form hauptmodul gate t_5(tau_0) = -10 at "
+            "Bring's modulus tau_0; independent of q_0."
+        ),
+    })
     print("witness saved; all assertions passed.")
 
 

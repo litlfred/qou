@@ -52,6 +52,7 @@ import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import json
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
 
 import sympy as sp
@@ -147,19 +148,22 @@ def main() -> int:
     from qbeta.qbeta_utils import c3_muon_extracted
     EMPIRICAL_C3_M = c3_muon_extracted()
 
+    def _dec(x):
+        return Decimal(mp.nstr(x, 20))
+
     print(f"q_proton: {fmt(q_proton)[:30]}")
     print(f"  Σ μ_λ                  = {fmt(sum(result_p['mu_lambda_measure'].values()))[:25]}")
     print(f"  c_3 candidate          = {fmt(result_p['c3_candidate'])[:25]}")
     print(f"  c_3 empirical          = {EMPIRICAL_C3_P}")
     err_p = (result_p['c3_candidate'] - EMPIRICAL_C3_P) / abs(EMPIRICAL_C3_P) * 100
-    print(f"  err vs empirical       = {float(err_p):+.4f}%")
+    print(f"  err vs empirical       = {_dec(err_p):+.4f}%")
     print()
     print(f"q_muon:   {fmt(q_muon)[:30]}")
     print(f"  Σ μ_λ                  = {fmt(sum(result_m['mu_lambda_measure'].values()))[:25]}")
     print(f"  c_3 candidate          = {fmt(result_m['c3_candidate'])[:25]}")
     print(f"  c_3 empirical          = {EMPIRICAL_C3_M}")
     err_m = (result_m['c3_candidate'] - EMPIRICAL_C3_M) / abs(EMPIRICAL_C3_M) * 100
-    print(f"  err vs empirical       = {float(err_m):+.4f}%")
+    print(f"  err vs empirical       = {_dec(err_m):+.4f}%")
     print()
 
     # Cross-anchor analysis
@@ -168,22 +172,22 @@ def main() -> int:
     empirical_swing_abs = EMPIRICAL_C3_P - EMPIRICAL_C3_M
     empirical_swing_pct = empirical_swing_abs / abs(EMPIRICAL_C3_P) * 100
 
-    print(f"Candidate swing: {fmt(candidate_swing_abs)[:25]} ({float(candidate_swing_pct):.6f}%)")
-    print(f"Empirical swing: {fmt(empirical_swing_abs)} ({float(empirical_swing_pct):.4f}%)")
-    print(f"Swing ratio (candidate/empirical): {float(candidate_swing_pct/empirical_swing_pct):.4e}")
+    print(f"Candidate swing: {fmt(candidate_swing_abs)[:25]} ({_dec(candidate_swing_pct):.6f}%)")
+    print(f"Empirical swing: {fmt(empirical_swing_abs)} ({_dec(empirical_swing_pct):.4f}%)")
+    print(f"Swing ratio (candidate/empirical): {_dec(candidate_swing_pct / empirical_swing_pct):.4e}")
     print()
 
     # Verdict
-    swing_ratio = float(candidate_swing_pct / empirical_swing_pct)
-    if abs(swing_ratio) < 1e-4:
+    swing_ratio = candidate_swing_pct / empirical_swing_pct
+    if abs(swing_ratio) < mpf("1e-4"):
         verdict = (
             "STRUCTURAL REFUTATION CONFIRMED — candidate is essentially "
-            f"q-independent (swing {abs(float(candidate_swing_pct)):.2e}% << "
-            f"empirical {float(empirical_swing_pct):.4f}%). The 13% miss at "
+            f"q-independent (swing {abs(_dec(candidate_swing_pct)):.2e}% << "
+            f"empirical {_dec(empirical_swing_pct):.4f}%). The 13% miss at "
             "q_proton reflects a TRUE structural mismatch, not extraction "
             "noise. Refutation stands strong."
         )
-    elif 0.5 < swing_ratio < 2:
+    elif mpf("0.5") < swing_ratio < 2:
         verdict = (
             "NEAR-ANCHOR-PRECISION-LIMITED — candidate and empirical swings "
             "comparable; refutation might be weakened by extraction noise. "
@@ -191,7 +195,7 @@ def main() -> int:
         )
     else:
         verdict = (
-            f"UNEXPECTED SWING RATIO ({swing_ratio:.4e}) — needs interpretation"
+            f"UNEXPECTED SWING RATIO ({_dec(swing_ratio):.4e}) — needs interpretation"
         )
 
     print(f"VERDICT: {verdict}")
@@ -206,21 +210,21 @@ def main() -> int:
         "mu_lambda": {k: str(v) for k, v in result_p["mu_lambda_measure"].items()},
         "c3_candidate": str(result_p["c3_candidate"]),
         "c3_empirical": str(EMPIRICAL_C3_P),
-        "err_pct": float(err_p),
+        "err_pct": mp.nstr(err_p, 17),
     })
     builder.add_data("at_q_muon", {
         "chi_lambda": {k: str(v) for k, v in result_m["chi_lambda"].items()},
         "mu_lambda": {k: str(v) for k, v in result_m["mu_lambda_measure"].items()},
         "c3_candidate": str(result_m["c3_candidate"]),
         "c3_empirical": str(EMPIRICAL_C3_M),
-        "err_pct": float(err_m),
+        "err_pct": mp.nstr(err_m, 17),
     })
     builder.add_data("cross_anchor_analysis", {
         "candidate_swing_abs": str(candidate_swing_abs),
-        "candidate_swing_pct": float(candidate_swing_pct),
+        "candidate_swing_pct": mp.nstr(candidate_swing_pct, 17),
         "empirical_swing_abs": str(empirical_swing_abs),
-        "empirical_swing_pct": float(empirical_swing_pct),
-        "swing_ratio_candidate_to_empirical": float(swing_ratio),
+        "empirical_swing_pct": mp.nstr(empirical_swing_pct, 17),
+        "swing_ratio_candidate_to_empirical": mp.nstr(swing_ratio, 17),
         "interpretation_pre_stated": (
             "If swing_ratio << 1: candidate q-independent ⟹ structural "
             "refutation strong (13% mismatch is real). "
@@ -259,26 +263,26 @@ def main() -> int:
     # module's own pre-registered threshold above, not a chosen band.
     builder.add_assertion(
         name="candidate_swing_is_q_independent",
-        computed=f"{abs(swing_ratio):.6e}",
+        computed=f"{abs(_dec(swing_ratio)):.6e}",
         expected="0",
         tolerance="1e-4",
-        source=f"|candidate swing / empirical swing| = {abs(swing_ratio):.4e}; "
-               f"the candidate moves {float(candidate_swing_pct):.2e}% between "
+        source=f"|candidate swing / empirical swing| = {abs(_dec(swing_ratio)):.4e}; "
+               f"the candidate moves {_dec(candidate_swing_pct):.2e}% between "
                f"the anchors while the empirical c_3 moves "
-               f"{float(empirical_swing_pct):.4f}%. Above the pre-registered "
+               f"{_dec(empirical_swing_pct):.4f}%. Above the pre-registered "
                "1e-4 the verdict switches to anchor-precision-limited",
     )
 
     # (3) …and the miss itself, at the size the verdict and PR #1609 quote.
     builder.add_assertion(
         name="c3_candidate_miss_at_proton_anchor_pct",
-        computed=f"{float(err_p):.4f}",
+        computed=f"{_dec(err_p):.4f}",
         expected="13.14",
         tolerance="0.01",
         source=f"(c_3 candidate − c_3 empirical)/|c_3 empirical| at q_proton "
-               f"= {float(err_p):+.4f}%; the '13% miss' the structural "
+               f"= {_dec(err_p):+.4f}%; the '13% miss' the structural "
                f"refutation rests on, and "
-               f"{float(err_p) / abs(float(empirical_swing_pct)):.1f}× the "
+               f"{_dec(err_p / abs(empirical_swing_pct)):.1f}× the "
                "whole proton-to-muon anchor swing",
     )
 

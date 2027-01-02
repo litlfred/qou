@@ -104,7 +104,7 @@ def main():
             "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md.",
         })
 
-        _save_silent_witness(wb)
+        _save_silent_witness(wb, extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
         print(f"Infra unavailable: {_IMPORT_ERR}")
         return
 
@@ -143,10 +143,10 @@ def main():
             "scale_needed_per_bond_MeV": fmt(AME[iso] / n_bonds) if n_bonds else None,
         }
         print(f"  {iso} (A={A}, bonds={n_bonds}):")
-        print(f"    Δtr = {float(dtr):.6f}, Δtr/bond = {float(dtr_per_bond):.6f}")
-        print(f"    B(single-link) = {float(B_single):.3f} vs AME {float(AME[iso]):.3f} "
-              f"({float((B_single-AME[iso])/AME[iso]*100):+.1f}%)")
-        print(f"    AME/bond = {float(AME[iso]/n_bonds):.3f} MeV")
+        print(f"    Δtr = {dtr:.6f}, Δtr/bond = {dtr_per_bond:.6f}")
+        print(f"    B(single-link) = {B_single:.3f} vs AME {AME[iso]:.3f} "
+              f"({(B_single - AME[iso]) / AME[iso] * 100:+.1f}%)")
+        print(f"    AME/bond = {AME[iso] / n_bonds:.3f} MeV")
 
     # Method-discrepancy flag: compare this H_{3A}-direct Wedderburn sum against
     # binding_canonical's Wenzl-bridge closed form on the deuteron Δtr.
@@ -181,12 +181,12 @@ def main():
                         - fabs(mpf(str(_r2h["tr_M_atom"]))))
     dtr_h3a_2H = mpf(results["2H"]["delta_tr"])
     method_gap_pct_exact_mpf = fabs(dtr_canonical_2H - dtr_h3a_2H) / dtr_canonical_2H * 100
-    method_gap_pct_disp = f"{float(method_gap_pct_exact_mpf):.0f}"
+    method_gap_pct_disp = f"{method_gap_pct_exact_mpf:.0f}"
 
     print()
-    print(f"METHOD DISCREPANCY (²H): binding_canonical Δtr = {float(dtr_canonical_2H):.4f}"
+    print(f"METHOD DISCREPANCY (²H): binding_canonical Δtr = {dtr_canonical_2H:.4f}"
           "  [trace convention D, computed live]")
-    print(f"  vs H_{{3A}}-direct Δtr = {float(dtr_h3a_2H):.4f}  ({method_gap_pct_disp}% gap)")
+    print(f"  vs H_{{3A}}-direct Δtr = {dtr_h3a_2H:.4f}  ({method_gap_pct_disp}% gap)")
     print("The two production trace routes disagree on the deuteron Δtr.")
     print("Reconciling them is a prerequisite for A≥3 closure.")
 
@@ -213,7 +213,7 @@ def main():
     # The assertion's `source` prose is kept alongside the value.
     wb.add_data('method_discrepancy_recorded', {'value': fmt(method_gap_pct_exact_mpf), 'source': 'Diagnostic: records the binding_canonical vs H_{3A} Δtr gap'})
 
-    _save_silent_witness(wb)
+    _save_silent_witness(wb, extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
 
 
 if __name__ == "__main__":

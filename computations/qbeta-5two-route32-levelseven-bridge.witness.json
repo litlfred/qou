@@ -161,11 +161,11 @@
     "sum_rule_status": "verified to 80 dps, unproved"
   },
   "scriptFile": "qbeta_5two_route32_levelseven_bridge_probe.py",
-  "scriptHash": "e11f5612bd3c",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "scriptHash": "a54a90544ee8",
+  "scriptCommitSha": "8764babbd1c6488c7fde9b32507e7a0d5c81d06a",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "engine": "python",
-  "computedAt": "2026-12-22T17:37:19.808940+00:00",
+  "computedAt": "2027-01-02T21:41:54.109699+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

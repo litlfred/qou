@@ -92,8 +92,8 @@ def main() -> int:
     print("  numerically, away from that point they diverge fast:")
     for v in (sp.Rational(1), sp.Rational(11, 10), sp.Rational(111, 100),
               sp.Integer(2)):
-        print(f"    q={float(v):.3f}   z_C={float(zC.subs(q, v)):.6f}"
-              f"   z_D={float(zD.subs(q, v)):.6f}")
+        print(f"    q={sp.N(v, 5)}   z_C={sp.N(zC.subs(q, v), 8)}"
+              f"   z_D={sp.N(zD.subs(q, v), 8)}")
 
     print("\n  at q = 1 every ingredient degenerates:")
     for name, e in (("hbar_q", hbar), ("h", h), ("u", u),

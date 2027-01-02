@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T18:16:31.519337+00:00",
-  "commitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "computedAt": "2027-01-02T19:53:22.874670+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "covariance_epic_phase2_two_routes_eliminated",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 7,
   "computation": "wlambda-covariance-epic-phase2",
   "scriptFile": "wlambda_covariance_epic_phase2.py",
   "scriptHash": "5b117947066a",
-  "scriptCommitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "scriptCommitSha": "6967e6f9b7a0a140e73b553b051ee1042742217c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

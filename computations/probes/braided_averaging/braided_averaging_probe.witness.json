@@ -157,5 +157,12 @@
     "B_avg_uniform_MeV": "93.4788852024"
    }
   }
- }
+ },
+ "scriptHash": "b6fa558e4c55",
+ "scriptCommitSha": "45dd859092fac479924fe139be5af8eec17c7f74",
+ "commitSha": "45dd859092fac479924fe139be5af8eec17c7f74",
+ "engine": "python",
+ "computedAt": "2027-01-02T20:39:22.204640+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

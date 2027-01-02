@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T02:30:38.561837+00:00",
-  "commitSha": "5b4bd58ee77cd2b1add0678f140c346fd53389d1",
+  "computedAt": "2027-01-02T21:30:06.847477+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "C1_every_L1_arm_improves_heavy",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 15,
+  "durationMs": 5,
   "computation": "strand-recoil-ruled-unit",
   "scriptFile": "strand_recoil_ruled_unit_probe.py",
   "scriptHash": "36dce1564dd4",
-  "scriptCommitSha": "5b4bd58ee77cd2b1add0678f140c346fd53389d1",
+  "scriptCommitSha": "fe9870306934873d24f7293a5e6c621a2c48aa52",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -70,7 +70,7 @@
   "contentBlock": "prop:colour-ladder-massive-kenyon-chain",
   "parameters": {
     "work_dps": 60,
-    "duration_ms": 27189
+    "duration_ms": 22418
   },
   "data": {
     "preregistration": "computations/nuclear/PREREGISTRATION_strand_recoil_ruled_unit.md",

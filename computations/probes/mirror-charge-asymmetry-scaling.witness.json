@@ -1,6 +1,6 @@
 {
   "schema": "witness/v1",
-  "computedAt": "2026-12-22T16:25:29.854645+00:00",
+  "computedAt": "2027-01-02T21:41:21.219065+00:00",
   "description": "Level-3 charge asymmetry does not inherit level-4 symmetry. Under the Sec.10a log form the binding is additive over bonds, so a mirror pair's difference is exactly (n_pp - n_nn)(B_pp - B_nn) -- ONE constant fixed by the skein relation, times a bond count fixed by the assembly. The chain assembly gives A^0, the complete graph A^1, and the observed Coulomb displacement energy grows as measured here. Magic-number pairs are not fitted better than the rest, so the level-4 self-duality does not propagate down to the level-3 observable.",
   "q0_pin": "proton",
   "q0": "1.1099785827513808075916690956107688798744991218736",
@@ -302,8 +302,8 @@
   "allPassed": true,
   "scriptFile": "mirror_charge_asymmetry_scaling_probe.py",
   "scriptHash": "d51b34096361",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "scriptCommitSha": "8a51be2e1185d397db5b6dafc674326efda41dce",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "proton",
