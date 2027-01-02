@@ -92,3 +92,18 @@ So there are five. Two of them (1 and 2) are choices on the page, two (3 and 5) 
 
 - `folio/quantum-observable-universe/lean/QOU/Electromagnetism/VacuumStrip.lean`: 3 theorems over a commutative ring. lean-direct (`-DautoImplicit=false -s 65536`) exits 0 with no warnings; axioms at most `propext`, `Quot.sound`; no `sorry`.
 - `docs/audits/scripts/vacuum_strip_check.py`: exact (sympy), 24/24.
+
+## 9. Part two: the sum of Hopf links, rules fixed before its results
+
+Owner, verbatim, relayed by swarm manager #2: *"90 matter states that carry a charge.... needs to deform w/ colored jones poly?"* and *"and we have [ ] on non-abel stokes already"*. The manager's claims (exact, not read, target known):
+1. the charged matter states as unknots in their colours give 6·[3][5] at half steps, not [9][10];
+2. the Hopf link of colours 2 and k has value [2k], and Σ_{k=1}^{n} [2k] = [n][n+1], with weight 1 for each k (not [k] as in the Kirby colour);
+3. [2k] = [k][k+1] − [k−1][k], so the sum telescopes, and h[2k] = s^{2k} − s^{−2k} (`FoldStokesCount.telescope_stokes`).
+Tests: (a) who is the loop of colour 2; (b) does a page give all colours 1..n with weight 1 and a last colour; (c) is the sum the same object as the cable's det₈·det₉ by a page, or only the same number; (d) the factor q. Is nine by hand again?
+
+*Known to me beforehand:* the manager's message; `kirby-moves-chain-surgery` (the Kirby colour, at a root of unity); `products-of-two-quantum-symmetric-powers` (the splitting of S^{μ₁} ⊗ S^{μ₂}, one part for each i); `FoldStokesCount.telescope_stokes`; `2027-01-02-fold-stokes-count.md`; `2027-01-02-vacuum-loop-on-the-line.md`. I noticed while reading the splitting page, before writing these rules, that for N = 2 the parts of S⁸ ⊗ S⁹ have 18, 16, …, 2 states. Nothing was computed.
+
+- **V5.** "Colour k" means the irreducible with k states, value [k] on the unknot. The Hopf value [ab] for colours a and b is cited (Reshetikhin–Turaev; Kirby–Melvin), unless a page has it.
+- **V6.** A sum, a weight or a last colour counts as given only if a page gives it. Otherwise it is marked *by hand*.
+- **V7.** "Same object" means a map on a page (a splitting, an isotopy, a functor) that carries one to the other. Equal values alone are "the same number".
+- **V8.** Lean over a commutative ring with q·q′ = 1, for every n. Rules V1–V4 still hold.
