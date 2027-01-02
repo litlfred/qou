@@ -19,12 +19,12 @@ The rules were committed in d2f4615a5d before the script was run. One correction
 
 ## 2. Answer in short
 
-1. **Does the surface destroy the block?** On a surface with a handle the block is not kept; at real `q` the handle's second move does not even act on the states. On a ring the block is kept. And the divisor with orders 9 and 10, without the two points where it meets its neighbours, *is* a ring. So the aether fits this divisor, and not a handle.
+1. **Does the surface destroy the block?** On a surface with a handle the block is not kept; at real `q` the handle's second move does not even act on the states (without completion). On a ring the block is kept. And the divisor with orders 9 and 10, without the two points where it meets its neighbours, *is* a ring. So the aether fits this divisor, and not a handle.
 2. **The layers are the block, as more than a list.** A sphere of self-intersection −2, thickened to order `n`, has as its functions the block `End(X_n)` with its products replaced by their leading parts.
 3. **With one unit of charge the same sphere gives `[n][n+1]`.** With one unit of the opposite charge it gives `[n][n−1]`. Nothing found here chooses the sign.
 4. **The aether alone never gives the product.** Its pieces all have an odd number of states, and the pieces of `[n][n+1]` all have an even number. One strand `V` must be added from outside. Then both neighbours appear together: `V` beside the block gives `[n][n+1] + [n][n−1]`.
 5. **It is not the observer's sphere of the book.** That sphere has self-intersection −1, and its quantum version has no matrix quotient at real `q ≠ 1`.
-6. So "9 and 10 are nested" in #23047 is not the last word: one order, 9, and one `V` give the product. But the sign, the single `V`, and the reading of the order stay chosen. Seven choices are counted in section 8.
+6. So "9 and 10 are nested" in #23047 is not the last word: one order, 9, and one `V` give the product. But the sign, the single `V`, and the reading of the order stay chosen. Seven choices are counted in section 8, and section 10 removes one.
 
 ## 3. The two sums
 
@@ -52,7 +52,7 @@ Lean: `block_sum`, `charged_sum`, over every commutative ring. The first row is 
 
 The null cone is on the page `def:exceptional-divisor`, item 1, as the image of `P(V)` under the degree-two map. So the page has the cone, and the block is its first non-commutative form.
 
-**At `q ≠ 1`.** The page `internal-coend-reflection-equation-algebra` gives an algebra map from the aether to `End(M)` for every object `M`. For `M = X_n` and `q` not a root of unity it is onto: it hits each piece of `End(X_n)`, because the `k`-th power of the raising operator is not zero for `k < n`. So the block is a quotient of the whole aether with its braided product. It is cut out by a value of the Casimir.
+**At `q ≠ 1`.** The page `internal-coend-reflection-equation-algebra` gives an algebra map from the aether to `End(M)` for every object `M`. For `M = X_n` and `q` not a root of unity it is onto: it hits each piece of `End(X_n)`, because the `k`-th power of the raising operator is not zero for `k < n`. So the block is a quotient of the whole aether with its braided product. The value of the Casimir on `X_n` *determines* `n`, but it does not cut out the block: the aether modulo that value still has all pieces 1, 3, 5, … without end. The block is a further quotient, by the pieces with `2n + 1` states and more.
 
 **W-FSC's statement "the sphere cut at degree 8 is `End(Sym⁸ V)`".** As a list of strands it is right. As algebras it is not, for the sphere of the book:
 
@@ -72,11 +72,11 @@ The null cone is on the page `def:exceptional-divisor`, item 1, as the image of 
 
 - **Handle.** The states of a surface with one hole and `g` handles are made from `A^{⊗g}`. The turn along one loop of a handle keeps each block. For the turn along the other loop there are two cases (Lyubashenko; Ben-Zvi, Brochier and Jordan; from general knowledge, not read):
   - *Finitely many strands.* It acts on the states and mixes all blocks.
-  - *Real `q ≠ 1`, infinitely many strands.* On a state it would be an infinite sum, and the unfinished aether has only finite ones. So **the surface does not act on these states**. It still acts on the *operators*, `A` for each of the two loops. There it exchanges the loops. A chosen block is one value of the Casimir of the first loop, and the exchange turns it into a value for the second loop.
-  - In both cases the block is not kept by the handle. At real `q` the reason is not mixing: there is no action on the states that could keep it. **The objection stands, in this changed form**, for `V` and for the strand of nine states alike.
+  - *Real `q ≠ 1`, infinitely many strands.* On a state it would be an infinite sum, and the unfinished aether has only finite ones. So **the moves of the surface do not all act on these states**. The reason is algebraic; whether the sum converges in some completed space is not checked. The *operators* of the surface, `A` for each of the two loops, do act on the states, and the second move acts on these operators by exchanging the loops. A block inside the sum is labelled by one value of the Casimir of the first loop, and the exchange turns this into a value for the second loop.
+  - In both cases the block is not kept by the handle. At real `q` the reason is not mixing: this move has no action on the states that could keep it. **The objection stands, in this changed form**, for `V` and for the strand of nine states alike.
   - W-FSC's remark that `V` is not mixed into `W` is right when `V` and `W` are independent, with every strand a product of a strand of each: then the move is a product too. It exchanges the blocks `Sym^k V` among themselves, so it does not save a cut at `k = 8`.
 - **Ring.** Ben-Zvi, Brochier and Jordan make the same object `A` the algebra of the *annulus* (quoted on the page). The moves of a ring that fix its edges are the powers of one turn. This turn is the clock, and on the block `X_n` it is one number. **So a ring keeps every block.**
-- **Which one is the divisor?** The divisor (3,2) meets two others. Without these two points it is a sphere with two holes, a ring. That is why it has Euler number 0. So the aether sits on this divisor without any handle.
+- **Which one is the divisor?** The divisor (3,2) meets two others. Without these two points it is a sphere with two holes, a ring. That is why it has Euler number 0. So the aether sits on this divisor without any handle. **This is not so for every curve.** For `p = 2` the −2 sphere meets only the last divisor, so it is a disc and not a ring; for `2 < p < m` it meets two (computed by the checker for all pairs up to 40). So `T(2,9)`, whose sphere has the same order 9, has no ring. This is a reason for `T(3,5)` against `T(2,9)`, if the ring is asked for.
 
 This answers the objection for the block. It does not choose which block. That the order `n` of the curve along the ring is the size of the block is a reading. Two facts speak for it: the function has `n` sheets there, and the thickened closed sphere has the size of the block. But the closed sphere has the symmetry of `V`, while the ring has only a turn. I have no map that joins the two.
 
@@ -104,8 +104,22 @@ The second is the first divided by `±1`: squaring along the fibres, and the sam
 6. The count with the clock's `q` (the quantum trace).
 7. Any step from this number to a strength.
 
-Against #23047 this is better in one place: the product needs one order and one `V`, not two orders. No choice has gone away because a page decides it. The strongest single step would be a page reason for choice 5.
+Against #23047 this is better in one place: the product needs one order and one `V`, not two orders. No choice has gone away because a page decides it. Choice 5 is taken up in section 10.
 
 ## 9. Checks
 
 Lean: `QOU/Electromagnetism/StrandInTheAether.lean`, compiled with Lean 4.35 after building its three own imports, no `sorry`, axioms at most `propext`, `Classical.choice`, `Quot.sound`. Script: `computations/probes/strand_in_the_aether/blocks.py`, exact; all checks passed. By hand: the algebra of leading parts, the map onto the block, the two proofs marked ∎ in sections 4 and 5, and section 6.
+
+## 10. The sign of the charge (added after the checker's first reading)
+
+Asked by the swarm manager: does a page fix `[n][n+1]` against `[n][n−1]`?
+
+**Answer. For all `n` together there is no sign: it is the question "which `n`". With `n` the order of the curve, the curve itself gives the upper neighbour, if both of its orders are read and not only one. So one choice goes, and choice 2 becomes larger.**
+
+1. **Only a name, as long as `n` is free.** `Hom(X_n, X_{n−1})` is the dual of `Hom(X_{n−1}, X_n)`, the upper statement for `n − 1`. So is the share `q^{n−1}/[n] − q^n/[n+1] = q^{−1}/([n][n+1])`. What is chosen is a pair of neighbours.
+2. **The curve gives a pair.** On a divisor next to the last one, the two terms `x^p` and `y^m` have orders that differ by 1 (#23047), for every `T(p,m)`. The curve itself has the smaller order, `n`, and the other term has `n + 1`. The order `n − 1` belongs to neither. For `T(3,5)` on (3,2): 9 and 10. The checker's form of the same: order 9 with one unit of either sign allows `[9][10]` and `[9][8]`, order 10 allows `[10][11]` and `[10][9]`, and only `[9][10]` is in both lists. So "both terms give the same number" fixes the sign, for every curve. No page states this premise, and it was found with the target known.
+3. **The row gives a pair.** Loops in a row closed by discs: `2g` or `2g + 1` loops (`2027-01-02-why-nine-states.md`). One loop less leaves more than discs. So the lower neighbour is excluded there too, by a condition already counted in that note.
+4. **The page's sphere has an upward side.** `def:exceptional-divisor` defines it from `Sym(V^∨)`. So it comes with `O(1)`, whose sections are the letters of `V`. `O(−1)` has no sections: on the sphere without thickening, `n = 1`, the two values are `[1][2]` and `[1][0] = 0`. Hence "the one strand `V` is there already on the bare sphere" selects the upper value for every `n`. This is a reason, but the page does not ask for it.
+5. **The area form cannot decide, the line `L` can tell them apart.** `V` is its own opposite, so `V` alone sees no sign. Bind `V` to a line `L` with charge `y` (`def:bound-to-a-line`). Then `V ⊗ X_n = X_{n+1} ⊕ (X_{n−1} ⊗ L^{2y})`. The lower part exists only when the added `V` closes with a `V` of the block, and the closed pair leaves two units of charge behind. So adding is not only another name for removing. But charge is conserved in both parts, so `L` separates them and forbids neither.
+
+**The count.** In section 8, choice 5 goes. Choice 2 takes its place and now reads: *both* orders of the curve are the sizes of the two ends. Six choices instead of seven. The reading of an order as a size has no map behind it, as before.
