@@ -192,8 +192,13 @@
     return { svg: o + marks, w, h };
   }
 
-  /** a card {cd, eq, U}: diagram on the left, then the equation in ribbons */
+  /** a card {cd, eq, U}: diagram on the left, then the equation in ribbons. With cd2 the two halves of eq,
+      split at "and", are two rows, each with its own diagram */
   function drawCard(card) {
+    if (card.cd2) {
+      const e = card.eq(), i = e.indexOf("and"), a = drawCard({ ...card, cd2: null, eq: () => e.slice(0, i) }), b = drawCard({ ...card, cd: card.cd2, cd2: null, eq: () => e.slice(i + 1) });
+      return { svg: `${a.svg}<g transform="translate(0,${a.h + 14})">${b.svg}</g>`, w: Math.max(a.w, b.w), h: a.h + 14 + b.h };
+    }
     const parts = [], gap = 16;
     if (card.cd) parts.push({ ...drawDiagram(...card.cd()), after: 26 });
     const rows = [[]]; for (const e of card.eq()) { if (e === "\n") rows.push([]); else rows.at(-1).push(e); }

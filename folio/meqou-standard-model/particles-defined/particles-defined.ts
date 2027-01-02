@@ -205,6 +205,7 @@ export default chapter({
         "ribbon-proton-figure",
         "categorical-neutron",
         "ribbon-neutron-figure",
+        "folded-ribbons-sim",
         "categorical-proton-exists",
         "categorical-proton-exists-proof",
         "categorical-neutron-exists",
