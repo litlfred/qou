@@ -466,3 +466,10 @@ Open: nine equal strands, why the chain order, which process reads the coefficie
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 11 (#22803, 6ea13b465ae). Factor q: the book's O_q star plus its coproduct force E* = (x^2/q)FK, with x the coefficient of E on the strand. Exact on V^2..4. E*E on weight mu = x^2 q^(2mu+1) FE, so levels q[k][k+1] at x = 1 (Lean star_level). Charge +-1 both give q; only the K^-1 coproduct gives 1/q. The scale x is free (automorphism E -> lambda E keeps relations and coproduct). Charged-Dirac §9 verdict withdrawn. Share-of-pair note: the trace is the symmetrising one, a choice; the Markov trace gives [N+2]/([N][2]^2) (checker); coset reading, not pair.
+
+## 2027-01-02 15:20Z, swarm manager #2
+
+Landed on the owner's card and "keep pushing FSC.. land it": #22828 (six Lean files, eleven notes with exact check scripts). Proved for general models: dual entry (-1)^(n-1)/([n][n+1]) for every n (loop trace); weight step; edges of joined simplices, one missing iff d = 2; meeting scale of a pair (q and q^-3 at d = 2).
+Structure D (nine edges as nine equal strands of the photon) DROPPED: the order of the strands matters and the edges are no row; the rule does not give the book's three-strand photon. Which strand is the shared face is a choice.
+CORRECTION to 2027-01-02 12:30Z: the operator with D^2 = n on the simplex is not prop:koszul-dirac; they agree only on the multilinear part. [N] does not appear in the simplex picture for q != 1 (Lean LegsKoszulSimplex, #22803 c4596932d3).
+NEW READING under test: the operator belongs to the photon (functions, charge 0), E*E = q[k][k+1]; the charges stand at the vertices, so the charge-2 contradiction disappears. But the exchange over all levels is of order 1 (plain sum q^-2 = 0.81), so the size is not in the spectrum. Next question: the normalisation of the charge (coefficient of the photon's term in the action). Tasks with session_01EucfRpmx5vQ5s5BZrP4uTV and session_01EucfRqUgHj8WssG2gQj3in.
