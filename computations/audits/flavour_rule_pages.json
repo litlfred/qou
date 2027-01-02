@@ -1455,27 +1455,11 @@
 "a comparison of p and n that now sees only the order of the pairs",
 "Recycle Bin"
 ],
-"folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation-proof.md": [
-"ii",
-"as its companion page",
-"nothing that reads as beta decay; the difference is the place of the like pair",
-"Recycle Bin"
-],
-"folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.md": [
-"ii",
-"identity stays; the base it dresses goes",
-"nothing that reads as beta decay; the difference is the place of the like pair",
-"Recycle Bin"
-],
 "folio/meqou-standard-model/nuclear-interactions/q-beta-form-a-n1-symbolic-table-data.md": [
 "ii",
 "as its companion page",
 "nothing that reads as beta decay; the difference is the place of the like pair",
 "Recycle Bin"
-],
-"folio/meqou-standard-model/nuclear-interactions/q-beta-transfer-eigenphase.md": [
-"iii",
-"mention, link or false hit"
 ],
 "folio/meqou-standard-model/nuclear-interactions/qbeta-counit-closed-form-proof.md": [
 "ii",
@@ -1550,5 +1534,21 @@
 "folio/meqou-standard-model/particles-defined/strange-quark.md": [
 "iii",
 "in line with the ruling"
+],
+"folio/speculative-open-problems/nuclear-questions/beta-decay-phase-intro.md": [
+"iii",
+"an identity or open question without flavour letters; already among the speculations"
+],
+"folio/speculative-open-problems/nuclear-questions/q-beta-cos-resummation-proof.md": [
+"iii",
+"an identity or open question without flavour letters; already among the speculations"
+],
+"folio/speculative-open-problems/nuclear-questions/q-beta-cos-resummation.md": [
+"iii",
+"an identity or open question without flavour letters; already among the speculations"
+],
+"folio/speculative-open-problems/nuclear-questions/q-beta-transfer-eigenphase.md": [
+"iii",
+"an identity or open question without flavour letters; already among the speculations"
 ]
 }

@@ -4,7 +4,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). **Nothing here is ap
 
 **The letters.** Like pairs cross by `σ`. A proton-neutron pair carries the average `½(σ + σ⁻¹)`, a named choice kept by the owner's rulings of 2026-12-07 and 2026-12-15. **For an up-down quark pair the letter is open** (question 1 below). The reason the page gives for it, "one positive and one negative orientation", went with the ruling of 2026-12-03, so the choice needs a new reason or has to be stated as bare.
 
-**Only pages that stay get new text.** The owner's test for content (2027-01-01) is whether it is a core point of the narrative and has broad reuse. So the 128 pages of class (ii) have advice and no before/after text, in [the page list](2027-01-01-flavour-rule-pages.md): 4 keep and correct, 34 shorten, 90 Recycle Bin. The advice was sorted by family, not from a full reading of each page. The streamlining work decides.
+**Only pages that stay get new text.** The owner's test for content (2027-01-01) is whether it is a core point of the narrative and has broad reuse. So the 126 pages of class (ii) have advice and no before/after text, in [the page list](2027-01-01-flavour-rule-pages.md): 4 keep and correct, 34 shorten, 88 Recycle Bin. The advice was sorted by family, not from a full reading of each page. The streamlining work decides.
 
 ## Order
 

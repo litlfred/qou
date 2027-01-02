@@ -78,7 +78,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/nuclear-interactions/transfer-beta-decay-intro](../../folio/meqou-standard-model/nuclear-interactions/transfer-beta-decay-intro.md) | announces the p/n computations |
 | [standard-model/particles-defined/atom-word](../../folio/meqou-standard-model/particles-defined/atom-word.md) | q-letter for protons, q^-1-letter for neutrons |
 
-## (ii) The content is the difference itself: 128 pages
+## (ii) The content is the difference itself: 126 pages
 
 | Page | What | Left if like pairs are equal and mixed pairs averaged | Advice |
 |---|---|---|---|
@@ -202,8 +202,6 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/nuclear-interactions/o16-derived-nf](../../folio/meqou-standard-model/nuclear-interactions/o16-derived-nf.md) | as its companion page | worked normal forms that would all have to be recomputed | Recycle Bin |
 | [standard-model/nuclear-interactions/per-nucleon-channel-decomposition-example](../../folio/meqou-standard-model/nuclear-interactions/per-nucleon-channel-decomposition-example.md) | two different tables | the general part; tables that tell p from n by the letters go | shorten |
 | [standard-model/nuclear-interactions/periodic-table-demand-conjecture](../../folio/meqou-standard-model/nuclear-interactions/periodic-table-demand-conjecture.md) | demand by letters | a comparison of p and n that now sees only the order of the pairs | Recycle Bin |
-| [standard-model/nuclear-interactions/q-beta-cos-resummation-proof](../../folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation-proof.md) | as its companion page | nothing that reads as beta decay; the difference is the place of the like pair | Recycle Bin |
-| [standard-model/nuclear-interactions/q-beta-cos-resummation](../../folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.md) | identity stays; the base it dresses goes | nothing that reads as beta decay; the difference is the place of the like pair | Recycle Bin |
 | [standard-model/nuclear-interactions/q-beta-form-a-n1-symbolic-table-data](../../folio/meqou-standard-model/nuclear-interactions/q-beta-form-a-n1-symbolic-table-data.md) | as its companion page | nothing that reads as beta decay; the difference is the place of the like pair | Recycle Bin |
 | [standard-model/nuclear-interactions/qbeta-counit-closed-form-proof](../../folio/meqou-standard-model/nuclear-interactions/qbeta-counit-closed-form-proof.md) | as its companion page | nothing that reads as beta decay; the difference is the place of the like pair | Recycle Bin |
 | [standard-model/nuclear-interactions/qbeta-counit-closed-form](../../folio/meqou-standard-model/nuclear-interactions/qbeta-counit-closed-form.md) | NF(n) - NF(p), fifteen crossings | nothing that reads as beta decay; the difference is the place of the like pair | Recycle Bin |
@@ -211,7 +209,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/nuclear-interactions/typed-garside-element-adjacent-comparison](../../folio/meqou-standard-model/nuclear-interactions/typed-garside-element-adjacent-comparison.md) | as its companion page | nothing that reads as beta decay; the difference is the place of the like pair | Recycle Bin |
 | [standard-model/nuclear-interactions/typed-garside-element](../../folio/meqou-standard-model/nuclear-interactions/typed-garside-element.md) | the typed letters | nothing that reads as beta decay; the difference is the place of the like pair | Recycle Bin |
 
-## (iii) Nothing to change under this ruling: 125 pages
+## (iii) Nothing to change under this ruling: 128 pages
 
 | Page | What |
 |---|---|
@@ -331,7 +329,6 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/nuclear-interactions/nuclear-pairing-odd-even-staggering-and-bcs-gap](../../folio/meqou-standard-model/nuclear-interactions/nuclear-pairing-odd-even-staggering-and-bcs-gap.md) | mention, link or false hit |
 | [standard-model/nuclear-interactions/per-nucleon-channel-decomposition-remark](../../folio/meqou-standard-model/nuclear-interactions/per-nucleon-channel-decomposition-remark.md) | mention, link or false hit |
 | [standard-model/nuclear-interactions/per-nucleon-channel-decomposition](../../folio/meqou-standard-model/nuclear-interactions/per-nucleon-channel-decomposition.md) | mention, link or false hit |
-| [standard-model/nuclear-interactions/q-beta-transfer-eigenphase](../../folio/meqou-standard-model/nuclear-interactions/q-beta-transfer-eigenphase.md) | mention, link or false hit |
 | [standard-model/nuclear-interactions/separated-support-count](../../folio/meqou-standard-model/nuclear-interactions/separated-support-count.md) | mention, link or false hit |
 | [standard-model/nuclear-interactions/spin-from-so3-fiber](../../folio/meqou-standard-model/nuclear-interactions/spin-from-so3-fiber.md) | mention, link or false hit |
 | [standard-model/particles-defined/beta-decay-skein](../../folio/meqou-standard-model/particles-defined/beta-decay-skein.md) | mention, link or false hit |
@@ -340,3 +337,7 @@ Companion to [the audit](2027-01-01-flavour-rule-audit.md). Written by `python3 
 | [standard-model/particles-defined/particle-knot-notation](../../folio/meqou-standard-model/particles-defined/particle-knot-notation.md) | in line with the ruling |
 | [standard-model/particles-defined/sector-labelled-mass](../../folio/meqou-standard-model/particles-defined/sector-labelled-mass.md) | flavour is the weight on F; gives the scored value |
 | [standard-model/particles-defined/strange-quark](../../folio/meqou-standard-model/particles-defined/strange-quark.md) | in line with the ruling |
+| [folio/speculative-open-problems/nuclear-questions/beta-decay-phase-intro](../../folio/speculative-open-problems/nuclear-questions/beta-decay-phase-intro.md) | an identity or open question without flavour letters; already among the speculations |
+| [folio/speculative-open-problems/nuclear-questions/q-beta-cos-resummation-proof](../../folio/speculative-open-problems/nuclear-questions/q-beta-cos-resummation-proof.md) | an identity or open question without flavour letters; already among the speculations |
+| [folio/speculative-open-problems/nuclear-questions/q-beta-cos-resummation](../../folio/speculative-open-problems/nuclear-questions/q-beta-cos-resummation.md) | an identity or open question without flavour letters; already among the speculations |
+| [folio/speculative-open-problems/nuclear-questions/q-beta-transfer-eigenphase](../../folio/speculative-open-problems/nuclear-questions/q-beta-transfer-eigenphase.md) | an identity or open question without flavour letters; already among the speculations |

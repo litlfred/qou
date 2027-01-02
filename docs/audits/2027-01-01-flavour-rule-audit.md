@@ -108,8 +108,8 @@ Under M the word `[u,d,d]` has the larger trace, so the sentence "the down quark
 
 ## 4. Pages
 
-The list has 324 pages, found by wording, by number, or by link (updated 2027-01-02 at main `db46c690d6`, after pages had moved and left):
-71 in class (i), a theorem on given letters with a wrong reading sentence; 128 in class (ii), the content is the difference itself; 125 in class (iii), nothing to change.
+The list has 325 pages, found by wording, by number, or by link (updated 2027-01-02 at main `5364a316f4`, after pages had moved and left):
+71 in class (i), a theorem on given letters with a wrong reading sentence; 126 in class (ii), the content is the difference itself; 128 in class (iii), nothing to change.
 I read 101 of them in full, the strongest candidates. The others I sorted from their opening and the passages that matched, so a class there can be wrong; each page is read in full before its batch.
 
 **Not in the list: the partner knots.** At least nine more pages give an up quark the trefoil and a down quark its mirror as "lepton partner", for example `strangelet-witten-stability` and `lepton-meson-torus-knot-dictionary`. By the same ruling up and down differ in the weight and not in the crossings, so this reading needs the same look. It has its own numbers (Jones values), and it is not sorted here.
