@@ -1,9 +1,8 @@
 {
-  "scriptFile": "qbeta_f_bar_parity_requirement_probe.py",
   "q0Anchor": "independent",
   "q0AnchorReason": "q0_independence_checker: the fully-resolved import cone reads no q0 and the source carries no q0-shaped literal",
   "description": "Is the Q_beta correction factor F required to be bar-even? No -- Q_A carries no bar parity to divide out, so bar-evenness of F is unsatisfiable, not merely un-required. Answers the open question at the end of bean qou-cds1.",
-  "engine": "sympy (exact symbolic; no floating point)",
+  "engine": "sympy",
   "data": {
     "Q_A_over_me": "Mul(Integer(-1), Rational(1, 2), Pow(Symbol('q', positive=True), Integer(-3)), Add(Symbol('q', positive=True), Integer(1)), Add(Pow(Symbol('q', positive=True), Integer(2)), Mul(Integer(-1), Integer(2), Symbol('q', positive=True)), Integer(-1)))",
     "Q_A_over_me_pretty": "-(q + 1)*(q**2 - 2*q - 1)/(2*q**3)",
@@ -49,5 +48,12 @@
       "detail": "F = Q_beta^exp/Q_A with Q_beta^exp bar-even trivially, so F's parity is Q_A's; Q_A has none, so no F multiplying it is bar-even"
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "scriptFile": "qbeta_f_bar_parity_requirement_probe.py",
+  "scriptHash": "30f1a686fd5d",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "computedAt": "2027-01-02T10:58:45.839783+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }
