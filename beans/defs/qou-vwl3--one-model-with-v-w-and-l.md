@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T16:53:48Z
+updated_at: 2027-01-02T17:08:33Z
 parent: qou-x2v3
 ---
 
@@ -1009,3 +1009,5 @@ PHOTON ON THE SURFACE, first exact result of session_01EucfRqUgHj8WssG2gQj3in, N
 
 CONDITIONS ON THE FIELD OF LIGHT: draft #22980 at ed47f2e7a2 (session_01EucfRm6QEdDzqJjxFoTDu5), NOT read, nothing adopted. Nothing in S0-S2 speaks of the field: missing are a weight for a face and the length of an edge. A (a face costs f inverse turns, one f for all strands): any datum, f open. B (no own term): fails for the weak part; only for lines it has a reason. C (one scale) follows from A and "bound". D (electric and dual alike) gives f c ln q = pi: f not whole, or q fixed, against the ruling. E (edge = ln q Compton lengths of a named strand): length, no strength. F (light = phase operator of the unbroken line): any datum, no strength. No single condition gives alpha. CARD AFTER THE READING, in this order: adopt nothing / A with f open / F / A and F.
 Corrected heads for the last difference: #22969 ab5853e759, #22972 e78f3e7eef. #22982 (remark, owner card) at 4c672973f0 with the second reader, draft until PASS.
+
+_2027-01-02T17:08:33Z_ — #22969 and #22972 corrected after the second reading. New draft #22980, waits for a second reader: which natural condition on the field is missing. None follows from S0-S2; the closest to 'bound' is a clock condition (a face that carries X costs f inverse turns of X, one f for all strands); two conditions are needed, strength and length. def:photon is not tied to a line; the phase operator of a line is, and says nothing about the strength. Nothing adopted. Conjecture stays open.
