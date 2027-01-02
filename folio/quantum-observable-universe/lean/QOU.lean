@@ -4740,6 +4740,7 @@ import QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
+import QOU.Electromagnetism.ConfinedFromOutside
 import QOU.Electromagnetism.CouplingShift
 import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.GenusFourKnotsEMCoupling
