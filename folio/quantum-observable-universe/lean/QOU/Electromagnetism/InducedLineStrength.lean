@@ -166,6 +166,15 @@ theorem one_scale_iff {R : Type*} [CommRing R] [IsDomain R] {d e v w : R} (t : R
   rw [← sub_eq_zero, ← mul_right_inj' (mul_ne_zero hd he), k, mul_zero, mul_eq_zero, sub_eq_zero, sub_eq_zero]
   exact or_iff_right hde.symm
 
+/-- **The connecting pair and one scale for all strands are the same condition**, for every `d`, `e`. `v + e² t` and `w + d² t` are the
+self-crossing scales of the charged strands and `-(d e) t` is half the full turn of the two, all as exponents of `q`. -/
+theorem connecting_iff_all_scales {R : Type*} [CommRing R] [IsDomain R] {d e v w : R} (t : R) (hd : d ≠ 0) (he : e ≠ 0) (hs : d + e ≠ 0)
+    (hv : d * v = -1) (hw : e * w = -1) :
+    v + w + (d + e) ^ 2 * t = 0 ↔ v + e ^ 2 * t = -(d * e * t) ∧ w + d ^ 2 * t = -(d * e * t) := by
+  refine ⟨fun h => ?_, fun ⟨h₁, h₂⟩ => by linear_combination h₁ + h₂⟩
+  have k := (connecting_iff t hd he hs hv hw).1 h
+  exact ⟨mul_left_cancel₀ hd (by linear_combination hv + k), mul_left_cancel₀ he (by linear_combination hw + k)⟩
+
 /-- The exterior square of `V` has the factor `-q ^ (v - 1)` and that of `W` the factor `-q ^ (w - 1)`, before the line. -/
 theorem no_line_for_all {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {d e v w : K} (t : K) (hd : 0 < d) (he : 0 < e)
     (hv : d * v = -1) (hw : e * w = -1) (h₁ : v - 1 + e ^ 2 * t = 0) (h₂ : w - 1 + d ^ 2 * t = 0) :
