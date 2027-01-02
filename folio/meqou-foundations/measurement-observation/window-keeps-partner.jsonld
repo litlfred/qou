@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-window-keeps-partner",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:window-keeps-partner",
+  "kind": "proposition",
+  "title": "What is joined stays whole: a window keeps the partner of a pair",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-window-keeps-partner"
+  ],
+  "tags": [
+    "entanglement",
+    "duality",
+    "causal",
+    "antimatter",
+    "window"
+  ],
+  "leanRef": "qou:MathlibExt.KeptPartner.pairState_bijective",
+  "text": "window-keeps-partner.md",
+  "provenance": "authored"
+}

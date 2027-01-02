@@ -1,9 +1,9 @@
 # What the causal past keeps: partners, joined strands, and the Planck factor
 
 2027-01-02. Working note, beans `qou-vwl3`, `qou-axsp`. General quantum observable universe (QOU) first; the standard model appears only as
-an example. No page is changed. Section 8 holds proposed page texts for the owner's card.
+an example. Section 8 holds the page texts that the owner was asked about. The owner answered on 2027-01-02 (see section 8); the pages carry the applied wording.
 
-Status words: **Lean** = proved in `MathlibExt/ForthAndBack.lean` or the file named; **page** = proved on the page named; **by hand** = a short
+Status words: **Lean** = proved in `MathlibExt/ForthAndBack.lean`, `MathlibExt/KeptPartner.lean` or the file named; **page** = proved on the page named; **by hand** = a short
 argument here; **cited** = standard, reference given; **chosen**, **reading** = not proved.
 
 ## Owner's words (2027-01-02, relayed by swarm manager #2)
@@ -41,7 +41,7 @@ argument here; **cited** = standard, reference given; **chosen**, **reading** = 
 A window is a word with a lower and an upper boundary. Its value is a map from the strands below to the strands above. Two events depend on
 each other when they share a strand; this generates the causal order (`prop:trace-prefix-causal-site`).
 
-**Parts that were never joined (by hand; the closed form is on a page).** Events in different components of the order share no strand. So the value of
+**Parts that were never joined (Lean for two sides next to each other, `Window.val_eq`; the sorting of interleaved strands is by hand; the closed form is on a page).** Events in different components of the order share no strand. So the value of
 the window is a tensor product with one factor for each component. (In a braided category the strands of the components may first have to be sorted by a braiding.) Leaving out one
 factor leaves the others unchanged. This is about the map. If the incoming state is not a product, the outgoing one need not be: entanglement from below the window
 passes through. If both parts are closed, the value is the product
@@ -71,7 +71,7 @@ So no statement below uses the limit.
 
 ## 4. Pairs
 
-**Theorem (by hand, one line).** Let `X` have a dual, and let the pair be made in the window by the cup `∅ -> X ⊗ X*`. If `u : X -> Y` is done to `X` alone,
+**Theorem (Lean, `pairState_bijective`).** Let `X` have a dual, and let the pair be made in the window by the cup `∅ -> X ⊗ X*`. If `u : X -> Y` is done to `X` alone,
 the state `(u ⊗ 1) ∘ cup` determines `u`: bend the partner back with the cap and use the snake identity. Operations on `X` and on `X*` commute, so the partner's strand is not touched by `u`.
 
 **Limits.**
@@ -172,7 +172,17 @@ The all-strands session has a general lemma for the same obstacle (`same_reading
 functional does not see, gives both states the same value. The plain exchange of `u` and `d` is not such a change: it commutes with the braids only
 at `h = 0`. An isomorphism between the two sectors that commutes with the braids, such as the raising operator where it is invertible, does the same work: it gives the plain trace `t` in both. The weighted trace is not the same on the two sectors, and this is the whole split.
 
-## 8. Proposed page texts (not applied)
+## 8. Page texts
+
+Owner card answers of 2027-01-02, relayed by swarm manager #2: 8.1 *"Yes, closed case beside it (Recommended)"*; 8.4 and 8.5 *"Yes, both (Recommended)"*; 8.7 *"Yes (Recommended)"*; 8.6 *"Acts from both sides (Recommended)"*.
+
+The owner added for 8.6, verbatim: "observation, say phtoon interacting as cap/cup is not bisecting the strands or anything... it is like a lens on the strnads... hence the tangent.... its how we are cmoing in on the tetraheda (for example)...". The remark has this as one
+sentence marked as a picture. No page says that an observation cuts strands. `prose:intro-observation-as-cut` calls an observation a *cut* in the sense of Dedekind, a pair of rational bounds; that is a different meaning and is unchanged.
+
+The texts below are the proposals as they were shown. Applied differently: the isotopy equivalence, the category and the flow are now stated for closed initial conditions.
+
+**Not applied, for a separate answer:** `rem:observation-closure-reading`. Before: "On this reading an observation is a closure." After: "On this reading the result of an observation is read on a closure." Also `rem:observation-intent-energy` says
+"Every observation costs at least one crossing's worth of $\hbar_q$", which speaks of inserted crossings.
 
 **8.1 `def:bundle-initial-conditions`** (the same definition restated, label kept)
 
@@ -254,4 +264,3 @@ three had charge `y`, the total would be `2y`. This assumes that the line charge
 - Memory from a varying `q` and from curls.
 - The exact test of entanglement (factoring) has no page and no Lean.
 - Whether the crossing rule `σ - σ⁻¹ = h` has a replacement for strands with a plain phase, in the statement about permutations.
-- No page or Lean has the theorem of section 4 in this form.
