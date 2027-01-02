@@ -15,7 +15,7 @@
   "title": "Proof of Cyclotomic factorisation of $y_\\lambda$ at $H_n(R, q)$ via the Wenzl bridge",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-y-lambda-cyclotomic-factorization",
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights"
   ],
   "leanRef": "qou:QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_every_item",
   "text": "y-lambda-cyclotomic-factorization-proof.md",

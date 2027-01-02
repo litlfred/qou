@@ -25,7 +25,7 @@
     "grading",
     "filtration"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.birthday_strata_every_item",
+  "leanRef": "qou:QOU.AppendixSurreals.coefficient_rings_every_item",
   "text": "birthday-grading-archimedean.md",
   "provenance": "authored"
 }
