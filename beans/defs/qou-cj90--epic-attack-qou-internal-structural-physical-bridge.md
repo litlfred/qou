@@ -105,3 +105,5 @@ No clean P. PR https://github.com/litlfred/qou/pull/22457 (draft), head 4c3bdea8
 Surreal-appendix blocks: bigbang-heatdeath → remark (reading) + definitions of the named surreal evaluations; os-reflection-positivity-from-reeb → stays conjecture; surreal-limit-transfer → cited proposition (ultrapower + universality of No). Full list: /mnt/project-files/b9cj-prs-2027-01-01/three-groups-verdicts.md. Relabel PR waits on Carl's card.
 
 2027-01-01T20:08Z: #22473 MERGED (Im Li3(zeta5) row depth none). #22516 (two further rows) waits on #22451. conj:bring-trilog-depth-3-witness narrowing awaits its own card; conjecture stays open.
+
+2027-01-02T00:55Z: #22403 main merged (14 conflicts; main label retargets applied), pieri-intro link fixed (Bring worker dropped theirs), main per-braid copy binned (fsh-guts 86b2c25a46); head e7b461f9bd, KG PASS, 4 paper preflights pass. Awaits the owner wording card (decision approved, sentences not). Conjectures in the lot that remain open stay open.
