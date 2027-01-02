@@ -6,14 +6,16 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 set_option autoImplicit false
 
 /-!
-# Neutrons that hop between places never bind
+# Hopping does not bind neutrons when contacts never pay
 
-A state of `n` neutrons gives a value `ψ x` to each arrangement `x` of them. Hopping from `x` to `y` has a rate `t x y`, and an
-arrangement has an energy `V x`. A neutron at rest has energy zero, so the energy of the state is
+A state of `n` neutrons gives a value `ψ x` to each list `x` of their positions, and exclusion makes `ψ` antisymmetric (not needed
+here). Hopping from `x` to `y` has a rate; `t x y` is half of it, since the sum meets each hop in both directions. An arrangement has an energy `V x`. A neutron at rest has energy zero, so the energy of the state is
 `Σ t x y (ψ x - ψ y)² + Σ V x (ψ x)²`.
 
-* `contact_cost`: a piece of `n` neutrons has isospin `n / 2`, and its isospin energy is above that of its parts.
-* `energy_nonneg`: then the energy of every state is at least zero, whatever the rates. No state is bound.
+* `contact_cost`: a piece of `n` neutrons has isospin `n / 2`, and its isospin energy is at least that of its parts. This is the premise R₀.
+* `energy_nonneg`: if every `V x` is at least zero, which `contact_cost` gives for R₀, the energy of every state is at least
+  zero, whatever the rates. That `V x` is the sum of the piece costs is not stated in Lean. With another contact energy, as for
+  the four-state strand, the hypothesis fails.
 -/
 
 namespace QOU.Nuclear.MovingNeutrons

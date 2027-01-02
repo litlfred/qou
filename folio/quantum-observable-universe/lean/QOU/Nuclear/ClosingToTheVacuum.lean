@@ -20,7 +20,7 @@ scale in which `d` strands close to the vacuum. The vacuum has energy zero.
 * `inverse_spin`: with spin turning against isospin, one nucleon and helium-4 have turn zero, the deuteron is below zero
   and two neutrons are above it.
 * `aligned_gain`, `aligned_grows`: four-state strand and that turn together. If two neutrons do not bind, then `2m` nucleons
-  with isospin zero and all spins aligned gain at least a fixed multiple of `m²`, so without exclusion growth does not stop.
+  with isospin zero and all spins aligned gain at least `a m² / 4`, so without exclusion growth does not stop.
 -/
 
 namespace QOU.Nuclear.ClosingToTheVacuum
@@ -49,7 +49,7 @@ theorem nonneg {d k : ℤ} (h0 : 0 ≤ k) (hd : k ≤ d) : 0 ≤ energy d k := b
 theorem gain_is_pairs (d k : ℤ) : k * energy d 1 - energy d k = k * (k - 1) * (d + 1) := by
   unfold energy; ring
 
-/-- Two columns that fit into one have at least its energy. -/
+/-- Two columns have at least the energy of their sum (used when the sum fits into one column). -/
 theorem join_small {d k l : ℤ} (hd : 0 ≤ d) (hk : 0 ≤ k) (hl : 0 ≤ l) :
     energy d (k + l) ≤ energy d k + energy d l := by
   have h : energy d k + energy d l - energy d (k + l) = 2 * (k * l) * (d + 1) := by
@@ -134,7 +134,8 @@ def alignedGain (a b m : ℤ) : ℤ := 15 * a * m - a * twoRows m - b * inverseS
 theorem aligned_gain (a b : ℤ) : alignedGain a b 1 = 5 * a + 8 * b := by
   unfold alignedGain twoRows inverseSpin; ring
 
-/-- Two neutrons have twice the gain `5 a - 8 b`. If that is not positive, the aligned gain grows with the square of `m`. -/
+/-- Two neutrons have twice the gain `5 a - 8 b`. If that is not positive, the aligned gain is at least
+`a m² / 4`, since `alignedGain` is twice the gain. -/
 theorem aligned_grows {a b m : ℤ} (ha : 0 ≤ a) (hm : 0 ≤ m) (h : 5 * a - 8 * b ≤ 0) :
     a * m ^ 2 ≤ 2 * alignedGain a b m := by
   have e : 2 * alignedGain a b m - a * m ^ 2 = m * (m + 1) * (8 * b - 5 * a) + 19 * (a * m) := by
