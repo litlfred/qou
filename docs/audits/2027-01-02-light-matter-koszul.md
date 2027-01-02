@@ -83,3 +83,36 @@ It fixes no norm of a light letter through a star (no page gives one), and any n
 would be at one place, with no length, so it is not K. The "exact coupling size" of the 2026-12-30 note is
 a choice of vertex, and its two formulas disagree at Q = 1. No number comes out, so no comparison is made
 (B6).
+
+## 4. Follow-ups (swarm manager, 2027-01-02)
+
+**(a) Neutral light, one letter of V and one of V\*.** A Koszul pair in which the light letter is the neutral
+mixed part would need a crossing on Y = V*⊗V, or a bigraded complex of bidegree (k, k′), in which the
+symmetric and exterior parts are complementary.
+- `prop:koszul-dirac` rests on (β − a)(β + b) = 0. That quadratic relation is what makes the symmetriser and
+  antisymmetriser complementary projections, and it is what makes d∂ + ∂d a scalar ⟨N⟩ on each part.
+- The crossing on (V*⊗V)⊗(V*⊗V) has more than two eigenvalues (for d = 2, three on the adjoint summand, plus
+  the trivial summand). Then no quadratic relation holds, the two projections are not complementary, and
+  the argument of the theorem does not go through.
+- Whether *some* other pair (a quadratic algebra with adjoint letters) has a scalar square is not settled
+  here. I did not prove "none" for d = 2, and the library holds no source on braided symmetric and exterior
+  algebras of the adjoint (searched `INDEX.md` for "Zwicknagl", "braided symmetric", "quadratic algebra",
+  "Koszul dual"). So: not given by the book, and not excluded here.
+
+**(b) The contradiction, in one line.** The same proposition, `twisted-koszul-and-parametric-width-pullback`
+(on main), gives in item 1 K(p; V, V⁻¹) − K(p; 1, 1) = (3 + h²)p = [3]_q p for the photon vertex V = σ₀σ₁⁻¹.
+In item 2 it gives K_ch(p, h, 1) − K_ch(p, h, 0) = h²p for "writhe-character weight" Q = 1. So the shift
+for one unit of charge is [3]_q p in item 1 and h²p in item 2.
+- As algebra both items are correct: item 2 is a definition, K_ch := (1 − p)² + Q²h²p, with arithmetic on
+  it. The conflict is in the reading: the 2026-12-30 audit calls item 2 the "exact electromagnetic coupling
+  size" of the photon-twisted complex, while the photon-twisted complex of item 1 gives [3]_q p at unit
+  charge.
+- What rests on the Q-form (git grep on main):
+  - the page's own item 2 and its Lean twin `twisted-koszul-and-parametric-width-pullback.lean`;
+  - `QOU/Core/GenericBSMDeformationAndPhotonKoszulBridge.lean`;
+  - the probes `computations/standard_model/generic_bsm_empirical_sandbox_probe.py`,
+    `photon_twisted_koszul_gammaw_box_d0g2_d0g3_and_spin_j_bar_parity_d0g1_probe.py` and
+    `pibeta_solar_pp_and_coherent_cevns_probe.py`, with their witnesses;
+  - the two 2026-12-30 audit notes.
+  I did not check what each of these concludes from the Q-form. Correcting the page is a content change,
+  for the owner.
