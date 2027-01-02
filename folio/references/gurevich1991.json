@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gurevich1991",
+  "type": "article-journal",
+  "title": "Algebraic aspects of the quantum Yang-Baxter equation",
+  "author": [
+    {
+      "family": "Gurevich",
+      "given": "D. I."
+    }
+  ],
+  "container-title": "Leningrad Mathematical Journal",
+  "volume": "2",
+  "issue": "4",
+  "page": "801-828",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "note": "Translation from Algebra i Analiz 2(4) (1990) 119-148. Bibliographic fields verified 2026-12-29 against zbMATH Zbl 0728.17012."
+}

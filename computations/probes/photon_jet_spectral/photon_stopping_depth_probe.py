@@ -9,7 +9,7 @@ Full rank mod p certifies full rank over Q(q) (rank cannot rise under reduction)
 Never reads q0."""
 import itertools, json, random
 from pathlib import Path
-import numpy as np
+from qou_substrate.witness import WitnessBuilder as _WB
 
 def length(w):
     return sum(1 for i in range(len(w)) for j in range(i + 1, len(w)) if w[i] > w[j])
@@ -19,15 +19,17 @@ def run(n, p, qv):
     N = len(W); L = [length(w) for w in W]
     hq = (qv - pow(qv, p - 2, p)) % p
     def rmul_s(vec, s):  # vec * T_s (right multiplication)
-        out = np.zeros(N, dtype=np.int64)
-        for j in np.nonzero(vec)[0]:
+        out = [0] * N
+        for j, c in enumerate(vec):
+            if not c:
+                continue
             w = W[j]; ws = list(w); ws[s], ws[s + 1] = ws[s + 1], ws[s]; ws = tuple(ws); k = idx[ws]
-            c = int(vec[j])
             if L[k] > L[j]: out[k] = (out[k] + c) % p
             else: out[j] = (out[j] + hq * c) % p; out[k] = (out[k] + c) % p
         return out
     def rmul_sinv(vec, s):  # T_s^{-1} = T_s - h
-        return (rmul_s(vec, s) - hq * vec) % p
+        rs = rmul_s(vec, s)
+        return [(rs[i] - hq * vec[i]) % p for i in range(N)]
     gens = []
     for i in range(n - 1): gens.append(('s', i))
     for i in range(n - 2): gens.append(('V', i))
@@ -37,17 +39,22 @@ def run(n, p, qv):
     # incremental echelon basis mod p
     piv = {}  # pivot col -> row vector (normalised)
     def insert(v):
-        v = v.copy() % p
+        v = [x % p for x in v]
         for c, r in piv.items():
-            if v[c]: v = (v - v[c] * r) % p
-        nz = np.nonzero(v)[0]
-        if len(nz) == 0: return False
-        c = nz[0]; inv = pow(int(v[c]), p - 2, p); v = (v * inv) % p
+            vc = v[c]
+            if vc:
+                v = [(v[i] - vc * r[i]) % p for i in range(N)]
+        c = next((i for i, x in enumerate(v) if x), None)
+        if c is None: return False
+        inv = pow(v[c], p - 2, p)
+        v = [(x * inv) % p for x in v]
         for c2 in list(piv):
             r = piv[c2]
-            if r[c]: piv[c2] = (r - r[c] * v) % p
+            rc = r[c]
+            if rc:
+                piv[c2] = [(r[i] - rc * v[i]) % p for i in range(N)]
         piv[c] = v; return True
-    e = np.zeros(N, dtype=np.int64); e[idx[tuple(range(n))]] = 1
+    e = [0] * N; e[idx[tuple(range(n))]] = 1
     insert(e); frontier = [e]; ranks = [1]
     for k in range(1, 40):
         new = []
@@ -69,4 +76,5 @@ for n in (3, 4, 5, 6):
         Ln = len(r) - 1 if r[-1] == len(list(itertools.permutations(range(n)))) else None
         rec = {'n': n, 'p': p, 'q': qv, 'ranks': r, 'L': Ln, 'lower_ceil_N_over_2': -(-N // 2), 'upper_floor_n2_over_4': n * n // 4}
         out['runs'].append(rec); print(rec, flush=True)
+_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False)
 Path(__file__).with_name('photon-stopping-depth.witness.json').write_text(json.dumps(out, indent=1))

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-categorical-time-calculus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-time-calculus",
+  "kind": "proposition",
+  "title": "Calculus of turns and meetings",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-time"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-categorical-time-calculus"
+  ],
+  "cites": [
+    "references/joyal1993"
+  ],
+  "tags": [
+    "category-theory",
+    "braid",
+    "twist",
+    "time",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.CategoricalTime.time_statement",
+  "text": "categorical-time-calculus.md",
+  "provenance": "authored"
+}

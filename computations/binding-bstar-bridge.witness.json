@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T04:02:22.034570+00:00",
-  "commitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T20:04:31.966616+00:00",
+  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "assertions": [
     {
       "name": "connected_equals_centered_gram_norm",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 7,
   "computation": "binding-bstar-bridge",
   "scriptFile": "binding_bstar_bridge.py",
-  "scriptHash": "4a7c4eb77176",
-  "scriptCommitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "scriptHash": "c63d779ad63e",
+  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -48,5 +51,8 @@
       "gram_3545": "0.75270211325196540159377935162",
       "abs_diff": "0.0"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates connected vs ghost Gram-quadratic Markov trace at canonical proton pin q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

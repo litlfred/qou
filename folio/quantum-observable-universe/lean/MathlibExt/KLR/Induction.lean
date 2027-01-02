@@ -211,7 +211,6 @@ theorem indMap_indBack (z : Ind Q S h₁ h₂ W) :
     indMap Q S h₁ h₂ ρ₀ (indBack hQ0 hQ h₁ h₂ hS hcat hρ₀ hw₀ z) = z := by
   obtain ⟨t, rfl⟩ := Submodule.Quotient.mk_surjective _ z
   induction t with
-  | zero => rw [Submodule.Quotient.mk_zero, map_zero, map_zero]
   | add a b ha hb => rw [Submodule.Quotient.mk_add, map_add, map_add, ha, hb]
   | tmul r w =>
     change indMap Q S h₁ h₂ ρ₀ (indBack hQ0 hQ h₁ h₂ hS hcat hρ₀ hw₀ (indMk Q S h₁ h₂ r w)) =

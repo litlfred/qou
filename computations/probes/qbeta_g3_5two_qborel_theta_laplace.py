@@ -272,7 +272,10 @@ def main() -> int:
                      tolerance=0.5,
                      source="kernel/Pade spread < 5% relative; scheme "
                             "dependence reported as the band")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 5_2 q-Borel theta-Laplace integral at canonical proton anchor qou_substrate.constants.q_at(50)",
+    })
     return 0 if ok else 1
 
 

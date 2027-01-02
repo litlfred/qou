@@ -1,6 +1,8 @@
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.HahnSeries.Summable
 import QOU.Core.VanDerPutReversatAlgebra
+import Mathlib.Tactic.LinearCombination
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # QCalculus.VanDerPutReversatIrreducible — the modules `Res E(c z^{t/n})`: irreducible, `End = K`, cyclic

@@ -155,9 +155,12 @@
  },
  "q0Anchor": "independent",
  "q0AnchorReason": "reads no value of q0: exact symbolic Wigner 3j / Slater-Condon spin-orbit sign checks",
- "engine": "python",
- "computedAt": "2026-12-22T18:57:19.766263+00:00",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:23:25.477868+00:00",
  "scriptFile": "hund2_zeta_sign_probe.py",
- "scriptHash": "b244a01cf0fe",
- "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
+ "scriptHash": "9b07dae21311",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

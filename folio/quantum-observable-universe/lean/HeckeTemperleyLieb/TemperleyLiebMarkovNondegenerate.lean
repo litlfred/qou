@@ -56,6 +56,7 @@ section Generic
 
 variable {R : Type*} [CommRing R] {δ : R} {B : Type*} {Adj : B → B → Prop}
 
+set_option backward.isDefEq.respectTransparency false in
 theorem adjoin_e_eq_top : Algebra.adjoin R (Set.range (e R δ Adj)) = ⊤ := by
   have h := congrArg (Subalgebra.map (RingQuot.mkAlgHom R (Rel R δ Adj)))
     (FreeAlgebra.adjoin_range_ι R B)
@@ -551,7 +552,7 @@ zero divisor. -/
 theorem nondegenerate_succ_of_isUnit (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n)
     (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1))) (htop : qint δ (n + 3) ∈ nonZeroDivisors K) :
     Nondegenerate T (n + 1) := by
-  have hεu : IsUnit ε := isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])
+  have hεu : IsUnit ε := IsUnit.of_mul_eq_one (a := ε) δ (by rw [mul_comm, hε])
   set g := e K δ adjFin (Fin.last n)
   -- R1: the top generator kills the radical
   have R1 : ∀ x : TLFin K δ (n + 1), (∀ y, T.τ (n + 1) (x * y) = 0) → g * x = 0 := by

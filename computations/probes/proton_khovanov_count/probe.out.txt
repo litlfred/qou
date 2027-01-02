@@ -1,0 +1,32 @@
+components: V 1  V^3 3  tau connector 1
+reduced Jones of the Borromean rings, powers of q from -6 in p: [-1, 0, 3, 0, -2, 0, 4, 0, -2, 0, 3, 0, -1]
+thin homology: homological degree = (power of q)/2, ranks [1, 3, 2, 4, 2, 3, 1] total 16
+signs alternate with the homological degree: yes
+
+rule             G(V) = 1  G(V^3) = F_Bor
+R1 J/[2] S0          True     False
+R1 J/[2] Sn         False     False
+R1 J/[2] Sc          True     False
+R2 J S0             False     False
+R2 J Sn             False     False
+R2 J Sc             False     False
+R3 J/[2]^n S0       False     False
+R3 J/[2]^n Sn       False      True
+R3 J/[2]^n Sc       False      True
+R4 J/[2]^c S0        True     False
+R4 J/[2]^c Sn       False      True
+R4 J/[2]^c Sc        True      True
+
+R4 Sc on the tau connector (closure is a trefoil): series (2, [1, 0, 0, 0, 1, 0, -1, 0])  at q0 0.91236  times its volume over Vol(4_1), 1.47256: 1.3435 (16.82 measured)
+two-component check, word s0^2 s1: R4 Sc gives (2, [1, 0, 0, 0, 1, 0, 0, 0])
+
+whole number v, needed 1, 2:
+  torus bundle                               (1, 3)  fails
+  three-strand bundle                        (2, 6)  fails
+  torus bundle of the letter                 (1, 1)  fails
+  three-strand bundle of the letter          (2, 2)  fails
+  connector                                  (1, 0)  fails
+  K3 crossings of two different components   (0, 2)  fails
+  K7 rotations of the word                   (2, 2)  fails
+  dimension of the (2,1) block               (2, 2)  fails
+  ordered pairs per component, c - 1         (0, 2)  fails

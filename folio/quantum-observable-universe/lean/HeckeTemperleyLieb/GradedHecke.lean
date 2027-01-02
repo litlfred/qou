@@ -315,8 +315,9 @@ theorem atom_braid_exterior_every_item {R : Type u} [CommRing R] [Nontrivial R] 
       s.card ≤ 6 ∧ 2 ^ s.card < 2 ^ 10 := by
   refine ⟨fun x => ?_, fun {m} i hi => ?_, card_commuting_le, fun s hs => ?_⟩
   · have hc : ∀ a b : Algebra.adjoin R {x}, a * b = b * a := by
-      letI := Algebra.adjoinCommRingOfComm R (s := {x}) (by rintro a rfl b rfl; rfl)
-      exact mul_comm
+      haveI hcomm : IsMulCommutative (Algebra.adjoin R {x}) :=
+        Algebra.isMulCommutative_adjoin R (s := {x}) (by rintro a rfl b rfl -; rfl)
+      exact fun a b => hcomm.is_comm.comm a b
     exact ⟨hc, fun m hm h2 => ⟨fun e => h2 (Exterior.two_eq_zero_of_equiv hm hc e)⟩⟩
   · have hi' : ∀ a b, a < b → (i a : ℕ) + 2 ≤ i b := by
       have key : ∀ d : ℕ, ∀ a b : Fin m, (b : ℕ) = a + 1 + d → (i a : ℕ) + 2 ≤ i b := by

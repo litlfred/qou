@@ -87,7 +87,7 @@ The Crane–Yetter / Turaev–Viro sums are the topological point of item 1. An 
 
 * The plaquette weight (named premise 4 of `2026-12-25-confinement-inputs-after-19416.md`), here only required to be positive.
 * That physical colour carries the ℤ/3 grading. In the flavoured universe the colour weights now supply the centre (next section), but Λ³W ≅ 𝟙 is a clause of its definition. It is equivalent to the determinant being transparent, and the scalars of W alone do not force it (`ColourCondensationEquivalence`, PR 19837).
-* For quantum group weights at q ≠ 1 the observables do not commute, and `CentreModel` asks for a commutative algebra. The ℤ/3 state sum has no such restriction.
+* For quantum group weights at q ≠ 1 the observables do not commute, and `CentreModel` asks for a commutative algebra. A version without commutativity, for smaller couplings, is in `2026-12-27-confinement-noncommuting-observables.md`. The ℤ/3 state sum has no such restriction.
 
 ## The colour weights supply the centre
 

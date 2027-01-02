@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-main-commutative-diagram-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:main-commutative-diagram-interpretation",
+  "kind": "remark",
+  "title": "Reading the main commutative diagram edge-by-edge",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-main-commutative-diagram"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-main-commutative-diagram",
+  "tags": [
+    "commutative-diagram",
+    "interpretation"
+  ],
+  "text": "main-commutative-diagram-interpretation.md",
+  "provenance": "authored"
+}

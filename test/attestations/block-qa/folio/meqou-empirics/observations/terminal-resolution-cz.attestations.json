@@ -1,0 +1,991 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/terminal-resolution-cz",
+    "path": "folio/meqou-empirics/observations/terminal-resolution-cz"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "48db718f7999",
+          "ts": "14e5a8dc1bf8",
+          "lean": "3d3594252555"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "48db718f7999",
+          "ts": "14e5a8dc1bf8",
+          "lean": "3d3594252555"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "detangler-no-forward-ref": [
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "severity": "major",
+        "evidence": "Pre-existing on main (same fail in the committed sidecar): uses prop:local-aether-q, which sits later in the chapter. Not introduced here; reordering the chapter is out of scope.",
+        "notes": "Full read of the rewritten example (issue #8893)."
+      },
+      {
+        "field_hash": {
+          "md": "ab52627db4f5",
+          "ts": "641f4b6ca57c",
+          "lean": "79e6a0f2a384"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: uses[] now holds only meqou-standard-model:def:three-calibration-discipline (prop:local-aether-q removed), and all prose links point strictly upstream to meqou-foundations and meqou-standard-model."
+      },
+      {
+        "field_hash": {
+          "md": "2e03ebf2bc83",
+          "ts": "641f4b6ca57c",
+          "lean": "79e6a0f2a384",
+          "lean_statement": "2f2d1cbeb1b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold forward-reference check of folio/meqou-empirics/observations/terminal-resolution-cz.md: all cross-paper links point to upstream meqou-foundations / meqou-standard-model definitions and propositions; zero forward dependency violations.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "287996f4c2a8",
+          "ts": "641f4b6ca57c",
+          "lean": "79e6a0f2a384",
+          "lean_statement": "2f2d1cbeb1b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on terminal-resolution-cz.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (Cold forward-reference check of folio/meqou-empirics/observations/terminal-resolution-cz.md: all cross-paper links point to upstream meqou-foundations / meqou-standard-model defini)",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies fit-section-chapter. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-false-claim. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-vacuous. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-circular. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-overclaim. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:30:00.000Z",
+        "reviewed_sha": "df85ca0b9cd707f7e4e793afb1c901254ac9ccee",
+        "evidence": "Independent re-QA of #8897 at df85ca0b9c. States that neither row is a prediction; electron as Hopf closure of sigma0 sigma1 sigma0 in B3 per owner ruling."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-hidden-dof. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-non-sequitur. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-lean-narrative-divergence. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:30:00.000Z",
+        "reviewed_sha": "df85ca0b9cd707f7e4e793afb1c901254ac9ccee",
+        "evidence": "Independent re-QA of #8897 at df85ca0b9c. QOU.Examples.czTerminalResolution records q0 = 1.10998 and hbar = 0.09908 (|0.09908 - (1-1/1.10998)| = 2.9e-6 < 1e-5), matching the .md; the .ts no longer `interprets` prop:terminal-resolution and drops the stale prop:local-aether-q use (prior forward-ref minor resolved)."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-citation-misuse. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-definitional-ambiguity. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-empirical-fragility. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-physical-implausibility. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-reproducibility. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-referee-verdict. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:30:00.000Z",
+        "reviewed_sha": "df85ca0b9cd707f7e4e793afb1c901254ac9ccee",
+        "evidence": "Independent re-QA of #8897 at df85ca0b9c. hbar_q, then the two-row lepton table, then why neither row is a prediction and why nucleons are absent."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies milnor-brevity. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:07Z",
+        "reviewed_sha": "d33ec8a8bda78bab6c23f5a38df2890961ea72e9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "d10d1a27c214",
+          "ts": "14e5a8dc1bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:37:50.740Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "severity": "major",
+        "evidence": "Parenthetical 'not independent absolute-mass predictions' is the owner-mandated absolute-mass-excision disambiguation.",
+        "notes": "false-positive class: load-bearing disambiguation"
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "evidence": "Full read of the rewritten example (issue #8893). 'Neither row is a prediction' is the scope claim, with reasons (unit; CAL-2 by construction)."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-fixes-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:57:04.000Z",
+        "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
+        "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "d10d1a27c214",
+          "ts": "14e5a8dc1bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:37:50.777Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "severity": "major",
+        "evidence": "Full-text read in context; no such construction present."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "evidence": "Full read of the rewritten example (issue #8893). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-fixes-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:57:04.000Z",
+        "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
+        "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "d10d1a27c214",
+          "ts": "14e5a8dc1bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:37:50.819Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "severity": "minor",
+        "evidence": "Full-text read in context; no such construction present."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "evidence": "Full read of the rewritten example (issue #8893). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-fixes-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:57:04.000Z",
+        "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
+        "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "d10d1a27c214",
+          "ts": "14e5a8dc1bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:37:50.863Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "severity": "minor",
+        "evidence": "Full-text read in context; no such construction present."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "evidence": "Full read of the rewritten example (issue #8893). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-fixes-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:57:04.000Z",
+        "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
+        "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "d10d1a27c214",
+          "ts": "14e5a8dc1bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:37:50.927Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "severity": "major",
+        "evidence": "Full-text read in context; no such construction present."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "evidence": "Full read of the rewritten example (issue #8893). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-fixes-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:57:04.000Z",
+        "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
+        "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "d10d1a27c214",
+          "ts": "14e5a8dc1bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:37:50.990Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "severity": "major",
+        "evidence": "Full-text read in context; no such construction present."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "evidence": "Full read of the rewritten example (issue #8893). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-fixes-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:57:04.000Z",
+        "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
+        "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "d10d1a27c214",
+          "ts": "14e5a8dc1bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:37:51.051Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "severity": "major",
+        "evidence": "Full-text read in context; no such construction present."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "evidence": "Full read of the rewritten example (issue #8893). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-fixes-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:57:04.000Z",
+        "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
+        "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "d10d1a27c214",
+          "ts": "14e5a8dc1bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:37:51.112Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "severity": "minor",
+        "evidence": "Full-text read in context; no such construction present."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "evidence": "Full read of the rewritten example (issue #8893). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-fixes-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:57:04.000Z",
+        "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
+        "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "d10d1a27c214",
+          "ts": "14e5a8dc1bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:37:51.172Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "severity": "minor",
+        "evidence": "Full-text read in context; no such construction present."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "evidence": "Full read of the rewritten example (issue #8893). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-fixes-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:57:04.000Z",
+        "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
+        "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "d10d1a27c214",
+          "ts": "14e5a8dc1bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:37:51.240Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "severity": "minor",
+        "evidence": "Full-text read in context; no such construction present."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "a304f8428767",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-restate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:41:49.000Z",
+        "reviewed_sha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
+        "evidence": "Full read of the rewritten example (issue #8893). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "c9085f1099ce",
+          "ts": "f1795067b42f",
+          "lean": "4163ecabd450",
+          "lean_statement": "06ed0565a039"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-fixes-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:57:04.000Z",
+        "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
+        "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2e03ebf2bc83",
+          "ts": "641f4b6ca57c",
+          "lean": "79e6a0f2a384",
+          "lean_statement": "2f2d1cbeb1b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against terminal-resolution-cz.lean :: CZTerminalResolution & czTerminalResolution over R (1 < q_0): hbar_q = 1 - q_0^{-1} and C[z] archimedean quantum universe charged-lepton mass-ratio table at q_0.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "287996f4c2a8",
+          "ts": "641f4b6ca57c",
+          "lean": "79e6a0f2a384",
+          "lean_statement": "2f2d1cbeb1b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on terminal-resolution-cz.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (3-RT cold check against terminal-resolution-cz.lean :: CZTerminalResolution & czTerminalResolution over R (1 < q_0): hbar_q = 1 - q_0^{-1} and C[z] archimedean quantum universe cha)",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T17:32:28.073099+00:00",
-  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T05:32:59.969096+00:00",
+  "commitSha": "29137cd5fe4c7721e6505e9432be4c5f03dcd820",
   "assertions": [
     {
       "name": "wigner_su4_delta_lambda_misses_the3_differential",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1186,
+  "durationMs": 4,
   "computation": "probe-pauli-young-delta-lambda-the3-signtest",
   "scriptFile": "probe_pauli_young_delta_lambda_the3_signtest.py",
-  "scriptHash": "47d991f6339d",
-  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
+  "scriptHash": "fe4a59eff99c",
+  "scriptCommitSha": "29137cd5fe4c7721e6505e9432be4c5f03dcd820",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -26,13 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

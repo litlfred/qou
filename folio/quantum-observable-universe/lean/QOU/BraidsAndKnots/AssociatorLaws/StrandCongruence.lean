@@ -116,18 +116,20 @@ section Formal
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℚ C] [MonoidalCategory C]
 
 /-- A polynomial at elements of the ideal agrees with its constant term modulo the ideal. -/
-theorem eval_sub_mem (J : NilIdeal C) {X : C} {A B : End X} (hA : A ∈ J.J X X) (hB : B ∈ J.J X X)
-    (p : FreeAlgebra ℚ (Fin 2)) : eval A B p - eval (0 : End X) 0 p ∈ J.J X X := by
+theorem eval_sub_mem (J : NilIdeal C) {X : C} {A B : End X} (hA : A.asHom ∈ J.J X X)
+    (hB : B.asHom ∈ J.J X X) (p : FreeAlgebra ℚ (Fin 2)) :
+    (eval A B p - eval (0 : End X) 0 p).asHom ∈ J.J X X := by
   induction p using FreeAlgebra.induction with
-  | grade0 r => rw [AlgHom.commutes, AlgHom.commutes, sub_self]; exact zero_mem _
+  | grade0 r => rw [AlgHom.commutes, AlgHom.commutes, sub_self]; exact zero_mem (J.J X X)
   | grade1 i => fin_cases i <;> simpa [eval]
   | mul p q hp hq => rw [map_mul, map_mul]; exact J.comp_congr hq hp
-  | add p q hp hq => rw [map_add, map_add, add_sub_add_comm]; exact add_mem hp hq
+  | add p q hp hq => rw [map_add, map_add, add_sub_add_comm]; exact add_mem (S := AddSubgroup (X ⟶ X)) hp hq
 
 variable [MonoidalPreadditive C] [SymmetricCategory C] {N : ℕ} {E Φ : FreeAlgebra ℚ (Fin 2)}
   (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : AssocU4 N E Φ) (I : InfBraiding C) (J : NilIdeal C)
-  (hJ : ∀ X : C, WordsVanish (R := End X) N (J.J X X))
-  (ht : ∀ X Y : C, I.t X Y ∈ J.J (X ⊗ Y) (X ⊗ Y))
+  (hJ : ∀ X : C, WordsVanish (R := End X) N
+    ((J.J X X).comap (AddMonoidHom.mk' End.asHom fun _ _ => rfl)))
+  (ht : ∀ X Y : C, (I.t X Y).asHom ∈ J.J (X ⊗ Y) (X ⊗ Y))
 
 theorem formal_assoc_sub_mem (X Y Z : C) :
     ((AdmFamily.formal hE hΦ I J hJ ht).assoc X Y Z).hom - (α_ X Y Z).hom ∈ J.J _ _ := by
@@ -135,14 +137,14 @@ theorem formal_assoc_sub_mem (X Y Z : C) :
     (AdmFamily.t23_mem (AdmFamily.formal hE hΦ I J hJ ht) X Y Z) Φ
   rw [formal_commute hΦ (hJ _) (zero_mem _) (zero_mem _) (Commute.refl _)] at h
   have := J.comp_congr h (J.self_congr (α_ X Y Z).hom)
-  rwa [show (1 : End ((X ⊗ Y) ⊗ Z)) = 𝟙 _ from rfl, Category.id_comp] at this
+  rwa [show End.homEquiv.toFun (1 : End ((X ⊗ Y) ⊗ Z)) = 𝟙 _ from rfl, Category.id_comp] at this
 
 theorem formal_braid_sub_mem (X Y : C) :
     ((AdmFamily.formal hE hΦ I J hJ ht).braid X Y).hom - (β_ X Y).hom ∈ J.J _ _ := by
   have h := eval_sub_mem J (neg_mem (ht X Y)) (zero_mem _) E
   rw [eval_zero_zero, hE, map_one] at h
   have := J.comp_congr h (J.self_congr (β_ X Y).hom)
-  rwa [show (1 : End (X ⊗ Y)) = 𝟙 _ from rfl, Category.id_comp] at this
+  rwa [show End.homEquiv.toFun (1 : End (X ⊗ Y)) = 𝟙 _ from rfl, Category.id_comp] at this
 
 /-- **The crossings of a formal deformation agree with those of `C`** modulo the ideal. -/
 theorem formal_cross_sub_mem (X : C) (n : ℕ) (i : Fin n) :

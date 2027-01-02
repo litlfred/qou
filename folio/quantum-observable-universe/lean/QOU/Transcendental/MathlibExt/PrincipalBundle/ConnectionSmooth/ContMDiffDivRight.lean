@@ -39,7 +39,7 @@ theorem contMDiff_divRight :
       ⟨ζ.1 * ζ.1⁻¹, mfderiv I I (fun h : G => h * ζ.1⁻¹) ζ.1 ζ.2⟩ := fun ζ => by
     refine congrArg (TotalSpace.mk (ζ.1 * ζ.1⁻¹)) ?_
     refine (mfderiv_prod_eq_add_apply (f := fun p : G × G => p.1 * p.2) (p := (ζ.1, ζ.1⁻¹))
-      ((contMDiff_mul I n).mdifferentiableAt hn1)).trans ?_
+      ((contMDiff_mul I n).mdifferentiableAt (lt_of_lt_of_le zero_lt_one hn1).ne')).trans ?_
     exact (congrArg (_ + ·) (map_zero _)).trans (add_zero _)
   have c := (contMDiff_tangentMul (I := I) (G := G) hm).comp (contMDiff_id.prodMk z)
   exact (contMDiff_fibre c (b := 1) fun ζ => mul_inv_cancel ζ.1).congr fun ζ =>

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:33:04.489593+00:00",
-  "commitSha": "37ff4247b39c9ee1bae0eb7f762895039409b608",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T04:38:19.059690+00:00",
+  "commitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "assertions": [
     {
       "name": "mixed_only_cluster_count_halves_the_worst_error_at_A_le_4",
@@ -37,8 +37,8 @@
   "durationMs": 5,
   "computation": "mixed-cluster-count-probe",
   "scriptFile": "mixed_cluster_count_probe.py",
-  "scriptHash": "f4cd0a99bcec",
-  "scriptCommitSha": "7d0af73553aa5b427a2f4cbf3e425ca717631771",
+  "scriptHash": "1789a998bbcc",
+  "scriptCommitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,15 +46,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

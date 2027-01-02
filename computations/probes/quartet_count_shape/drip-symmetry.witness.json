@@ -1,4 +1,5 @@
 {
+ "scriptFile": "drip_symmetry_rows.py",
  "all": {
   "QL-L2": {
    "n": 2542,

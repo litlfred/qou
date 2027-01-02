@@ -42,7 +42,7 @@ lemma exists_isUnit_near_zero (hNR : NonResonant (Mc ρ κ c 0)) :
     neg_sub] at hx
   set x := cseries (Hc ρ κ c hNR) ((min (δ / 2) (1 / 2) : ℝ) : ℂ)
   have := (Units.oneSub (1 - x) hx).isUnit
-  rwa [Units.val_oneSub, sub_sub_cancel] at this
+  erw [Units.val_oneSub, sub_sub_cancel] at this; exact this
 
 end Analytic
 

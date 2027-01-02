@@ -293,9 +293,11 @@ theorem wenzlWeight_markov_corner (q : K) (hq : q ≠ 0)
             refine sub_ne_zero.mpr (pow_ne_pow_of_ne hQ0 hgen (by omega))
           · exact sub_ne_zero.mpr
               (pow_ne_pow_of_ne hQ0 hgen (betaR_succ_ne_of_corner hc hcr ha hac))
+        have hnf := seminormalParam_node_form q hq.isUnit ((q ^ 2) ^ betaR r ν a) ((q ^ 2) ^ betaR r ν c.1)
+          (pow_ne_zero _ hQ0).isUnit _ (zpow_node_dictionary hQ0.isUnit _ _) hden.isUnit
+        simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hnf
         rw [axialDistance_eq_tableauContent, axialDistance_corner_addable r ν hadd hc (by exact ha) hcr,
-          seminormalParam_node_form q hq ((q ^ 2) ^ betaR r ν a) ((q ^ 2) ^ betaR r ν c.1)
-            (pow_ne_zero _ hQ0) _ (zpow_node_dictionary hQ0 _ _) hden]
+          hnf]
         ring
       · rw [if_neg hadd, if_neg hadd, mul_zero]
     rw [Finset.sum_congr rfl hnode, ← Finset.mul_sum,

@@ -2,6 +2,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.FormCasimir
 import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleDeformation
 import QOU.BraidsAndKnots.AssociatorLaws.StrandOrthogonal
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Drinfeld's braids for `so(N)` and `sp(N)` satisfy the BMW relations
 
@@ -139,7 +142,8 @@ noncomputable def formPairing : ExactPairing (formObj H U) (formObj H U) where
       TensorProduct.rid_tmul, TensorProduct.lid_symm_apply]
     conv_rhs => rw [← H.dual_right x, Finset.smul_sum, TensorProduct.tmul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [TensorProduct.tmul_smul, map_smul, map_smul, TensorProduct.assoc_symm_tmul,
+    rw [TensorProduct.tmul_smul (R := k) (M := V) (N := V ⊗[k] V), map_smul, map_smul,
+      TensorProduct.assoc_symm_tmul,
       TensorProduct.map_tmul, TensorProduct.lift.tmul, LinearMap.id_apply, TensorProduct.tmul_smul,
       ← TensorProduct.smul_tmul, smul_eq_mul, mul_one]
   evaluation_coevaluation' := by
@@ -168,15 +172,14 @@ theorem formPairing_loop :
 theorem formCup_braiding :
     cup H U ≫ (β_ (formObj H U) (formObj H U)).hom = s • cup H U := by
   refine hom_ext (LinearMap.ext_ring ?_)
-  change (β_ (formObj H U) (formObj H U)).hom.f ((1 : k) • cupVector e f) =
-    s • ((1 : k) • cupVector e f)
+  change (β_ (formObj H U) (formObj H U)).hom.f ((1 : k) • cupVector (k := k) e f) =
+    s • ((1 : k) • cupVector (k := k) e f)
   rw [Plain.braiding_f]
   change TensorProduct.comm k V V _ = _
   rw [one_smul, cupVector, map_sum]
   exact H.sum_flip (TensorProduct.mk k V V)
 
-theorem infBraiding_form : (show formObj H U ⊗ formObj H U ⟶ formObj H U ⊗ formObj H U from
-    (infBraiding U).t (formObj H U) (formObj H U)) =
+theorem infBraiding_form : ((infBraiding U).t (formObj H U) (formObj H U)).asHom =
       (-(2 * c)) • ((β_ (formObj H U) (formObj H U)).hom - s • (cap H U ≫ cup H U)) := by
   refine hom_ext ((formRep_t H c).trans ?_)
   change _ = (-(2 * c)) • ((β_ (formObj H U) (formObj H U)).hom.f -

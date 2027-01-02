@@ -25,6 +25,7 @@
 -/
 import QOU.StandardModel.Photon
 import QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
+import Mathlib.Tactic.LinearCombination
 
 noncomputable section
 
@@ -301,11 +302,6 @@ theorem bar_borromean_ne [IsDomain R] (q : R) (hq : IsUnit q) (h2 : q ^ 2 ≠ 1)
   rcases mul_eq_zero.mp this with h | h
   · exact h2' (pow_eq_zero_iff (by norm_num) |>.mp h)
   · exact h4 h
-
-/-- The field form: `b V³ ≠ V³` whenever `q ≠ 0`, `q² ≠ 1` and `q⁴ ≠ -1`. -/
-theorem bar_borromean_ne_field {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h2 : q ^ 2 ≠ 1)
-    (h4 : q ^ 4 + 1 ≠ 0) : barBorromeanV3A q ≠ borromeanV3A q :=
-  bar_borromean_ne q hq.isUnit h2 h4
 
 end Concrete
 

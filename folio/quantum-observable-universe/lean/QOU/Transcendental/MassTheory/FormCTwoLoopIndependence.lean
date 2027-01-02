@@ -7,6 +7,7 @@ import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.FormCSecondRoot
 import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.FormCCoeffNoEvenExtension
 import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.FormCExcludesTwoModesAndFermi
 import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.EvenPartHasDerivAt
+import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.TwoLoopCoefficientFree
 
 /-!
 # The two-loop coefficient of `1/α`: what the other terms leave open
@@ -18,6 +19,9 @@ Write `T(q) = q[9][10] + 2/(3π)`, `H = [2]/(8π)`, `h = q − q⁻¹`, and cons
 * **Free coefficient.** For `q > 1` and every `c ≥ 0` there is one solution with `0 < α`, `T α ≤ 1`
   (`existsUnique_window`), and `α` determines `c` (`coeff_injective`). So the other terms do not
   decide the conjecture (`independent`).
+* **All of it in one statement.** `two_loop_coefficient_free` bundles `existsUnique_window`,
+  `coeff_injective`, `independent` and the ring statement
+  `QOU.Electromagnetism.ZeroModeReadingFree.twoLoop_coeff_existsUnique` (`prop:two-loop-coefficient-free`).
 * **The conjecture names one coupling** once `T α ≤ 1` is part of it (`FormCInWindow`,
   `formCInWindow_existsUnique`). With `α > 0` alone there is a second solution as soon as
   `π < 48 h` (`formC_second_root`).

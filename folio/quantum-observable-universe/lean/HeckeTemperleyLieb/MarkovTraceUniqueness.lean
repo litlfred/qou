@@ -1,3 +1,4 @@
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import HeckeTemperleyLieb.MarkovTraceRingLevel
 
 /-!
@@ -268,10 +269,10 @@ theorem markov_trace_ring_level_unique {q qi : K} (hqi : q * qi = 1) {dinv : K}
     (fun m x => (E m x x).2.2.2.1) n
   rw [h0, (E 0 1 1).1]
 
-/-- **Bundled** (`thm:markov-trace-ring-level-unique`): the decomposition, uniqueness for any `z`,
-and uniqueness of the ring-level Markov trace at `z = q³(1 + q²)⁻¹`. -/
-theorem markov_trace_ring_level_uniqueness {q qi : K} (hqi : q * qi = 1) {dinv : K}
-    (hdinv : (1 + q ^ 2) * dinv = 1) :
+/-- **Bundled** (`thm:markov-trace-ring-level-unique`): the decomposition and uniqueness for any `z`
+over any commutative ring with unit `q`, and (when `1 + q²` is a unit) uniqueness of the
+ring-level Markov trace at `z = q³(1 + q²)⁻¹`. -/
+theorem markov_trace_ring_level_uniqueness {q qi : K} (hqi : q * qi = 1) :
     (∀ n, S K q qi n = ⊤) ∧
       (∀ (z : K) (τ τ' : (n : ℕ) → Hecke K q qi n →ₗ[K] K),
         τ 0 1 = τ' 0 1 →
@@ -282,7 +283,8 @@ theorem markov_trace_ring_level_uniqueness {q qi : K} (hqi : q * qi = 1) {dinv :
         (∀ n (x : Hecke K q qi n), τ (n + 1) (ι K q qi n x * σl K q qi n) = z * τ n x) →
         (∀ n (x : Hecke K q qi n), τ' (n + 1) (ι K q qi n x * σl K q qi n) = z * τ' n x) →
         ∀ n, τ n = τ' n) ∧
-      (∀ τ : (n : ℕ) → Hecke K q qi n →ₗ[K] K,
+      (∀ {dinv : K} (hdinv : (1 + q ^ 2) * dinv = 1)
+        (τ : (n : ℕ) → Hecke K q qi n →ₗ[K] K),
         τ 0 1 = 1 →
         (∀ n (x y : Hecke K q qi n), τ n (x * y) = τ n (y * x)) →
         (∀ n (x : Hecke K q qi n), τ (n + 1) (ι K q qi n x) = τ n x) →
@@ -291,6 +293,7 @@ theorem markov_trace_ring_level_uniqueness {q qi : K} (hqi : q * qi = 1) {dinv :
         ∀ n, τ n = GeneralNOcneanuMarkovTraceTower.normalizedOcneanuTrace K hqi 2 dinv n) :=
   ⟨span_eq_top K q qi, fun z τ τ' h0 htr htr' hι hι' hM hM' =>
       markov_trace_unique K q qi z τ τ' h0 htr htr' hι hι' hM hM',
-    fun τ h0 htr hι hM n => markov_trace_ring_level_unique K hqi hdinv τ h0 htr hι hM n⟩
+    fun hdinv τ h0 htr hι hM n =>
+      markov_trace_ring_level_unique K hqi hdinv τ h0 htr hι hM n⟩
 
 end HeckeTemperleyLieb.MarkovTraceUniqueness

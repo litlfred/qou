@@ -84,7 +84,7 @@ theorem tower_ratio_lt_forty {q qi C U me m : K} (hqi : q * qi = 1) (h1 : 11 ≤
     (hmass : m = U * |∑ k ∈ range n, tau q (k + 1) * s (k + 1)|) :
     m < 40 * me := by
   have hq : 1 < q := by linarith
-  have hu : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hu : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hinv : Ring.inverse q = qi := by
     have h := Ring.inverse_mul_cancel q hu
     calc Ring.inverse q = Ring.inverse q * (q * qi) := by rw [hqi, mul_one]
@@ -110,7 +110,7 @@ theorem bare_tower_ratio_lt_forty {q qi C U me m : K} (hqi : q * qi = 1) (h1 : 1
     (hmass : m = U * |∑ k ∈ range n, tau q (k + 1) * s (k + 1)|) :
     m < 40 * me := by
   have hq : 1 < q := by linarith
-  have hu : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hu : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hinv : Ring.inverse q = qi := by
     have h := Ring.inverse_mul_cancel q hu
     calc Ring.inverse q = Ring.inverse q * (q * qi) := by rw [hqi, mul_one]

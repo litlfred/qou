@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hall-manzari-murgui2026",
+  "type": "article",
+  "title": "A Low Scale for Quark-Lepton Unification",
+  "author": [
+    {
+      "family": "Hall",
+      "given": "Lawrence J."
+    },
+    {
+      "family": "Manzari",
+      "given": "Claudio Andrea"
+    },
+    {
+      "family": "Murgui",
+      "given": "Clara"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2610.33152",
+  "URL": "https://arxiv.org/abs/2610.33152",
+  "note": "Checked against the arXiv API (arXiv:2610.33152, hep-ph) on 2027-01-01: title, authors and year. Full text not read."
+}

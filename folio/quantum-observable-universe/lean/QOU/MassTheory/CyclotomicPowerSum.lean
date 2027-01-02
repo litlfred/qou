@@ -40,13 +40,13 @@ theorem esymm_cons_succ (a : R) (s : Multiset R) (n : ℕ) :
 
 theorem esymm_one' (s : Multiset R) : s.esymm 1 = s.sum := by
   induction s using Multiset.induction_on with
-  | empty => simp [Multiset.esymm]
+  | empty => simp [Multiset.esymm, Multiset.powersetCard_zero_right 0]
   | cons a s ih => rw [esymm_cons_succ, ih, esymm_zero', Multiset.sum_cons]; ring
 
 theorem two_mul_esymm_two (s : Multiset R) :
     2 * s.esymm 2 = s.sum ^ 2 - (s.map (· ^ 2)).sum := by
   induction s using Multiset.induction_on with
-  | empty => simp [Multiset.esymm]
+  | empty => simp [Multiset.esymm, Multiset.powersetCard_zero_right 1]
   | cons a s ih =>
     rw [esymm_cons_succ, mul_add, ih, esymm_one', Multiset.sum_cons, Multiset.map_cons,
       Multiset.sum_cons]

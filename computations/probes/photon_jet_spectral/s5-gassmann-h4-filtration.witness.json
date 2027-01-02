@@ -18,5 +18,12 @@
   15,
   22,
   24
- ]
+ ],
+ "scriptFile": "s5_gassmann_and_h4_filtration.py",
+ "scriptHash": "98396c3236d1",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "python",
+ "computedAt": "2027-01-02T10:58:27.751178+00:00",
+ "durationMs": 0
 }

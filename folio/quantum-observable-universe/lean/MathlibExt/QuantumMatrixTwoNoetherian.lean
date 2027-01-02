@@ -451,7 +451,7 @@ def lead (i : Fin 4) (m : Fin 4 →₀ ℕ) : Rˣ :=
 theorem lex_lower (m : Fin 4 →₀ ℕ) :
     (MonomialOrder.lex).toSyn (m + single 1 1 + single 2 1 - single 3 1) <
       (MonomialOrder.lex).toSyn (m + single 0 1) := by
-  rw [MonomialOrder.lex_lt_iff, Finsupp.lex_lt_iff]
+  rw [MonomialOrder.lex_lt_iff, Finsupp.Lex.lt_iff]
   exact ⟨0, fun j hj => absurd hj (Fin.not_lt_zero j), by simp⟩
 
 theorem lower_ne (m : Fin 4 →₀ ℕ) :

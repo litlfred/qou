@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "carey-rennie-tong2008",
-  "type": "article",
+  "type": "article-journal",
   "title": "Spectral flow invariants and twisted cyclic theory from the Haar state on $SU_q(2)$",
   "author": [
     {
@@ -20,10 +20,17 @@
   "issued": {
     "date-parts": [
       [
-        2008
+        2009
       ]
     ]
   },
   "number": "arXiv:0802.0317v1",
-  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). arXiv:0802.0317v1 [math.OA], 4 Feb 2008, 25 pp. UNVERIFIED: journal venue. SU_q(2) admits only non-faithful traces; the Haar state is a KMS state and gives a twisted cyclic cocycle, with index theorems for spectral flow."
+  "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). arXiv:0802.0317v1 [math.OA], 4 Feb 2008, 25 pp. Published in J. Geom. Phys. 59(10), 1431-1452 (2009) (verified via Crossref). SU_q(2) admits only non-faithful traces; the Haar state is a KMS state and gives a twisted cyclic cocycle, with index theorems for spectral flow.",
+  "container-title": "Journal of Geometry and Physics",
+  "volume": "59",
+  "issue": "10",
+  "page": "1431-1452",
+  "publisher": "Elsevier",
+  "DOI": "10.1016/j.geomphys.2009.07.005",
+  "URL": "https://doi.org/10.1016/j.geomphys.2009.07.005"
 }

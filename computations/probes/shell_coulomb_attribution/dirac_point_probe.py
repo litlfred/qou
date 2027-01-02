@@ -16,7 +16,11 @@ from mpmath import mp  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 
+REGISTERED_INPUTS = "2c857ac5c129c43551ee61c9a21f0219ed653135"  # commit of the registered run
+
+
 def main():
+    P.pin_inputs(REGISTERED_INPUTS)
     rows = P.load_rows()
     heavy = [r for r in rows if r["A"] >= 16]
     res = [r["Bp"] - r["Ba"] for r in heavy]
@@ -56,6 +60,7 @@ if __name__ == "__main__":
                       "(Conditional on RadialSpinOrbitReductionHypothesis); nothing wired.")
     for k, v in o.items():
         w.add_data(k, v)
-    for k, v in o["predictions"].items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION.md addendum")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, o["predictions"], Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md addendum")
     w.save()

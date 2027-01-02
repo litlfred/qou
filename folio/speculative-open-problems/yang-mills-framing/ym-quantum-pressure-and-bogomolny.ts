@@ -17,11 +17,11 @@ export default remark({
   ],
   uses: [
     "prop:ym-two-strand-quantum-pressure-gap",
-    "quantum-observable-universe:prop:discrete-quantum-pressure",
-    "quantum-observable-universe:thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
-    "quantum-observable-universe:prop:crossing-energy-gap",
-    "quantum-observable-universe:prop:vacuum-state",
-    "quantum-observable-universe:thm:shaped-tetrahedra-qsc-and-nonabelian-stokes",
+    "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
+    "meqou-annexes:thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "meqou-foundations:prop:crossing-energy-gap",
+    "meqou-foundations:prop:vacuum-state",
+    "meqou-geometry-and-mass:thm:shaped-tetrahedra-qsc-and-nonabelian-stokes",
   ],
   tags: ["yang-mills", "quantum-pressure", "bogomolny", "non-abelian-stokes", "rung-3a"],
 });

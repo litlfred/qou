@@ -42,23 +42,21 @@ noncomputable def cup : MA (Fin n) k :=
   ∑ p : Fin n × Fin n, E p.1 p.2 • ofW [p.1, p.2]
 
 theorem rest_apply (m : Monomial (Fin n)) :
-    rest E a b (FreeMonoid.ofList m) =
+    (rest E a b).coeff (FreeMonoid.ofList m) =
       ∑ p ∈ (univ : Finset (Fin n × Fin n)).filter (· ≠ (a, b)),
         if [p.1, p.2] = m then E p.1 p.2 else 0 := by
   unfold rest
-  show (∑ p ∈ (univ : Finset (Fin n × Fin n)).filter (· ≠ (a, b)),
-      (E p.1 p.2 • ofW [p.1, p.2] : FreeMonoid (Fin n) →₀ k)) (FreeMonoid.ofList m) = _
-  rw [Finsupp.finset_sum_apply]
+  rw [MonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
   refine sum_congr rfl fun p _ => ?_
-  rw [Finsupp.smul_apply, ofW_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+  rw [MonoidAlgebra.coeff_smul_apply, ofW_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
 
 theorem rest_apply_eq_zero {m : Monomial (Fin n)} (hm : m.length ≠ 2) :
-    rest E a b (FreeMonoid.ofList m) = 0 := by
+    (rest E a b).coeff (FreeMonoid.ofList m) = 0 := by
   rw [rest_apply]
   refine sum_eq_zero fun p _ => if_neg fun h => hm (by rw [← h]; rfl)
 
 theorem rest_apply_pair (i j : Fin n) :
-    rest E a b (FreeMonoid.ofList [i, j]) = if (i, j) = (a, b) then 0 else E i j := by
+    (rest E a b).coeff (FreeMonoid.ofList [i, j]) = if (i, j) = (a, b) then 0 else E i j := by
   rw [rest_apply]
   have : ∀ p ∈ (univ : Finset (Fin n × Fin n)).filter (· ≠ (a, b)),
       (if [p.1, p.2] = [i, j] then E p.1 p.2 else 0) = if p = (i, j) then E i j else 0 := by
@@ -87,7 +85,7 @@ noncomputable def cupData
     rw [Finsupp.mem_support_iff] at hw
     rw [← FreeMonoid.ofList_toList w] at hw
     set m := FreeMonoid.toList w
-    have hw' : rest E a b (FreeMonoid.ofList m) ≠ 0 := by
+    have hw' : (rest E a b).coeff (FreeMonoid.ofList m) ≠ 0 := by
       intro h; apply hw; simp [h]
     by_cases hl : m.length = 2
     · match m, hl, hw' with
@@ -117,15 +115,15 @@ theorem homogeneous : Homogeneous (cupData ord E a b u hlead).sys := by
   refine ⟨2, fun m hm => ?_⟩
   by_contra hl
   apply hm
-  show (cupData ord E a b u hlead).relMA p.1.1 p.1.2 (FreeMonoid.ofList m) = 0
+  show ((cupData ord E a b u hlead).relMA p.1.1 p.1.2).coeff (FreeMonoid.ofList m) = 0
   obtain ⟨⟨x, y⟩, hp⟩ := p
   simp only [cupData, Set.mem_singleton_iff, Prod.mk.injEq] at hp
   obtain ⟨rfl, rfl⟩ := hp
-  show ((ofW [x, y] : FreeMonoid (Fin n) →₀ k) - -((↑u⁻¹ : k) • rest E x y))
+  show ((ofW [x, y] : MA (Fin n) k) - -((↑u⁻¹ : k) • rest E x y)).coeff
     (FreeMonoid.ofList m) = 0
-  rw [Finsupp.sub_apply, Finsupp.neg_apply, Finsupp.smul_apply]
-  rw [show (rest E x y : FreeMonoid (Fin n) →₀ k) (FreeMonoid.ofList m) = 0 from
-    rest_apply_eq_zero E x y hl, smul_zero, neg_zero, sub_zero, ofW_apply]
+  rw [MonoidAlgebra.coeff_sub, Finsupp.sub_apply, MonoidAlgebra.coeff_neg, Finsupp.neg_apply,
+    MonoidAlgebra.coeff_smul_apply]
+  rw [rest_apply_eq_zero E x y hl, smul_zero, neg_zero, sub_zero, ofW_apply]
   rw [if_neg]
   rintro rfl
   exact hl rfl

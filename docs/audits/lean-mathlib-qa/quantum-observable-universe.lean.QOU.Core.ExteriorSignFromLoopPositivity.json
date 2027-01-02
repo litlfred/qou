@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/ExteriorSignFromLoopPositivity.lean",
+  "verdicts": {
+    "ne_zero_of_unit": {
+      "hash": "745cce51bff4",
+      "reuse": {
+        "result": "yes",
+        "route": "left_ne_zero_of_mul_eq_one ha (Mathlib/RingTheory/Valuation/Basic.lean:212)",
+        "checked": "read",
+        "evidence": "Local `private theorem ne_zero_of_unit [Nontrivial R] (a ai : R) (ha : a * ai = 1) : a ≠ 0` is a direct instance of a Mathlib lemma at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

@@ -9,5 +9,5 @@ Pointwise identities for `y ≠ ±x`: the integrand with parallel transport is `
 (`parIntegrand_eq`), and the integrand with left translation minus `L(x') ⬝ y'` differs from it by the mixed second derivative of
 `(π - α)²/2`, `α` the distance (`leftIntegrand_eq`).
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
 -/

@@ -58,7 +58,7 @@ theorem length_add_le {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup 
     Module.length R N + Module.length R P ≤ Module.length R M := by
   rw [Module.length_eq_add_of_exact (LinearMap.ker g).subtype g (Submodule.subtype_injective _) hg
     (LinearMap.exact_subtype_ker_map g)]
-  exact add_le_add_right (Module.length_le_of_injective (f.codRestrict _ h) fun x y e => hf (congrArg Subtype.val e)) _
+  exact add_le_add_left (Module.length_le_of_injective (f.codRestrict _ fun x => LinearMap.mem_ker.2 (h x)) fun x y e => hf (congrArg Subtype.val e)) _
 
 end Length
 

@@ -203,7 +203,7 @@ TWO SMALLER CORRECTIONS TO THE RECORDED NEGATIVE
    holds for every lift.
 
 Bean qou-3kni; conjecture carrier
-folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.md.
+folio/meqou-standard-model/mass-archimedean-realisation/shared-denominator-cusp-holonomy.md.
 No fit, no calibration, no q_0 derivation: q_0 enters only as the already-pinned
 substrate value, and every conclusion here is a count or an exact identity.
 """

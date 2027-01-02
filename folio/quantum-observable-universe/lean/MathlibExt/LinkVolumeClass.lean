@@ -50,7 +50,7 @@ def mapPts {G G' : Type} [Group G] [Group G'] {Y : ConjSet G} {Y' : ConjSet G'} 
 theorem mapPts_smul {G G' : Type} [Group G] [Group G'] {Y : ConjSet G} {Y' : ConjSet G'}
     (φ : G →* G') (h : ∀ y ∈ Y.carrier, φ y ∈ Y'.carrier) (g : G) (y : Y.Pts) :
     mapPts φ h (g • y) = φ g • mapPts φ h y :=
-  Subtype.ext (by simp [mapPts, ConjSet.smul_val])
+  Subtype.ext (by rw [ConjSet.smul_val]; simp [mapPts, ConjSet.smul_val])
 
 theorem actW_val {G G' : Type} [Group G] [Group G'] {Y : ConjSet G} {Y' : ConjSet G'}
     (φ : G →* G') (h : ∀ y ∈ Y.carrier, φ y ∈ Y'.carrier) (w : Word) (c : ℕ → Y.Pts) :

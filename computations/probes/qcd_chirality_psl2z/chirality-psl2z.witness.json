@@ -431,5 +431,12 @@
     "s2": "s1^-1",
     "s1s2^-1": "s1s2^-1"
   },
-  "scriptHash": "5935943b48dc"
+  "scriptHash": "426fcb697ebe",
+  "scriptFile": "chirality_psl2z_probe.py",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "engine": "sympy",
+  "computedAt": "2027-01-02T10:58:54.820013+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }

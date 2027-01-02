@@ -877,7 +877,7 @@
       "action_taken": "NONE -- regenerating the table changes published numbers, which is outside this session's scope bar."
     },
     "references": {
-      "prop:ground-state-ordering": "content/quantum-observable-universe/mass-theory/ground-state-ordering.md",
+      "prop:ground-state-ordering": "content/meqou-standard-model/mass-theory/ground-state-ordering.md",
       "predecessor_audit": "docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md",
       "companion_audit": "docs/audits/2026-08-09-ordering-loose-ends-a3-helper-and-missing-he-rows.md"
     }

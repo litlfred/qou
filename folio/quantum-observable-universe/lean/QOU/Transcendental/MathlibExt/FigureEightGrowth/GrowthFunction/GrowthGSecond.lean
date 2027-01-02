@@ -41,7 +41,8 @@ theorem growthG_second : Tendsto (fun y => (growthG u y - growthG u (2 * Real.pi
         (y - y₀)) ?_ ?_ ?_ ?_ ?_ ?_
   · exact Eventually.of_forall fun y => (hasDerivAt_growthG hu y).sub_const _
   · refine Eventually.of_forall fun y => ?_
-    simpa using ((hasDerivAt_id y).sub_const y₀).pow 2
+    refine HasDerivAt.congr_deriv (f := fun y => (y - y₀) ^ 2) (((hasDerivAt_id y).sub_const y₀).pow 2) ?_
+    simp
   · filter_upwards [self_mem_nhdsWithin] with y hy
     exact mul_ne_zero two_ne_zero (sub_ne_zero.2 hy)
   · have : ContinuousAt (fun y => growthG u y - growthG u y₀) y₀ :=

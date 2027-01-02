@@ -1,0 +1,350 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T17:56:43.134890+00:00",
+  "commitSha": "8900181e3748fdc606707f18d989a579441f30dd",
+  "assertions": [
+    {
+      "name": "sympy_all_9_algebraic_theorem_families_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Exact SymPy symbolic expansion of all 9 Stage-T2 polynomial identity families"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "3.8356924535910481478e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "rel",
+      "source": "110-dps flint.arb vs 100-dps mpmath across all chart, soliton, Hirota, Bogoliubov, Kelvin & damping values"
+    },
+    {
+      "name": "flint_arb_ball_radius_tight",
+      "computed": "4.5756306797559911578e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-98",
+      "unit": "rel",
+      "source": "Certified 110-dps python-flint arb ball radius ceiling"
+    },
+    {
+      "name": "madelung_gp_gray_and_dark_soliton_cleared_residual_zero",
+      "computed": "3.5718355977571093194e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "cleared",
+      "source": "100-dps GP real & imaginary cleared residual across v/c_s in {0, 1/4, 1/2, 3/4}"
+    },
+    {
+      "name": "d4q31_bogoliubov_o4_directional_isotropy_exact",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "freq",
+      "source": "D4Q31 (3 S_1 + S_2) Bogoliubov frequency difference between orthogonal A_4* directions at |k| = 0.1"
+    },
+    {
+      "name": "d3q19_bogoliubov_o4_directional_isotropy_exact",
+      "computed": "4.4647944971963866493e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "freq",
+      "source": "D3Q19 (2 Z^3 + FCC) Bogoliubov frequency difference between (1,0,0) and (1,1,1)/sqrt(3) at |k| = 0.1"
+    },
+    {
+      "name": "chapman_enskog_stokes_q_factor_exact_2x_on_halving_k",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "rel",
+      "source": "Exact Q_ac(k/2) / Q_ac(k) = 2 scale-separation check on conformal D3Q19"
+    },
+    {
+      "name": "kelvin_fundamental_ring_mode_sub_acoustic",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Fundamental standing Kelvin wave p=1 on R = 20 xi_GP vortex ring lies strictly below acoustic phonon omega_ac = c_s k"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 217,
+  "computation": "aether-fluid-solitons-breathers-and-kelvin-modes",
+  "scriptFile": "aether_fluid_solitons_breathers_and_kelvin_modes_probe.py",
+  "scriptHash": "43a811f79392",
+  "scriptCommitSha": "8900181e3748fdc606707f18d989a579441f30dd",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/aether_fluid_solitons_breathers_and_kelvin_modes_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/aether_fluid_solitons_breathers_and_kelvin_modes_probe.py"
+  },
+  "description": "110-dps flint.arb + 100-dps mpmath + exact SymPy (85-dps output, 0 raw floats, 0 fitted parameters, selected=none, q0Anchor=proton, fake_retirements=0) certifying standing waves, Madelung-GP dark/gray solitons, focusing NLS bright solitons & Peregrine breathers, Hirota 2-soliton elastic phase shifts, exact O(k^4) isotropic D4Q31/D3Q19 Bogoliubov dispersion, q-independent healing-to-lattice ratios, quantized vortex Kelvin modes, and #21836 Chapman-Enskog viscous damping scale separation.",
+  "parameters": {
+    "flint_work_dps": 110,
+    "mpmath_work_dps": 100,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "protocol": {
+      "lean_bridge": "folio/quantum-observable-universe/lean/QOU/StandardModel/AetherFluidSolitonsBreathersAndKelvinModesBridge.lean",
+      "audit_doc": "docs/audits/2026-12-30-aether-fluid-solitons-breathers-and-kelvin-modes.md",
+      "anchor_pr": "#21836 (A4StarFluidIsotropyAndEnsembleNSViscosityBridge)",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "selected": "none"
+    },
+    "tier_classification": {
+      "policy": "Explicit separation of Tier-1 exact [CommRing R] algebraic identities vs Tier-2 continuum PDE limits & vortex core-cutoff models (zero fitted parameters, fake_retirements = 0).",
+      "tier1_exact_qou_commring_algebra": [
+        "KdV sech^2 traveling & standing soliton exact factorization & annihilation on S^2 + T^2 = 1",
+        "Madelung-GP gray/dark soliton real+imaginary balance & Bohm quantum-pressure cancellation",
+        "Focusing NLS bright soliton & rational Peregrine breather cleared Re/Im annihilation + 9x crest identity",
+        "Hirota bilinear operator D_x(D_t + D_x^3)(f.f) 1-soliton & 2-soliton elastic phase-shift identity (0 < A_12 < 1)",
+        "KdV cleared polynomial mass, momentum, and energy flux conservation laws",
+        "Exact O(k^4) rotational isotropy of D4Q31 (3 S_1 + S_2, c_s^2 = 1/6) & D3Q19 (2 Z^3 + FCC, c_s^2 = 1/3) lattice Bogoliubov dispersion",
+        "Focusing Benjamin-Feir peak growth square completion & exact q-independent healing-to-lattice ratios xi_GP/a_0 = sqrt(6) (D4Q31) and sqrt(3) (D3Q19)",
+        "Integer topological vortex circulation additivity/chirality reversal & closed-ring Kelvin quadratic harmonic scaling p_1^2 omega_2 = p_2^2 omega_1",
+        "Chapman-Enskog Stokes O(k^2) acoustic attenuation positivity & exact 4x damping reduction on wavenumber halving"
+      ],
+      "tier2_continuum_pde_and_effective_limits": [
+        "Continuum Gross-Pitaevskii / Madelung / focusing NLS / KdV PDEs as long-wavelength (k a_0 << 1) effective limits of the discrete A_4* / D3Q19 lattice",
+        "Local Induction Approximation (LIA) / logarithmic core cutoff L_core = ln(1 / (k a_core)) in Kelvin-wave dispersion on curved vortex filaments",
+        "Hydrodynamic Stokes attenuation coefficient D_ac = (4/3) nu_ens + zeta_kin in the small-Knudsen Chapman-Enskog regime",
+        "Scope boundary: global 3D Navier-Stokes smoothness (Clay Millennium problem) remains OPEN (fake_retirements = 0)"
+      ]
+    },
+    "sympy_exact_certification": {
+      "defects": {
+        "kdv_sech_sq_factorization_defect": 0,
+        "gp_gray_real_imag_factorization_defect": 0,
+        "madelung_dark_quantum_pressure_defect": 0,
+        "focusing_nls_bright_soliton_defect": 0,
+        "peregrine_breather_exact_defect": 0,
+        "hirota_one_soliton_defect": 0,
+        "hirota_two_soliton_phase_shift_defect": 0,
+        "kdv_conserved_mass_momentum_energy_defect": 0,
+        "bogoliubov_d4q31_d3q19_isotropy_defect": 0,
+        "focusing_modulational_peak_defect": 0
+      },
+      "all_zero": true,
+      "symbolic_identities_verified": 10
+    },
+    "dual_engine_results": {
+      "madelung_chart": {
+        "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "h0_q0_minus_inv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "hbar_q0_madelung_step": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+        "nu_q0_regularity_breakdown_nelson_D": "0.04954085802212925391958855875945303199262918669472290965444090713858846767188344061479",
+        "cs_D4Q31_inv_sqrt6": "0.4082482904638630163662140124509818986609912467761116880721154278751600629095525044233",
+        "cs_D3Q19_inv_sqrt3": "0.5773502691896257645091487805019574556476017512701268760186023264839776723029333456937",
+        "xi_GP_over_a0_D4Q31_q_independent": "2.449489742783178098197284074705891391965947480656670128432692567250960377457315026540",
+        "xi_GP_over_a0_D3Q19_q_independent": "1.732050807568877293527446341505872366942805253810380628055806979451933016908800037081",
+        "xi_GP_at_q0_D4Q31": "0.2426996471477666628859566417435571327695955432756730357946472337841613684429392210031",
+        "xi_GP_at_q0_D3Q19": "0.1716145662897681346807752893839932900785163213394988146376927707114796936939263774189",
+        "k_cross_times_a0_D4Q31": "0.8164965809277260327324280249019637973219824935522233761442308557503201258191050088466",
+        "k_cross_times_a0_D3Q19": "1.154700538379251529018297561003914911295203502540253752037204652967955344605866691387"
+      },
+      "gray_and_dark_solitons": [
+        {
+          "mach_v_over_cs": "0/1",
+          "beta_depth": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "core_density_min_rho0": "0",
+          "phase_jump_rad": "3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628",
+          "kappa_D4Q31_at_q0": "4.120319134173088399745750326183780699434463000531678023505597891734538362338451616343",
+          "gp_cleared_residual": "3.5718355977571093194e-102"
+        },
+        {
+          "mach_v_over_cs": "1/4",
+          "beta_depth": "0.9682458365518542212948163499455999027082304263228977066468934415283707729842447583798",
+          "core_density_min_rho0": "0.06250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "phase_jump_rad": "2.636232143305635931491328509292080939692781933181429433707097034826666285324166553805",
+          "kappa_D4Q31_at_q0": "3.989481846928033653588947837776839505749459814131882568408917774130218815855771221274",
+          "gp_cleared_residual": "1.7859177988785546597e-102"
+        },
+        {
+          "mach_v_over_cs": "1/2",
+          "beta_depth": "0.8660254037844386467637231707529361834714026269051903140279034897259665084544000185406",
+          "core_density_min_rho0": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "phase_jump_rad": "2.094395102393195492308428922186335256131446266250070547316629728205210937524139332419",
+          "kappa_D4Q31_at_q0": "3.568301041892997518989851511370217027329546908854006396999173499814167023739139941553",
+          "gp_cleared_residual": "8.9295889943927732986e-103"
+        },
+        {
+          "mach_v_over_cs": "3/4",
+          "beta_depth": "0.6614378277661476476254039384098151064275647957706125450920836148002672058075709069401",
+          "core_density_min_rho0": "0.5625000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "phase_jump_rad": "1.445468495626831222356754705282666724050436972848880535253508265167414763829260529930",
+          "kappa_D4Q31_at_q0": "2.725334937810741845119389230440912002443443715181060669957254447361761456382235405088",
+          "gp_cleared_residual": "0.0"
+        }
+      ],
+      "peregrine_and_benjamin_feir": {
+        "peregrine_crest_density_ratio": "9",
+        "peregrine_crest_amplitude_ratio": "3",
+        "peregrine_density_at_1over3_1over5": "3.223739842389177492499290214163488616569854436353312206014379877379700892411813905664",
+        "bf_peak_k_times_a0_D4Q31_inv_sqrt3": "0.5773502691896257645091487805019574556476017512701268760186023264839776723029333456937",
+        "bf_peak_growth_rate_D4Q31_at_q0": "1.682113242691707565183995059276230427285857728111317044133317550141559544495810439592"
+      },
+      "hirota_two_soliton_phase_shifts": [
+        {
+          "pair_k1_k2": "(2,1)",
+          "A12_interaction_factor": "0.1111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "elastic_phase_shift_ln_inv_A12": "2.197224577336219382790490473845051409294981115645498903469388667274988586437217933747"
+        },
+        {
+          "pair_k1_k2": "(3,1)",
+          "A12_interaction_factor": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "elastic_phase_shift_ln_inv_A12": "1.386294361119890618834464242916353136151000268720510508241360018986787243939389431212"
+        },
+        {
+          "pair_k1_k2": "(3,2)",
+          "A12_interaction_factor": "0.04000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "elastic_phase_shift_ln_inv_A12": "3.218875824868200749201518666452375279051202708537035443825295782948357975415315529260"
+        },
+        {
+          "pair_k1_k2": "(5,2)",
+          "A12_interaction_factor": "0.1836734693877551020408163265306122448979591836734693877551020408163265306122448979592",
+          "elastic_phase_shift_ln_inv_A12": "1.694595720774407227420215013041308049979188343518223473449391632600171139066920601828"
+        }
+      ],
+      "bogoliubov_isotropy": {
+        "k_norm_eval": "0.1",
+        "omega_D4Q31_dirA": "0.04082783482292470948014108977862432492033293750292026115537274354406284336234684122163",
+        "omega_D4Q31_dirB": "0.04082783482292470948014108977862432492033293750292026115537274354406284336234684122163",
+        "D4Q31_directional_diff": "0.0",
+        "omega_D3Q19_axis": "0.05773715236305554245530911060736132580770647209504208401636545375073517432388953379108",
+        "omega_D3Q19_body_diag": "0.05773715236305554245530911060736132580770647209504208401636545375073517432388953379108",
+        "D3Q19_directional_diff": "4.4647944971963866493e-103",
+        "cubic_Z3_O_k4_axis_over_body_diag_ratio": "3.0000000000000000000"
+      },
+      "vortex_kelvin_and_damping": {
+        "circulation_quantum_Gamma1_at_q0": "0.6225487824594249544769620298849685876180837369038750605133875272437020308829116255070",
+        "ring_radius_20_xi_D3Q19": "3.432291325795362693615505787679865801570326426789976292753855414229593873878527548377",
+        "kelvin_standing_ring_modes": [
+          {
+            "harmonic_p": "1",
+            "k_p_ring": "0.2913505600426474969394078854989220657589469905451815744857038974241003031879535879666",
+            "L_core_ln_R_over_p_xi": "2.995732273553990993435223576142540775676601622989028230154007910460966231647047195842",
+            "omega_kelvin_n1": "0.01259790232226026332222317397502313930463786902108551885724545385564211866797788575527",
+            "omega_acoustic_D3Q19": "0.1682113242691707565183995059276230427285857728111317044133317550141559544495810439592",
+            "ratio_kelvin_over_acoustic": "0.07489330683884977483588058940356351939191504057472570575385019776152415579117617989605"
+          },
+          {
+            "harmonic_p": "2",
+            "k_p_ring": "0.5827011200852949938788157709978441315178939810903631489714077948482006063759071759333",
+            "L_core_ln_R_over_p_xi": "2.302585092994045684017991454684364207601101488628772976033327900967572609677352480236",
+            "omega_kelvin_n1": "0.03873208877349801200543485372432260235646556663407489704358685458985612316427259889073",
+            "omega_acoustic_D3Q19": "0.3364226485383415130367990118552460854571715456222634088266635100283119088991620879184",
+            "ratio_kelvin_over_acoustic": "0.1151292546497022842008995727342182103800550744314386488016663950483786304838676240118"
+          },
+          {
+            "harmonic_p": "3",
+            "k_p_ring": "0.8740516801279424908182236564967661972768409716355447234571116922723009095638607638999",
+            "L_core_ln_R_over_p_xi": "1.897119984885881302039978339220015071029111065166278778419313576823471938428438228968",
+            "omega_kelvin_n1": "0.07180133961491174345870159190408279047772754116677594151212378955823259773690882671723",
+            "omega_acoustic_D3Q19": "0.5046339728075122695551985177828691281857573184333951132399952650424678633487431318775",
+            "ratio_kelvin_over_acoustic": "0.1422839988664410976529983754415011303271833298874709083814485182617603953821328671726"
+          },
+          {
+            "harmonic_p": "4",
+            "k_p_ring": "1.165402240170589987757631541995688263035787962180726297942815589696401212751814351867",
+            "L_core_ln_R_over_p_xi": "1.609437912434100374600759333226187639525601354268517721912647891474178987707657764630",
+            "omega_kelvin_n1": "0.1082902730318198828879080461942105899775186287352308746327675750285750866265346190416",
+            "omega_acoustic_D3Q19": "0.6728452970766830260735980237104921709143430912445268176533270200566238177983241758367",
+            "ratio_kelvin_over_acoustic": "0.1609437912434100374600759333226187639525601354268517721912647891474178987707657764630"
+          },
+          {
+            "harmonic_p": "5",
+            "k_p_ring": "1.456752800213237484697039427494610328794734952725907872428519487120501515939767939833",
+            "L_core_ln_R_over_p_xi": "1.386294361119890618834464242916353136151000268720510508241360018986787243939389431212",
+            "omega_kelvin_n1": "0.1457440064442880160432230271971244357760738681283397298174370104089043938454868016293",
+            "omega_acoustic_D3Q19": "0.8410566213458537825919975296381152136429288640556585220666587750707797722479052197959",
+            "ratio_kelvin_over_acoustic": "0.1732867951399863273543080303645441420188750335900638135301700023733484054924236789015"
+          }
+        ],
+        "nu_ens_regime2_D3Q19_tau1": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "nu_ens_regime2_D4Q31_tau1": "0.08333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "regime1b_lbl_h0_inv4": "523.4964403525020286418266267878920234319759562915634641725750669538892502142375908506",
+        "stokes_damping_scale_separation_D3Q19": [
+          {
+            "k_lattice": "1/10",
+            "omega_acoustic_D3Q19": "0.05773502691896257645091487805019574556476017512701268760186023264839776723029333456937",
+            "gamma_stokes_regime2": "0.001111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+            "quality_factor_Q_ac": "51.96152422706631880582339024517617100828415761431141884167420938355799050726400111243"
+          },
+          {
+            "k_lattice": "1/20",
+            "omega_acoustic_D3Q19": "0.02886751345948128822545743902509787278238008756350634380093011632419888361514666728469",
+            "gamma_stokes_regime2": "0.0002777777777777777777777777777777777777777777777777777777777777777777777777777777777778",
+            "quality_factor_Q_ac": "103.9230484541326376116467804903523420165683152286228376833484187671159810145280022249"
+          },
+          {
+            "k_lattice": "1/40",
+            "omega_acoustic_D3Q19": "0.01443375672974064411272871951254893639119004378175317190046505816209944180757333364234",
+            "gamma_stokes_regime2": "6.944444444444444444444444444444444444444444444444444444444444444444444444444444444444e-5",
+            "quality_factor_Q_ac": "207.8460969082652752232935609807046840331366304572456753666968375342319620290560044497"
+          },
+          {
+            "k_lattice": "1/100",
+            "omega_acoustic_D3Q19": "0.005773502691896257645091487805019574556476017512701268760186023264839776723029333456937",
+            "gamma_stokes_regime2": "1.111111111111111111111111111111111111111111111111111111111111111111111111111111111111e-5",
+            "quality_factor_Q_ac": "519.6152422706631880582339024517617100828415761431141884167420938355799050726400111243"
+          }
+        ],
+        "q_ac_halving_k_ratio_error": "0.0",
+        "kelvin_p1_sub_acoustic": "1"
+      },
+      "max_dual_rel_diff": "3.8356924535910481478e-100",
+      "max_arb_rel_rad": "4.5756306797559911578e-110",
+      "max_gp_pde_resid": "3.5718355977571093194e-102",
+      "d4_iso_diff_mp": "0.0",
+      "d3_iso_diff_mp": "4.4647944971963866493e-103",
+      "q_ac_ratio_err_mp": "0.0"
+    },
+    "comparison_boundary_literature": {
+      "Madelung_1927": "Madelung, Z. Phys. 40, 322 (1927): quantum hydrodynamic continuity + Euler with Bohm quantum pressure",
+      "Gross_Pitaevskii_1961": "Gross, Nuovo Cimento 20, 454 (1961); Pitaevskii, Sov. Phys. JETP 13, 451 (1961): condensate nonlinear Schrodinger / dark soliton & vortex healing length",
+      "Tsuzuki_1971": "Tsuzuki, J. Low Temp. Phys. 4, 441 (1971): exact gray/dark soliton solution of defocusing Gross-Pitaevskii equation",
+      "Hirota_1971": "Hirota, Phys. Rev. Lett. 27, 1192 (1971): exact N-soliton solution of KdV via bilinear operator D_x(D_t + D_x^3)(f.f) = 0",
+      "Peregrine_1983": "Peregrine, J. Austral. Math. Soc. B 25, 16 (1983): exact rational breather (3x amplitude, 9x intensity peak) of focusing NLS",
+      "Thomson_1880_Donnelly_1991": "Thomson (Lord Kelvin), Phil. Mag. 10, 155 (1880); Donnelly, Quantized Vortices in Helium II (Cambridge, 1991): Kelvin-wave dispersion on quantized vortex filaments",
+      "Bogoliubov_1947": "Bogoliubov, J. Phys. USSR 11, 23 (1947): phonon-to-particle quasiparticle dispersion omega^2 = c_s^2 k^2 + (hbar^2 / 4 m^2) k^4",
+      "PR_21836_Baseline": "QOU PR #21836 (A4StarFluidIsotropyAndEnsembleNSViscosityBridge): exact 4th-rank isotropy of D4Q31 (c_s^2 = 1/6) & D3Q19 (c_s^2 = 1/3), standing-wave kernel ker C_q, and 3-regime q -> 1^+ Chapman-Enskog viscosity"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -1,13 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T11:59:41.351527+00:00",
-  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
-  "durationMs": 6847,
+  "computedAt": "2027-01-02T14:57:44.265573+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
+  "durationMs": 6523,
   "computation": "qbeta-eta-square-functional-g-probe",
   "scriptFile": "qbeta_eta_square_functional_g_probe.py",
-  "scriptHash": "28c195e9fcd1",
-  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "scriptHash": "e768bc689e80",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -72,5 +72,8 @@
   "verdict": {
     "pure_G_of_eta_sq_refuted_scope_a": true,
     "two_rung_carrier_plus_G_eta_sq": false
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "orients dnet sign at canonical proton pin q_parameter.Q_MP for ORD-17 E = G(eta^2) functional check"
 }

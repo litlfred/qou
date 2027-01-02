@@ -121,8 +121,8 @@ theorem rho1_hecke (g : BraidGroup 2) :
 theorem T_eq_one {n : ℤ} (h : (T n : L) = 1) : n = 0 := by
   have h1 : (T n : L) = T 0 := by rw [h, T_zero]
   by_contra hn
-  have := congrArg (fun p : L => p n) h1
-  simp only [T, Finsupp.single_eq_same] at this
+  have := congrArg (fun p : L => p.coeff n) h1
+  simp only [T, AddMonoidAlgebra.coeff_single, Finsupp.single_eq_same] at this
   rw [Finsupp.single_apply, if_neg (fun h => hn h.symm)] at this
   exact one_ne_zero this
 
@@ -169,20 +169,10 @@ theorem ev_lift (w : GaussianInt) : ev (lift w) = w := by
 
 /-! ## Faithfulness -/
 
-/-- **`B₃ → H₃(q)ˣ` is injective at generic `q`.** -/
-theorem heckeBraidThree_injective : Function.Injective hecke := by
-  rw [injective_iff_map_eq_one]
-  intro g hg
-  -- The block `[3]`: `q^{e(g)} = 1`, so `e(g) = 0`.
-  have he : Multiplicative.toAdd (exponentSum 2 g) = 0 := by
-    have h1 := rho1_hecke g
-    rw [hg, map_one] at h1
-    have h2 := congrArg Units.val h1
-    simp only [Units.val_one, zpowersHom_apply] at h2
-    exact T_eq_one ((uq_zpow _).symm.trans h2.symm)
-  -- The block `[2, 1]`: `burauEnd q g = 1`, hence `burauEnd i g = 1`.
-  have hL : (burauEnd uq g : Module.End L (Fin 2 → L)) = 1 := by
-    rw [← rho2_hecke, hg, Units.val_one, map_one]
+/-- **The two blocks see every braid.** A braid of exponent sum `0` that acts trivially on the
+block `[2, 1]` at generic `q` is trivial. -/
+theorem eq_one_of_blocks {g : BraidGroup 2} (he : Multiplicative.toAdd (exponentSum 2 g) = 0)
+    (hL : (burauEnd uq g : Module.End L (Fin 2 → L)) = 1) : g = 1 := by
   have hI : burauEnd ui g = 1 := by
     apply Units.ext
     apply LinearMap.ext
@@ -201,6 +191,20 @@ theorem heckeBraidThree_injective : Function.Injective hecke := by
   rw [h12] at he
   have : k = 0 := by omega
   simp [this]
+
+/-- **`B₃ → H₃(q)ˣ` is injective at generic `q`.** -/
+theorem heckeBraidThree_injective : Function.Injective hecke := by
+  rw [injective_iff_map_eq_one]
+  intro g hg
+  refine eq_one_of_blocks ?_ ?_
+  · -- The block `[3]`: `q^{e(g)} = 1`, so `e(g) = 0`.
+    have h1 := rho1_hecke g
+    rw [hg, map_one] at h1
+    have h2 := congrArg Units.val h1
+    simp only [Units.val_one, zpowersHom_apply] at h2
+    exact T_eq_one ((uq_zpow _).symm.trans h2.symm)
+  · -- The block `[2, 1]`.
+    rw [← rho2_hecke, hg, Units.val_one, map_one]
 
 /-! ## The `[2, 1]` character of `β β*` for `β = σ₁σ₂⁻¹` (mirror reading)
 

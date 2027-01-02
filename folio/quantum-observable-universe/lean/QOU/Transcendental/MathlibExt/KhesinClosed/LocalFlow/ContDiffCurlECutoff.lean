@@ -35,8 +35,8 @@ lemma contDiff_curlE_cutoff {χ : V3 → ℝ} (hχ : ContDiff ℝ ∞ χ) {W : S
   have hpd : ∀ j k x, pd (fun x => χ x • a x) j k x = χ x * pd a j k x + D j x * a x k := by
     intro j k x
     by_cases hx : x ∈ W
-    · have h1 := (ha.contDiffAt (hW.mem_nhds hx)).differentiableAt le_rfl
-      have h2 := (hχ1.differentiable le_rfl) x
+    · have h1 := (ha.contDiffAt (hW.mem_nhds hx)).differentiableAt one_ne_zero
+      have h2 := (hχ1.differentiable one_ne_zero) x
       simp only [pd, fderiv_fun_smul h2 h1, D]
       simp
     · have hx' : x ∉ tsupport χ := fun h => hx (hs h)

@@ -3,6 +3,8 @@ import Leitner2005.Thesis.LazardTheorem
 import Leitner2005.Thesis.DistAffineTorsion
 import Leitner2005.Thesis.DistFiltration
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Integration of skewed Poisson structures, over commutative rings
 

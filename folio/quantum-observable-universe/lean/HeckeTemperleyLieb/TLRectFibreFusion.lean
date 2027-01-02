@@ -58,11 +58,11 @@ include hq hδ in
 /-- The fibre representation as a `K`-algebra map on the endomorphisms of `n` strands. -/
 noncomputable def rhoEnd (n : ℕ) :
     End (obj δ n) →ₐ[K] Module.End K ((Fin n → Fin 2) → K) where
-  toFun f := rhoM q f
+  toFun f := rhoM q f.asHom
   map_one' := rhoM_id q n
-  map_mul' f g := rhoM_comp hq hδ g f
+  map_mul' f g := rhoM_comp hq hδ g.asHom f.asHom
   map_zero' := rhoM_zero q
-  map_add' f g := rhoM_add q f g
+  map_add' f g := rhoM_add q f.asHom g.asHom
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one]
     show rhoM q (r • 𝟙 (obj δ n)) = r • 1
@@ -72,11 +72,11 @@ noncomputable def rhoEnd (n : ℕ) :
 noncomputable def rho2 : TL2 (R := K) δ →ₐ[K] Module.End K ((Fin 2 → Fin 2) → K) :=
   (rhoEnd hq hδ 2).comp (toEnd δ 1)
 
-theorem rho2_apply (t : TL2 (R := K) δ) : rho2 hq hδ t = rhoM q (toEnd δ 1 t) := rfl
+theorem rho2_apply (t : TL2 (R := K) δ) : rho2 hq hδ t = rhoM q (toEnd δ 1 t).asHom := rfl
 
 /-- **The fibre representation of `TL₂(δ)` is faithful**, over any commutative ring (M7 with M4c). -/
 theorem rho2_injective : Function.Injective (rho2 hq hδ) := fun _ _ h =>
-  toEnd_injective δ 1 (rhoM_injective_square hq 2 h)
+  toEnd_injective δ 1 (End.ext (rhoM_injective_square hq 2 h))
 
 variable {C : Type*} [Category C] [Preadditive C] [Linear K C] [MonoidalCategory C]
 variable {X : C} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶ X ⊗ X)
@@ -92,8 +92,8 @@ theorem cupCapAlg_bijective_of_fibre {p : Kˣ} (hp : (p : K) = Ring.inverse q)
   refine cupCapAlg_bijective_of_model ev coev hloop c hc F hF (rho2 hq hδ) (rho2_injective hq hδ)
     (fun f => ?_) hns
   obtain ⟨g, hg'⟩ := rhoM_full hq hδ hp 2 2 (F f) (hcomod f)
-  obtain ⟨t, rfl⟩ := (toEndEquiv δ 1).surjective g
-  exact ⟨t, hg'⟩
+  obtain ⟨t, ht⟩ := (toEndEquiv δ 1).surjective (End.of g)
+  exact ⟨t, (congrArg (fun e : End _ => rhoM q e.asHom) ht).trans hg'⟩
 
 include hq hδ in
 /-- **The fusion rule with semisimplicity from the transcription fibre:**
@@ -150,16 +150,16 @@ theorem cupCap_not_scalar (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C)) (c : K)
       _ = 0 := by rw [← e01, ← e10, zero_mul]
   -- close the loop on both sides
   have hl : (r * (δ * δ)) • 𝟙 (𝟙_ C) = (a * δ) • 𝟙 (𝟙_ C) := by
-    have h1 : coev ≫ (r • cupCap ev coev : X ⊗ X ⟶ X ⊗ X) ≫ ev =
+    have h1 : coev ≫ (r • (cupCap ev coev).asHom) ≫ ev =
         (r * (δ * δ)) • 𝟙 (𝟙_ C) := by
-      have : coev ≫ cupCap ev coev ≫ ev = (coev ≫ ev) ≫ (coev ≫ ev) := by
+      have : coev ≫ (cupCap ev coev).asHom ≫ ev = (coev ≫ ev) ≫ (coev ≫ ev) := by
         simp only [cupCap, Category.assoc]
       rw [Linear.smul_comp, Linear.comp_smul, this, hloop, Linear.smul_comp, Linear.comp_smul,
         Category.id_comp, smul_smul, smul_smul, mul_assoc]
     have h2 : coev ≫ (a • 𝟙 (X ⊗ X)) ≫ ev = (a * δ) • 𝟙 (𝟙_ C) := by
       rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, hloop, smul_smul]
     rw [← h1, ← h2]
-    congr 2
+    exact congrArg (fun f => coev ≫ f ≫ ev) (congrArg End.asHom (ha.trans (Algebra.algebraMap_eq_smul_one a)))
   have hz : r * (δ * δ) - a * δ = 0 := hunit _ (by rw [sub_smul, hl, sub_self])
   have hra : r = a * c := by linear_combination c * c * hz - (r * (c * δ + 1) - a * c) * hc
   rw [← hr]

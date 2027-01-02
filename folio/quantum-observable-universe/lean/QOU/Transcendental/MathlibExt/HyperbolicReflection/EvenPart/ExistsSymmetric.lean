@@ -76,6 +76,6 @@ theorem IsEvenPart.exists_symmetric {f : ℍ → ℝ} {l : ℝ} (hf : f ≠ 0) (
       exact and_iff_right k3
     · intro z; rw [one_smul]
     · intro u v hu hv z
-      rw [MulAction.mul_smul, hu, hv]
+      rw [mul_smul, hu, hv]
 
 end MathlibExt.UpperHalfPlaneWall

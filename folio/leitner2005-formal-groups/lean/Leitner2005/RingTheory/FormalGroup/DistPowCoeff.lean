@@ -110,12 +110,12 @@ theorem padicValNat_distPowCoeff {p : ℕ} [hp : Fact p.Prime] (r : ℕ) :
   have h1 : padicValNat p (distPowCoeff p r) + p * padicValNat p (a !) =
       padicValNat p ((p ^ (r + 1))!) := by
     rw [← distPowCoeff_mul_factorial_pow p r, padicValNat.mul hc0 (pow_ne_zero _ (factorial_ne_zero _)),
-      padicValNat.pow _ (factorial_ne_zero _)]
+      padicValNat.pow _ _]
   have h2 := sub_one_mul_padicValNat_factorial (p := p) (p ^ (r + 1))
   have h3 := sub_one_mul_padicValNat_factorial (p := p) a
   rw [digits_sum_prime_pow hp'] at h2
   rw [ha, digits_sum_prime_pow hp', ← ha] at h3
-  rw [pow_succ', ← ha] at h2 h1
+  rw [_root_.pow_succ', ← ha] at h2 h1
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel hp'.one_lt.le).symm⟩
   have hq : q ≠ 0 := by have := hp'.two_le; omega
   simp only [Nat.add_sub_cancel] at h2 h3

@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-jet-prolongation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jet-prolongation",
+  "kind": "proposition",
+  "title": "Jet Prolongation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-categorical-jet"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-jet-prolongation"
+  ],
+  "examples": [
+    "papers/meqou-foundations/blocks/ex-jet-prolongation-su2",
+    "papers/meqou-foundations/blocks/rem-prolongation-categorical",
+    "papers/meqou-foundations/blocks/ex-brane-tower-levels"
+  ],
+  "tags": [
+    "jet-bundle",
+    "frobenius-hopf",
+    "prolongation"
+  ],
+  "leanRef": "qou:MathlibExt.JetProlongation.jet_prolongation",
+  "text": "jet-prolongation.md",
+  "leanSource": "jet-prolongation.lean",
+  "provenance": "authored"
+}

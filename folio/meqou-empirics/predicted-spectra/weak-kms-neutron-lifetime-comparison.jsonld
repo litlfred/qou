@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-weak-kms-neutron-lifetime-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:weak-kms-neutron-lifetime-comparison",
+  "kind": "remark",
+  "title": "Evaluation of the axial coupling, Cabibbo weight and neutron lifetime at the proton-anchored parameter",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-weak-kms-passivity-and-neutron-lifetime",
+    "papers/meqou-standard-model/blocks/rem-calibration-inputs",
+    "papers/meqou-standard-model/blocks/def-Q-value-transition",
+    "papers/meqou-standard-model/blocks/def-beta-decay-skein"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-weak-kms-passivity-and-neutron-lifetime",
+  "cites": [
+    "references/behrens-buhring1982",
+    "references/czarnecki-marciano-sirlin2018"
+  ],
+  "text": "weak-kms-neutron-lifetime-comparison.md",
+  "provenance": "authored"
+}

@@ -86,7 +86,7 @@ theorem electric_spectrum_even_eq_odd (f : ℚ → ℚ) :
     ∑ S ∈ evenSubsets, f (stateCharge (qWeight5 (1 / 6)) S) =
       ∑ S ∈ oddSubsets, f (stateCharge (qWeight5 (1 / 6)) S) := by
   have h4 : qWeight5 (1 / 6 : ℚ) 4 = 0 := by
-    obtain ⟨-, -, -, -, q4⟩ := qWeight5_apply (1 / 6 : ℚ); rw [q4]; norm_num
+    obtain ⟨-, -, -, -, q4⟩ := qWeight5_apply (1 / 6 : ℚ); rw [q4, invOf_eq_inv]; norm_num
   have hinv : Function.Involutive (fun S : Finset (Fin 5) => symmDiff S {4}) :=
     fun S => symmDiff_symmDiff_cancel_right _ _
   refine Finset.sum_equiv (Function.Involutive.toPerm _ hinv) (fun S => ?_) (fun S _ => ?_)
@@ -150,7 +150,7 @@ theorem chirality_sign_is_hypercharge_sign :
       ¬ ∃ e : Finset (Fin 5) ≃ Finset (Fin 5), (∀ S, S ∈ evenSubsets ↔ e S ∈ oddSubsets) ∧
         ∀ S, stateCharge hyper (e S) = stateCharge hyper S) := by
   have h4 : qWeight5 (1 / 6 : ℚ) 4 = 0 := by
-    obtain ⟨-, -, -, -, q4⟩ := qWeight5_apply (1 / 6 : ℚ); rw [q4]; norm_num
+    obtain ⟨-, -, -, -, q4⟩ := qWeight5_apply (1 / 6 : ℚ); rw [q4, invOf_eq_inv]; norm_num
   refine ⟨fun α => ⟨stateCharge_neg_alpha α, even_neg_alpha_eq_odd α⟩, ⟨h4, fun S =>
     ⟨symmDiff_symmDiff_cancel_right _ _, toggle_even_iff_odd S, stateCharge_toggle _ 4 h4 S,
       fun i hi => ?_⟩⟩, hyper_eq, hypercharge_count_even, hypercharge_count_odd,

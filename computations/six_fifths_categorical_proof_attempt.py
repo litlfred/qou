@@ -27,6 +27,9 @@ Plus various combinations and substrate-q_0-weighted variants.
 
 Status: EXPLORATORY (categorical proof ATTEMPT, not proof).
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -57,7 +60,14 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 import json
 import subprocess
 import sys
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 from pathlib import Path
 from fractions import Fraction
 from itertools import combinations
@@ -110,7 +120,7 @@ S3_TRIVIAL_RATIO = Fraction(2, 5)
 
 # Empirical mass factors (from PR #1128)
 GAUGE_FACTOR_M_W = mpf("80.379") / mpf("0.5662")  # W normalization ≈ 142.0
-GAUGE_FACTOR_M_Z = mpf("91.1876") / mpf("0.6353")  # Z normalization ≈ 143.5
+GAUGE_FACTOR_M_Z = mpf(_NI.str("M_Z_GEV_PDG2024")) / mpf("0.6353")  # Z normalization ≈ 143.5
 SCALAR_FACTOR_H = mpf("125.10") / mpf("0.7320")    # H normalization ≈ 170.9
 
 

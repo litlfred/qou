@@ -27,7 +27,7 @@ theorem laplace_poly {w : ℂ} (hw : w ∈ L.D) (c : ℕ → ℂ) (M : ℕ) :
     have i1 : Integrable (fun s => L.K (L.ω s - w) * (c M * Complex.exp (L.ω s) ^ M)) μ := by
       simpa only [mul_left_comm] using (integrable_exp_pow hw M).const_mul (c M)
     simp only [sum_range_succ]
-    refine ⟨by simpa only [mul_add] using ih.1.add i1, ?_⟩
+    refine ⟨by simpa only [mul_add, Pi.add_def] using ih.1.add i1, ?_⟩
     rw [laplace_add_fun (fun v => ∑ m ∈ range M, c m * Complex.exp v ^ m)
         (fun v => c M * Complex.exp v ^ M) ih.1 i1, ih.2, laplace_const_mul, laplace_exp_pow hw,
             mul_assoc]

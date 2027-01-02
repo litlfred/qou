@@ -64,7 +64,7 @@ theorem crude_term {a : ℕ} (ha : a ≠ 0) {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 
         (∏ j ∈ Finset.range m, ‖q‖ ^ j) * ((∏ i ∈ Finset.range m, (1 - ρ ^ (i + 1)))⁻¹) ^ 3 := by
       rw [resCoef, norm_mul, norm_pow, norm_prod, ← Finset.prod_inv_distrib, ← Finset.prod_pow, ← Finset.prod_mul_distrib,
         ← Finset.card_range m, ← Finset.prod_const, Finset.card_range, ← Finset.prod_mul_distrib]
-      refine Finset.prod_le_prod (fun j _ => by positivity) fun j _ => ?_
+      refine Finset.prod_le_prod₀ (fun j _ => by positivity) fun j _ => ?_
       rw [norm_div, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul, mul_one, norm_pow, norm_pow, div_eq_mul_inv,
         ← mul_assoc, ← inv_pow]
       refine mul_le_mul ?_ (pow_le_pow_left₀ (by positivity) (inv_anti₀ (p j) (den j)) 3) (by positivity) (by positivity)

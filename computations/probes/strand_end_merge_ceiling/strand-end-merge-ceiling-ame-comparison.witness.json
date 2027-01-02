@@ -139,8 +139,11 @@
       "sd": "0.03461"
     }
   },
-  "engine": "python",
-  "computedAt": "2026-12-23T01:35:00.397291+00:00",
-  "scriptHash": "63262e548dc6",
-  "commitSha": "bb9defdae5aa1aa29144b49106494bb72d95b5fb"
+  "scriptHash": "c007e1bdfa5b",
+  "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+  "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T11:48:48.239871+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

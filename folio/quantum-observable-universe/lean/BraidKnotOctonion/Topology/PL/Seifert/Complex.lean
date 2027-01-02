@@ -237,7 +237,7 @@ noncomputable def surface {L : PolygonalLink ℝ (Fin 3 → ℝ)}
   fan v i j hi hj := by
     have e : ∀ {t} {v : {x // x ∈ Q.vts}}, (∃ k, Q.tri t k = v) ↔ ∃ k, Q.P t k = v.1 := fun {t v} =>
       exists_congr fun k => ⟨congrArg Subtype.val, fun h => Subtype.ext h⟩
-    refine Relation.ReflTransGen.mono (fun a b h => ?_) (hfan v.1 i j (e.1 hi) (e.1 hj))
+    refine Relation.ReflTransGen.mono (fun a b h => ?_) _ _ (hfan v.1 i j (e.1 hi) (e.1 hj))
     obtain ⟨w, h1, h2, ⟨k, rfl⟩, h4, h5⟩ := h
     exact ⟨Q.tri a k, fun h => h1 (congrArg Subtype.val h), e.2 h2, ⟨k, rfl⟩, e.2 h4, e.2 h5⟩
   boundary := by
@@ -296,6 +296,7 @@ variable {T : Type} [Fintype T] [DecidableEq T] (Q : Triangles T) {L : Polygonal
 lemma eul_surface : 2 * (Q.surface hfan hL).euler = eul Q.P univ := by
   rw [← SeifertSurface.eul_univ]
   convert (eul_comp (tri := (Q.surface hfan hL).tri) (f := Subtype.val) Subtype.val_injective univ).symm
+  all_goals first | rfl | (obtain rfl := eq_of_heq ‹_ ≍ _›; rfl) | (try simp)
 
 lemma connected_surface (h : Conn Q.P univ) : (Q.surface hfan hL).Connected := by
   obtain ⟨t₀, -⟩ := h.1
@@ -304,8 +305,7 @@ lemma connected_surface (h : Conn Q.P univ) : (Q.surface hfan hL).Connected := b
   have := h.2 hR.toFinset (subset_univ _) ⟨i, hR.mem_toFinset.2 .refl⟩ fun u hu v _ huv => by
     obtain ⟨k, l, e⟩ := huv
     exact hR.mem_toFinset.2 (Relation.ReflTransGen.tail (hR.mem_toFinset.1 hu) ⟨k, l + 1, Subtype.ext (Prod.ext_iff.1 e).1⟩)
-  have hj := mem_univ j
-  rw [← this] at hj
+  have hj : j ∈ hR.toFinset := by rw [this]; exact Finset.mem_univ _
   exact hR.mem_toFinset.1 hj
 
 end Triangles

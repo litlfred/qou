@@ -39,7 +39,7 @@ noncomputable def tensorRep (n : ℕ) : BraidGroup n →* (Qubits n →L[ℂ] Qu
     rintro _ (⟨i, j, h, rfl⟩ | ⟨i, h, rfl⟩)
     · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
       have hc : tl q i * tl q j = tl q j * tl q i :=
-        ContinuousLinearMap.ext fun v => LinearMap.congr_fun (Eq_comm (q := q) (Or.inl h)) v
+        ContinuousLinearMap.ext fun v => WithLp.ofLp_injective 2 (LinearMap.congr_fun (Eq_comm (q := q) (Or.inl h)) v.ofLp)
       have e : tensorGate hq i * tensorGate hq j = tensorGate hq j * tensorGate hq i := by
         refine Units.ext ?_
         show (q • 1 - tl q i) * (q • 1 - tl q j) = (q • 1 - tl q j) * (q • 1 - tl q i)

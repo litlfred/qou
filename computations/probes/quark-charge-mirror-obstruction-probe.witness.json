@@ -82,13 +82,13 @@
     "headline": "the mechanism predicts Q(neutron) = -Q(proton); neutron neutrality forces every quark charge to 0",
     "note": "Two independent failures, either alone sufficient: the ratio must be -1 and is asserted as -2; and Q lies in (1/2)Z so thirds are unreachable for every braid word. The Standard Model assignment needs |Q_u| = 2|Q_d|, an asymmetry between the two orientations that a pure mirror cannot supply."
   },
+  "scriptFile": "quark_charge_mirror_obstruction_probe.py",
   "scriptHash": "dbe6b3580aac",
-  "scriptCommitSha": "unknown",
-  "commitSha": "7ebc5799b3952910799c53a5ad407ecaef57a824",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "9729d00eb87b70ec31c53618c1a29ebe9a34da39",
   "engine": "python",
-  "computedAt": "2026-08-29T04:13:06.254860+00:00",
+  "computedAt": "2027-01-02T11:32:38.389312+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "quark_charge_mirror_obstruction_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

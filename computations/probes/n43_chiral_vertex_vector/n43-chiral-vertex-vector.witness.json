@@ -38,5 +38,13 @@
  },
  "all_hold": true,
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:10:40.959350+00:00",
+ "scriptFile": "n43_chiral_vertex_vector_probe.py",
+ "scriptHash": "69ba13330d4a",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

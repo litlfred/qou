@@ -51,9 +51,15 @@ L2 unchanged (2/7).  In-sandbox (integer + Fraction + mpmath; no numpy).
 """
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
+
+
+def _ifac(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -86,7 +92,7 @@ def hook_dim(l):
     for i, row in enumerate(l):
         for j in range(row):
             d *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(n) // d
+    return _ifac(n) // d
 
 
 def C2(l):
@@ -102,7 +108,7 @@ def log_covariance(kmax):
     with mp.workdps(max(60, mp.dps)):
         for k in range(3, kmax + 1):
             Ck2 = k * (k - 1) // 2
-            kf = mpf(math.factorial(k))
+            kf = mpf(_ifac(k))
             A = mpf(0)
             B = mpf(0)
             Ef = mpf(0)
@@ -170,16 +176,16 @@ def main() -> int:
     exc_rows, worst = excursion_search(NMAX_EXC)
     print(f"   60-dps positive-excursion search of H(β)=E_β[ω₃] on β∈(2,60]:")
     for (k, sup, atb) in exc_rows[:6]:
-        print(f"     k={k}: sup_{{β>2}} H = {float(sup):+.3e} at β={float(atb):.2f}")
+        print(f"     k={k}: sup_{{β>2}} H = {mp.nstr(sup, 4)} at β={mp.nstr(atb, 4)}")
     no_excursion = bool(worst < 0)
-    print(f"   global sup over k≤{NMAX_EXC}, β∈(2,60]: {float(worst):+.3e}  "
+    print(f"   global sup over k≤{NMAX_EXC}, β∈(2,60]: {mp.nstr(worst, 4)}  "
           f"→ {'NO positive excursion (conjecture holds)' if no_excursion else 'POSITIVE — FALSE'}")
 
     print(f"\nROUTE 1 (Stein / log-covariance):")
     lc_rows, all_B_neg, all_ratio_pos = log_covariance(NMAX_LOGCOV)
     for (k, A, B, Ef, ratio) in [lc_rows[0], lc_rows[3], lc_rows[7], lc_rows[-1]]:
-        print(f"     k={k:2d}: Cov(f,ω₃)={float(A):+.3e}  Cov(ln f,ω₃)={float(B):+.4f}  E[f]={float(Ef):.2f}  "
-              f"A/(E[f]B)={float(ratio):.4f}")
+        print(f"     k={k:2d}: Cov(f,ω₃)={mp.nstr(A, 4)}  Cov(ln f,ω₃)={mp.nstr(B, 6)}  E[f]={mp.nstr(Ef, 6)}  "
+              f"A/(E[f]B)={mp.nstr(ratio, 6)}")
     print(f"   Cov_Planch(ln f, ω₃) < 0 all k≤{NMAX_LOGCOV}: {all_B_neg}  "
           f"(= H'(2) < 0, the strict boundary slope)")
     print(f"   transfer factor A/(E[f]B) positive & bounded (≈0.55–0.88, NOT →1): {all_ratio_pos}")
@@ -230,7 +236,10 @@ def main() -> int:
             source=("β-ensemble reframing verified (no positive excursion of E_β[ω₃] on (2,60], 60-dps, "
                     "k≤16; H'(2)=Cov(ln f,ω₃)<0 all k≤19); Descartes route eliminated (sign changes grow). "
                     "Surviving attack: β=2 maximises E_β[C₂] on [2,∞). No fit; no c_k."))
-        out = w.save()
+        out = w.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "Pure symmetric-group beta-Plancherel covariance-kernel reframing and excursion search; reads no value of q0.",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

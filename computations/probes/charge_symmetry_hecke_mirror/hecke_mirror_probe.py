@@ -5,7 +5,7 @@ bound; it is checked over F_p at more distinct points than the degree allows a n
 vanish at, for two primes. Weight m = #down - #up.
 """
 import json, random, sys
-import numpy as np
+import numpy as np  # float64-ok: exact finite-field int64 matrix multiplication mod p
 
 PRIMES = [1048573, 1048571]
 NPTS = 60          # > 2*Lmax + 3 for word length <= 12 (degree span <= 2*12 per factor q^{+-1}) with margin
@@ -157,6 +157,8 @@ if __name__ == "__main__":
         "independent",
         reason="reads no value of q0: exact finite-field Hecke algebra mirror-trace verification",
     )
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(res, script_path=__file__, engine="python", q0_anchor="independent")
     with open(Path(__file__).resolve().parent / "hecke-mirror.witness.json", "w") as f:
         json.dump(res, f, indent=1)
     print(json.dumps(res, indent=1))

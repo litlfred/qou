@@ -218,7 +218,7 @@ theorem low_pr {N : ℕ} {p : K[X]} (hp : ∀ k, k + 2 = N → pr A hδ k p = 0)
   induction hg using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨k, hk, u, v, rfl⟩ := hx
-    have h0 : (aeval (ringE A hδ k) p : End (obj δ k)) = 0 := hp k hk
+    have h0 : (aeval (ringE A hδ k) p : End (obj δ k)).asHom = 0 := hp k hk
     rw [Category.assoc, aeval_natural, h0]
     exact (congrArg (u ≫ ·) Limits.zero_comp).trans Limits.comp_zero
   | zero => exact Limits.zero_comp
@@ -319,11 +319,11 @@ theorem habR_eq (n : ℕ) : n = 0 ∨ ∃ L : K[X], L.natDegree < n ∧ habR A n
             · rw [hL, degree_zero, WithBot.bot_add]; exact WithBot.bot_lt_coe _
             · rw [degree_eq_natDegree hL] at h1 ⊢
               have h3 : L.natDegree < n := by exact_mod_cast h1
-              refine (add_le_add_left degree_X_le _).trans_lt ?_
+              refine (add_le_add_right degree_X_le _).trans_lt ?_
               exact_mod_cast Nat.add_lt_add_right h3 1
           · refine (lt_of_le_of_lt ?_ h1).trans hn
             refine (degree_mul_le _ _).trans ?_
-            exact (add_le_add_left degree_C_le _).trans_eq (add_zero _)
+            exact (add_le_add_right degree_C_le _).trans_eq (add_zero _)
       · rw [habR, Finset.prod_range_succ]
         rw [show ∏ i ∈ Finset.range n, (X + C (aSum A (2 * i + 1))) = habR A n from rfl, h2]; ring
   obtain ⟨L, h1, h2⟩ := key n
@@ -416,7 +416,7 @@ theorem habiroProp71 : HabiroProp71 A hδ := by
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
     obtain rfl : k = m + m := by omega
     obtain ⟨c, hc⟩ := ann_dvd_habR A (Nat.lt_succ_self m)
-    show (aeval (ringE A hδ (m + m)) (habR A (m + 1)) : End (obj δ (m + m))) = 0
-    rw [hc, map_mul, aeval_ring_eq_zero, zero_mul]
+    show (aeval (ringE A hδ (m + m)) (habR A (m + 1)) : End (obj δ (m + m))).asHom = 0
+    rw [hc, map_mul, aeval_ring_eq_zero, zero_mul]; rfl
 
 end QOU.HeckeTemperleyLieb.TLRect

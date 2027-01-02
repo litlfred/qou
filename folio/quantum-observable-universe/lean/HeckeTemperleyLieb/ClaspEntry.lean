@@ -1,5 +1,7 @@
 import HeckeTemperleyLieb.TLRectFibreBraided
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The extreme entry of the double crossing of two cables
 

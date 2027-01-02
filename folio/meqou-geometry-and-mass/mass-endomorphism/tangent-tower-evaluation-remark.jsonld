@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-tangent-tower-evaluation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tangent-tower-evaluation",
+  "kind": "remark",
+  "title": "Two ways to split a volume into levels",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-tangent-tower-evaluation",
+    "papers/meqou-foundations/blocks/prop-twisted-cocycle-lift",
+    "papers/meqou-foundations/blocks/prop-tangent-torsor-lifting",
+    "papers/meqou-foundations/blocks/thm-qu-to-qou"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-tangent-tower-evaluation",
+  "cites": [
+    "references/thurston1978"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "figure-eight",
+    "dilogarithm",
+    "obstruction"
+  ],
+  "leanRef": "qou:QOU.MassTheory.WindingSectors.figureEight_windingSectors",
+  "text": "tangent-tower-evaluation-remark.md",
+  "provenance": "authored"
+}

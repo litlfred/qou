@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import BraidKnotOctonion.OS.Diagram.FromDiagrams
 import BraidKnotOctonion.OS.Diagram.Quadratic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # From diagrams to the presentation, for every `z`
 
@@ -26,7 +29,7 @@ variable {R : Type*} [CommRing R] (K : Type*) [CommRing K] [Algebra R K]
 /-- Extension of scalars commutes with an assignment. -/
 theorem scal_ext {A : Type*} {σ τ : Signature A} (φ : Assignment R σ τ) (ψ : Assignment K σ τ)
     (h : ∀ g, scal K (φ.im g) = ψ.im g) (f : PA R σ) : scal K (φ.ext f) = ψ.ext (scal K f) := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg => rw [map_add, map_add, hf, hg, map_add, map_add]
   | single m r =>

@@ -51,7 +51,7 @@ lemma eps_comul (w : U) : LinearMap.mul' R R (TensorProduct.map (eps b) (eps b) 
     simp only [TensorProduct.map_tmul, LinearMap.mul'_apply, eps_basis]
     split_ifs with h
     · subst h
-      rw [Finset.antidiagonal_zero, Finset.sum_singleton]; simp
+      rw [Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton]; simp
     · refine Finset.sum_eq_zero fun q hq => ?_
       rw [Finset.mem_antidiagonal] at hq
       by_cases h1 : q.1 = 0
@@ -88,8 +88,8 @@ lemma eps_mul_eq (A B : ι →₀ ℕ) :
     · rintro ⟨⟨a, a'⟩, ⟨c, c'⟩⟩ hx ⟨hx1, hx2⟩
       simp only [Finset.mem_product, Finset.mem_antidiagonal] at hx
       obtain ⟨ha, hc⟩ := hx
-      have hd1 : a.degree + a'.degree = A.degree := by rw [← ha, Finsupp.degree_add]
-      have hd2 : c.degree + c'.degree = B.degree := by rw [← hc, Finsupp.degree_add]
+      have hd1 : a.degree + a'.degree = A.degree := by rw [← ha, map_add]
+      have hd2 : c.degree + c'.degree = B.degree := by rw [← hc, map_add]
       have hne : ¬(a' = 0 ∧ c' = 0) := by
         rintro ⟨rfl, rfl⟩
         rw [add_zero] at ha hc; subst ha; subst hc; exact hx1 rfl
@@ -190,7 +190,7 @@ theorem comul_orderedMono (l : List ι) (hl : l.Nodup) (J : ι →₀ ℕ)
   | nil =>
     have hJ0 : J = 0 := by ext x; exact hJ x (List.not_mem_nil)
     subst hJ0
-    rw [Finset.antidiagonal_zero, Finset.sum_singleton]
+    rw [Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton]
     exact map_one Δ
   | cons j l ih =>
     have hjl : j ∉ l := (List.nodup_cons.1 hl).1
@@ -254,6 +254,7 @@ theorem exists_presBasis (hgs : IsGrobnerShirshovBasis X R P.ord P.sys) :
     Submodule.mapQ_apply, Submodule.mkQ_apply, Submodule.quotEquivOfEq_mk,
     LinearMap.quotKerEquivOfSurjective_apply_mk, AlgHom.toLinearMap_apply,
     LinearEquiv.coe_toLinearMap, freeAlgEquivMA_mk, toMA_single]
+  rfl
 
 end PresBasis
 

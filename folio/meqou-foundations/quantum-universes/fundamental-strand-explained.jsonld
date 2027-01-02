@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-fundamental-strand-explained",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fundamental-strand-explained",
+  "kind": "remark",
+  "title": "What the conditions on a fundamental strand say",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-snake-identity",
+    "papers/meqou-foundations/blocks/cor-vacuum-ring"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-fundamental-object",
+  "cites": [
+    "references/dubois-violette2007-multilinear"
+  ],
+  "tags": [
+    "fundamental-object",
+    "axioms",
+    "koszul"
+  ],
+  "text": "fundamental-strand-explained.md",
+  "provenance": "authored"
+}

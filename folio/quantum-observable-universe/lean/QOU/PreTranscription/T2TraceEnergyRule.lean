@@ -172,7 +172,7 @@ noncomputable def tUnit (R : Type u) [CommRing R] : (LaurentPolynomial R)ˣ wher
 /-- The algebra map `R[T, T⁻¹] → S` with `T ↦ a`. -/
 noncomputable def evalUnit {S : Type u} [CommRing S] [Algebra R S] (a : Sˣ) :
     LaurentPolynomial R →ₐ[R] S :=
-  AddMonoidAlgebra.lift R ℤ S ((Units.coeHom S).comp (zpowersHom Sˣ a))
+  AddMonoidAlgebra.lift R S ℤ ((Units.coeHom S).comp (zpowersHom Sˣ a))
 
 theorem evalUnit_single {S : Type u} [CommRing S] [Algebra R S] (a : Sˣ) (n : ℤ) (r : R) :
     evalUnit a (AddMonoidAlgebra.single n r : LaurentPolynomial R) = r • ((a ^ n : Sˣ) : S) := by
@@ -181,17 +181,18 @@ theorem evalUnit_single {S : Type u} [CommRing S] [Algebra R S] (a : Sˣ) (n : �
 theorem evalUnit_tUnit {S : Type u} [CommRing S] [Algebra R S] (a : Sˣ) :
     Units.map (evalUnit (R := R) a : LaurentPolynomial R →* S) (tUnit R) = a := by
   ext
-  have := evalUnit_single (R := R) a 1 1
-  simpa using this
+  exact (evalUnit_single (R := R) a 1 1).trans (by simp)
 
 /-- Under `T ↦ T²` the coefficient of `T^n` moves to `T^(2n)`. -/
 theorem coeff_double (p : LaurentPolynomial R) (n : ℤ) :
-    (evalUnit (tUnit R * tUnit R) p : LaurentPolynomial R) (2 * n) = p n := by
-  induction p using Finsupp.induction_linear with
-  | zero => exact congrFun (congrArg _ (map_zero (evalUnit (R := R) (tUnit R * tUnit R)))) _
+    (evalUnit (tUnit R * tUnit R) p : LaurentPolynomial R).coeff (2 * n) = p.coeff n := by
+  induction p using AddMonoidAlgebra.induction_linear with
+  | zero =>
+    exact congrArg (fun z : LaurentPolynomial R => z.coeff (2 * n))
+      (map_zero (evalUnit (R := R) (tUnit R * tUnit R)))
   | add f g hf hg =>
     have := map_add (evalUnit (R := R) (tUnit R * tUnit R)) f g
-    refine (congrArg (fun z : LaurentPolynomial R => z (2 * n)) this).trans ?_
+    refine (congrArg (fun z : LaurentPolynomial R => z.coeff (2 * n)) this).trans ?_
     exact congrArg₂ (· + ·) hf hg
   | single k r =>
     have h := evalUnit_single (R := R) (tUnit R * tUnit R) k r
@@ -204,7 +205,7 @@ theorem coeff_double (p : LaurentPolynomial R) (n : ℤ) :
       rw [h1, ← map_zpow, ← map_zpow, ← ofAdd_zsmul, smul_eq_mul, mul_comm]
       rfl
     rw [hT] at h
-    refine (congrArg (fun z : LaurentPolynomial R => z (2 * n)) h).trans ?_
+    refine (congrArg (fun z : LaurentPolynomial R => z.coeff (2 * n)) h).trans ?_
     change r • (Finsupp.single (2 * k) (1 : R)) (2 * n) = (Finsupp.single k r) n
     rw [Finsupp.single_apply, Finsupp.single_apply]
     by_cases hkn : k = n
@@ -214,14 +215,15 @@ theorem coeff_double (p : LaurentPolynomial R) (n : ℤ) :
 /-- A Laurent polynomial that doubles under `T ↦ T²` is zero. -/
 theorem double_eq_zero (p : LaurentPolynomial R)
     (h : evalUnit (tUnit R * tUnit R) p = p + p) : p = 0 := by
-  have hc : ∀ n : ℤ, p n = p (2 * n) + p (2 * n) := fun n => by
+  have hc : ∀ n : ℤ, p.coeff n = p.coeff (2 * n) + p.coeff (2 * n) := fun n => by
     rw [← coeff_double p n, h]; rfl
-  have h0 : p 0 = 0 := by have := hc 0; rw [mul_zero] at this; linear_combination -this
+  have h0 : p.coeff 0 = 0 := by have := hc 0; rw [mul_zero] at this; linear_combination -this
   by_contra hp
-  obtain ⟨n, hn, hmax⟩ := Finset.exists_max_image p.support Int.natAbs
-    (Finsupp.support_nonempty_iff.mpr hp)
+  obtain ⟨n, hn, hmax⟩ := Finset.exists_max_image p.coeff.support Int.natAbs
+    (Finsupp.support_nonempty_iff.mpr fun h0 =>
+      hp (LaurentPolynomial.ext fun n => DFunLike.congr_fun h0 n))
   have hn0 : n ≠ 0 := fun e => (Finsupp.mem_support_iff.mp hn) (e ▸ h0)
-  have h2 : (2 * n) ∈ p.support := by
+  have h2 : (2 * n) ∈ p.coeff.support := by
     rw [Finsupp.mem_support_iff]
     intro e
     exact (Finsupp.mem_support_iff.mp hn) (by rw [hc n, e, add_zero])

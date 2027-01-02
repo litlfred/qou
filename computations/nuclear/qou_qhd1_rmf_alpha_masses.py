@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: Shared zero-fit 110-dps QOU QHD-I RMF + deformed PN3 Strutinsky nuclear binding, bare nuclear mass M_nuc^QOU(Z,N), reduced mass mu_QOU, and derived Q_alpha^QOU evaluator for alpha-decay probes (drains F30 AME2020/CODATA mass inputs).
 """
+STATUS (owner card 2027-01-01 16:46:30Z, "Move them to comparisons"; follows the cards of
+15:48:48Z, "Keep, label as not derived", and 16:29:01Z, "Do both"):
+  Not derived from QOU. Comparison only. This module builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither, so every number that passes
+  through that table carries 2 selected parameters. Under the owner ruling of 2026-12-15
+  ("No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+  derivation unless QOU itself drives it") no derivation may cite this module or its
+  witness. Its users (bcs_alpha_preformation, alpha_spectrum_preformation and nuclear_wave12_alpha_decay_wkb_gamow) take reduced masses and the "QOU Q_alpha" arm from it. Any "zero fit" or "selected = none" wording below does not hold
+  for numbers that pass through that table. No value changed with this label.
+
 qou_qhd1_rmf_alpha_masses.py — Zero-fit QOU QHD-I RMF + closed-Td FCC + deformed
 PN3 Strutinsky nuclear mass and derived Q_alpha^QOU evaluator (110-dps working,
 zero float64, zero external AME2020/CODATA mass inputs).
@@ -169,6 +180,7 @@ def compute_qou_qhd1_alpha_masses(
 
         max_occ = max(max(z, n) for z, n in needed_zn)
         gamma_strut = six / five
+        # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
         db_sph, _ = _build_hermite4_strutinsky_95dps(
             c_so_qhd1, d_thomas, gamma_strut, max_m=max_occ
         )

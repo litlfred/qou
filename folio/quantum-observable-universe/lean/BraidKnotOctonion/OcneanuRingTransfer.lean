@@ -65,6 +65,10 @@ theorem isUnit_qV : IsUnit qV := isUnit_C.mpr isUnit_xU
 
 theorem genericUnits_qV : GenericUnits qV := genericUnits_C isUnit_xU genericUnits_xU
 
+-- Lean v4.35 port: without a named instance, `algebraMap V KV` leaves the `CommSemiring V`
+-- argument as a stuck metavariable.
+noncomputable instance : CommSemiring V := inferInstance
+
 /-- The fraction field of `V`. -/
 abbrev KV : Type := FractionRing V
 
@@ -156,12 +160,12 @@ noncomputable def ocneanuMarkovTraceOf (q qi : R) (hqi : q * qi = 1) (hg : Gener
     (z : R) : HeckeCoset.MarkovTraceFamily R q qi z where
   tr := wtraceWOf q qi hqi hg (ocneanuWeight q z)
   tr_one := wtraceWOf_one q qi hqi hg _
-    (sum_dim_ocneanuWeight_ring q (isUnit_of_mul_eq_one q qi hqi) hg z)
+    (sum_dim_ocneanuWeight_ring q (IsUnit.of_mul_eq_one (a := q) qi hqi) hg z)
   tr_cyclic := wtraceWOf_cyclic q qi hqi hg _
   tr_incl := wtraceWOf_incl q qi hqi hg _
-    (sum_addable_ocneanuWeight_ring q (isUnit_of_mul_eq_one q qi hqi) hg z)
+    (sum_addable_ocneanuWeight_ring q (IsUnit.of_mul_eq_one (a := q) qi hqi) hg z)
   tr_markov := wtraceWOf_markov q qi hqi hg _ _ fun ν _ hc =>
-    ocneanuWeight_markov_corner_ring q (isUnit_of_mul_eq_one q qi hqi) hg z ν hc
+    ocneanuWeight_markov_corner_ring q (IsUnit.of_mul_eq_one (a := q) qi hqi) hg z ν hc
 
 /-- **Uniqueness**: every Markov trace with parameter `z` is the Ocneanu-weighted sum of the
 characters of the seminormal representations. -/

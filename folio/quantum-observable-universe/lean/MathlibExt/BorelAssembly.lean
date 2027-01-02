@@ -29,7 +29,7 @@ theorem _root_.PowerSeries.IsFreeSeries.congr {p : ℕ → ℕ} {φ ψ : PowerSe
   fun n hn => by
     rw [← h n hn, coeff_mul, coeff_mul]
     refine sum_congr rfl fun a ha => ?_
-    rw [hφ a.1 ((antidiagonal.fst_le ha).trans hn)]
+    rw [hφ a.1 (((Nat.le_add_right _ _).trans_eq (mem_antidiagonal.mp ha)).trans hn)]
 
 /-- The ranks of the rational homology of `G` are those of the free graded-commutative algebra on
 its primitive classes, up to every degree up to which the homology is finite-dimensional. -/

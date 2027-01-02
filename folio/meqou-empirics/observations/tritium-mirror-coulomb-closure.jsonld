@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-tritium-mirror-coulomb-closure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tritium-mirror-coulomb-closure",
+  "kind": "proposition",
+  "title": "A strong bond that commutes with double isospin lowering closes the tritium mirror balance",
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-tritium-mirror-coulomb-closure"
+  ],
+  "tags": [
+    "beta-decay",
+    "tritium",
+    "mirror-nuclei"
+  ],
+  "leanRef": "qou:QOU.Nuclear.TritiumMirrorClosure.tritium_closure_of_lowering",
+  "text": "tritium-mirror-coulomb-closure.md",
+  "provenance": "authored"
+}

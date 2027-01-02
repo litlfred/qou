@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-tower",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ns-obstruction-tower",
+  "kind": "remark",
+  "title": "The NS obstruction tower on a collision curve",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-ns-regular-qou",
+    "papers/meqou-geometry-and-mass/blocks/prop-core-levi-form"
+  ],
+  "cites": [
+    "references/hartshorne-1977"
+  ],
+  "tags": [
+    "obstruction",
+    "yekutieli",
+    "cohomology",
+    "navier-stokes",
+    "boundary-observability",
+    "euler-class"
+  ],
+  "text": "ns-obstruction-tower.md",
+  "provenance": "authored"
+}

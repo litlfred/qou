@@ -67,7 +67,7 @@ theorem finrank_dvd_of_isotypic
     exact dvd_zero _
   obtain ⟨Q, hQ⟩ := exists_isCompl N
   haveI : Module.Finite k N :=
-    Module.Finite.of_surjective ((N.linearProjOfIsCompl Q hQ).restrictScalars k)
+    Module.Finite.of_surjective ((N.projectionOnto Q hQ).restrictScalars k)
       fun x => ⟨x, Submodule.linearProjOfIsCompl_apply_left hQ x⟩
   haveI : Module.Finite k (ι →₀ S) := Module.Finite.equiv e'
   rw [e'.finrank_eq]

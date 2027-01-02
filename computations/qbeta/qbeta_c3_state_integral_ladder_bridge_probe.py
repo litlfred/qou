@@ -122,7 +122,12 @@ def main() -> int:
     wb.add_assertion("S_equals_h_times_D_signflip_in_D",
                      computed=1.0 if (h_anchor_blind and D_sign_flips) else 0.0, expected=1.0, tolerance=0.5,
                      source="S=h*D(u): h anchor-blind, D=S/h sign-flips (muon>0>proton) => sign-flip is in the bar-even ladder D(u), consistent with the 1/u^3 extraction (#3636)")
-    wb.save()
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q_PROTON_STR  # noqa: E402
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0Values": {"proton": _Q_PROTON_STR, "muon": mp.nstr(q_muon_at(50), 50, strip_zeros=False)},
+        "q0AnchorReason": "Compares the state-integral ladder bridge side-by-side at both the proton and muon q0 pins.",
+    })
     print("\n  RESULT: S=h·D(u) bridges state-integral↔ladder; sign-flip in D(u) (1/u³); exact D(u)")
     print("          is the corpus even/odd-channel program; odd part = h·ℚ(√3), not ℚ(√−3).")
     return 0

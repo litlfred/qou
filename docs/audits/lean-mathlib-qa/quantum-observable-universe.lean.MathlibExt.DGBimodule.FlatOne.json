@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/MathlibExt/DGBimodule/FlatOne.lean",
+  "verdicts": {
+    "pow_eq_zero_of_le": {
+      "hash": "e39d22b70ab9",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `pow_eq_zero_of_le` (Mathlib/Algebra/GroupWithZero/Basic.lean:152); the statements differ: local `theorem pow_eq_zero_of_le {τ : F →ₗ[R] F} {x : F} {k l : ℕ} (h : k ≤ l) (hx : (τ ^ k) x = 0) : (τ ^ l) x = 0`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

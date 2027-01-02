@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # DeTurck–Gluck on `S³` and `H³`: the constant `N(R)` is nonnegative

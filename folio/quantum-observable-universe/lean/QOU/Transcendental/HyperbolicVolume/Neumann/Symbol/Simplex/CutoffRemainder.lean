@@ -32,7 +32,7 @@ theorem cutoff_remainder {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {U : Set (Fin 3
   let ρ := Real.smoothTransition
   have hm : ∀ n, MeasurableSet (corner ℝ n) := fun n => (isCompact_corner n).isClosed.measurableSet
   let σ : (Fin 3 → ℝ) → ℝ := fun q => ∑ j, q j
-  have hσc : ContDiff ℝ 1 σ := ContDiff.sum fun j _ => contDiff_apply ℝ ℝ j
+  have hσc : ContDiff ℝ 1 σ := ContDiff.sum fun j _ => contDiff_apply ℝ (fun _ : Fin 3 => ℝ) j
   have hpos : ∀ q ∈ corner ℝ 3, q ≠ 0 → 0 < σ q := fun q hq h0 =>
     lt_of_le_of_ne (Finset.sum_nonneg fun j _ => hq.1 j) fun e => h0 (funext fun j =>
       (Finset.sum_eq_zero_iff_of_nonneg fun j _ => hq.1 j).1 e.symm j (Finset.mem_univ j))
@@ -64,7 +64,7 @@ theorem cutoff_remainder {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {U : Set (Fin 3
     have a1 : HasFDerivAt σ (∑ j, ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) j) q :=
       HasFDerivAt.fun_sum fun j _ => hasFDerivAt_apply j q
     have a2 : HasDerivAt ρ (deriv ρ (σ q / ε - 1)) (σ q / ε - 1) :=
-      ((Real.smoothTransition.contDiff (n := 1)).differentiable le_rfl _).hasDerivAt
+      ((Real.smoothTransition.contDiff (n := 1)).differentiable (by simp) _).hasDerivAt
     have a3 := a2.comp_hasFDerivAt q ((a1.mul_const (ε)⁻¹).sub_const 1)
     have a4 : fderiv ℝ (χ) q = _ := a3.fderiv
     rw [a4]
@@ -86,8 +86,8 @@ theorem cutoff_remainder {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {U : Set (Fin 3
     simp only [div, Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     have a1 : HasFDerivAt (fun q => (χ q : ℂ)) (Complex.ofRealCLM.comp (fderiv ℝ (χ) q)) q :=
-      Complex.ofRealCLM.hasFDerivAt.comp q (((hχ).differentiable le_rfl) q).hasFDerivAt
-    have a2 := (((hW i).contDiffAt (hU.mem_nhds (hS hq))).differentiableAt le_rfl).hasFDerivAt
+      Complex.ofRealCLM.hasFDerivAt.comp q (((hχ).differentiable one_ne_zero) q).hasFDerivAt
+    have a2 := (((hW i).contDiffAt (hU.mem_nhds (hS hq))).differentiableAt one_ne_zero).hasFDerivAt
     have a3 : fderiv ℝ (fun q => Wn q i) q = _ := (a1.mul a2).fderiv
     rw [a3]
     simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, Complex.ofRealCLM_apply, hdχ,

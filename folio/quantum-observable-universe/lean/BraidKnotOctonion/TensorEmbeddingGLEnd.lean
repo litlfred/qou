@@ -286,7 +286,7 @@ theorem toMatrix'_braidAtE {i j : Fin n} (hij : i ≠ j) :
     LinearMap.toMatrix' (braidAtE (d := d) q qi i j) = TensorEmbedGL.braidAt q qi i j := by
   ext a b
   rw [LinearMap.toMatrix'_apply,
-    show (fun x => if x = b then (1 : R) else 0) = δ b from by
+    show (Pi.single b (1 : R)) = δ b from by
       funext x; simp [δ, Pi.single_apply],
     braidAtE_δ, TensorEmbedGL.braidAt, TensorEmbedGL.embedPair_apply,
     TensorEmbedGL.rCheckN_apply]
@@ -294,8 +294,8 @@ theorem toMatrix'_braidAtE {i j : Fin n} (hij : i ≠ j) :
   have hid := eq_iff_agree i j a b
   unfold rVal
   by_cases hag : ∀ k, k ≠ i → k ≠ j → a k = b k
-  · simp only [hag, true_and] at hsw hid
-    simp only [hag, if_true]
+  · (try simp only [hag, true_and] at hsw hid)
+    (try simp only [hag, if_true])
     split_ifs <;> simp_all [δ, Pi.single_apply, Prod.ext_iff] <;> omega
   · simp only [hag, false_and, iff_false] at hsw hid
     simp only [hag, if_false]

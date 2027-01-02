@@ -406,7 +406,7 @@ def w₂ : List (Fin 4) := [1, 2, 2, 1, 0, 3, 3, 0]
 
 theorem τE_sq : τE * τE = -holE (wordG w₂) := by
   apply Subtype.ext
-  rw [Submonoid.coe_mul, unitary.coe_neg, holE_wordG]
+  rw [Submonoid.coe_mul, Unitary.coe_neg, holE_wordG]
   decide +kernel
 
 theorem w₂_mem : holE (wordG w₂) ∈ Γ₀ := mem_Γ₀_of_word _ (by decide +kernel)
@@ -502,7 +502,7 @@ theorem τE_not_mem : τE ∉ Γ₁ ∧ -τE ∉ Γ₁ := by
     exact τE_not_L4c.1 this
   · rintro ⟨g, hg⟩
     have := holE_mem_L4c g
-    rw [hg, unitary.coe_neg] at this
+    rw [hg, Unitary.coe_neg] at this
     exact τE_not_L4c.2 this
 
 /-! ## The sign twist: the congruence subgroup `Γ₁(π)` -/
@@ -530,7 +530,7 @@ def Γ₁π : Subgroup SQ where
 theorem neg_one_not_mem_Γ₁π : (-1 : SQ) ∉ Γ₁π := by
   rintro ⟨-, h⟩
   revert h
-  rw [unitary.coe_neg, OneMemClass.coe_one]
+  rw [Unitary.coe_neg, OneMemClass.coe_one]
   decide
 
 /-! ## The sign twist and its index-two extension
@@ -561,7 +561,7 @@ def ΓV : Subgroup SQ :=
   SignTwistCosets.V (-1) neg_one_comm neg_one_sq Γ₀ τE Γ₁π (fun _ h => conj_mem_Γ₀ h) τE_sq_mem
 
 theorem negτE_mem_Γ₁π : -τE ∈ Γ₁π := by
-  refine ⟨?_, ?_⟩ <;> rw [unitary.coe_neg] <;> decide
+  refine ⟨?_, ?_⟩ <;> rw [Unitary.coe_neg] <;> decide
 
 theorem negτE_mem : -τE ∈ ΓV := by
   refine ⟨negτE_mem_Γ₁π, Or.inr ?_⟩
@@ -600,12 +600,14 @@ theorem Γ₀_split (g : SQ) (h : g ∈ Γ₀) : g ∈ Γ₁π ∨ -1 * g ∈ Γ
   rcases hu with hu | hu
   · exact Or.inl ⟨hb, hu⟩
   · refine Or.inr ⟨?_, ?_⟩
-    · rw [neg_one_mul, unitary.coe_neg, QuaternionAlgebra.imJ_neg, map_neg, hb, neg_zero]
-    · rw [neg_one_mul, unitary.coe_neg, QuaternionAlgebra.re_neg, QuaternionAlgebra.imI_neg,
+    · rw [neg_one_mul, Unitary.coe_neg, QuaternionAlgebra.imJ_neg, map_neg, hb, neg_zero]
+    · rw [neg_one_mul, Unitary.coe_neg, QuaternionAlgebra.re_neg, QuaternionAlgebra.imI_neg,
         ← neg_add, map_neg, hu, neg_neg]
 
 theorem Γ₀_pm' (g : SQ) (h : g ∈ Γ₀) : g ∈ Γ₀' ∨ -g ∈ Γ₀' := by
-  simpa [neg_one_mul] using SignTwistCosets.pm_twist Γ₀_split h
+  rcases SignTwistCosets.pm_twist Γ₀_split h with h' | h'
+  · exact Or.inl h'
+  · right; rw [← neg_one_mul]; exact h'
 
 theorem neg_one_not_mem_Γ₀' : (-1 : SQ) ∉ Γ₀' :=
   SignTwistCosets.z_not_mem_twist neg_one_not_mem_Γ₁π
@@ -664,7 +666,7 @@ theorem rileyEntry_one (i j : Fin 2) : rileyEntry ι 1 i j = if i = j then 1 els
 theorem rileyEntry_neg_one (i j : Fin 2) :
     rileyEntry ι (-1) i j = -(if i = j then 1 else 0) := by
   fin_cases i <;> fin_cases j <;>
-    simp [rileyEntry, rileyCoord, unitary.coe_neg, OneMemClass.coe_one]
+    simp [rileyEntry, rileyCoord, Unitary.coe_neg, OneMemClass.coe_one]
 
 /-- The entries determine the element, when `ι` is injective. -/
 theorem rileyEntry_injective (hι : Function.Injective ι) {a b : SQ}

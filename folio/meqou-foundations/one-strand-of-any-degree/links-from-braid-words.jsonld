@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-links-from-braid-words",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:links-from-braid-words",
+  "kind": "theorem",
+  "title": "The Bloch classes of three links come out of their braid words",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/thm-whitehead-link-bloch-class"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-links-from-braid-words"
+  ],
+  "tags": [
+    "bloch-group",
+    "figure-eight",
+    "five-two",
+    "whitehead-link",
+    "braid-word"
+  ],
+  "leanRef": "qou:QOU.Archimedean.DiagramBlochClass.links_from_braid_words",
+  "text": "links-from-braid-words.md",
+  "provenance": "authored"
+}

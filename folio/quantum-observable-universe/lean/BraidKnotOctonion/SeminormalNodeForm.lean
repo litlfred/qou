@@ -25,14 +25,14 @@ content `β_b − r`, and their difference is `β_a − β_b + 1`.
 
 ## Base ring (§7c)
 
-Generic `[Field K]`.  Nothing archimedean: the proof is a short rewrite.
+Generic `[CommRing K]` with explicit `IsUnit` hypotheses.  Nothing archimedean: the proof is a short rewrite.
 
 LaTeX label: `lem:seminormal-node-form`
 -/
 
 namespace QOU.SchurWeyl
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 open Seminormal
 
@@ -40,32 +40,49 @@ open Seminormal
 
 With `x_a`, `x_b` the nodes and `d` the axial distance, `Q^d·x_b = Q·x_a` turns
 
-`a(d) = (q − q⁻¹)/(1 − q^{−2d})`  into  `(q − q⁻¹)·Q·x_a/(Q·x_a − x_b)`,
+`a(d) = (q − q⁻¹) · (1 − q^{−2d})⁻¹`  into  `(q − q⁻¹) · (Q·x_a) · (Q·x_a − x_b)⁻¹`,
 
 which is exactly the weight in `LagrangeCoeffSum.sum_prod_qratio_weighted`. -/
-theorem seminormalParam_node_form (q : K) (hq : q ≠ 0) (xa xb : K) (hxb : xb ≠ 0) (d : ℤ)
-    (hd : ((q ^ 2 : K)) ^ d * xb = q ^ 2 * xa) (hden : q ^ 2 * xa - xb ≠ 0) :
-    seminormalParam q d = (q - q⁻¹) * (q ^ 2 * xa) / (q ^ 2 * xa - xb) := by
-  have hq2 : (q ^ 2 : K) ≠ 0 := pow_ne_zero _ hq
-  have hzp : (q ^ 2 : K) ^ d ≠ 0 := zpow_ne_zero _ hq2
-  have hxa : (q ^ 2 : K) * xa ≠ 0 := by rw [← hd]; exact mul_ne_zero hzp hxb
-  have hneg : q ^ (-2 * d) = (((q ^ 2 : K)) ^ d)⁻¹ := by
-    have hcast : ((q : K) ^ (2 : ℕ)) = q ^ (2 : ℤ) := (zpow_natCast q 2).symm
-    rw [hcast, ← zpow_mul, show (2 : ℤ) * d = -((-2) * d) from by ring, zpow_neg, inv_inv]
-  have hxa' : xa ≠ 0 := fun hz => hxa (by rw [hz]; ring)
-  have hinv : (((q ^ 2 : K)) ^ d)⁻¹ = xb / (q ^ 2 * xa) := by
-    rw [eq_div_iff hxa, ← hd, inv_mul_cancel_left₀ hzp]
-  rw [Seminormal.seminormalParam_eq_div, hneg, hinv,
-    show (1 : K) - xb / (q ^ 2 * xa) = (q ^ 2 * xa - xb) / (q ^ 2 * xa) from by rw [sub_div, div_self hxa],
-    div_div_eq_mul_div]
+theorem seminormalParam_node_form (q : K) (hq : IsUnit q) (xa xb : K) (hxb : IsUnit xb) (d : ℤ)
+    (hd : GenericParameter.rzpow (q ^ 2) d * xb = q ^ 2 * xa)
+    (hden : IsUnit (q ^ 2 * xa - xb)) :
+    seminormalParam q d = (q - Ring.inverse q) * (q ^ 2 * xa) * Ring.inverse (q ^ 2 * xa - xb) := by
+  have hq2 : IsUnit (q ^ 2) := hq.pow 2
+  have hzp : IsUnit (GenericParameter.rzpow (q ^ 2) d) := GenericParameter.rzpow_isUnit hq2 d
+  have hxa : IsUnit (q ^ 2 * xa) := hd ▸ hzp.mul hxb
+  have hneg : GenericParameter.rzpow q (-2 * d) = Ring.inverse (GenericParameter.rzpow (q ^ 2) d) := by
+    have h1 : GenericParameter.rzpow (q ^ 2) d = GenericParameter.rzpow q (2 * d) := by
+      rw [GenericParameter.rzpow_eq_units hq2, GenericParameter.rzpow_eq_units hq]
+      have hu : hq2.unit = hq.unit ^ 2 := Units.ext (by simp)
+      rw [hu, ← zpow_natCast, ← zpow_mul]
+      rfl
+    have hmul : GenericParameter.rzpow (q ^ 2) d * GenericParameter.rzpow q (-2 * d) = 1 := by
+      rw [h1, ← GenericParameter.rzpow_add hq, show 2 * d + -2 * d = 0 by ring, GenericParameter.rzpow_zero]
+    exact (GenericParameter.inverse_eq_of_mul_eq_one hmul).symm
+  have hinv : Ring.inverse (GenericParameter.rzpow (q ^ 2) d) = xb * Ring.inverse (q ^ 2 * xa) := by
+    have e1 := Ring.inverse_mul_cancel _ hzp
+    have e2 := Ring.mul_inverse_cancel _ hxa
+    linear_combination (-Ring.inverse (GenericParameter.rzpow (q ^ 2) d) * Ring.inverse (q ^ 2 * xa)) * hd
+      + (xb * Ring.inverse (q ^ 2 * xa)) * e1 - Ring.inverse (GenericParameter.rzpow (q ^ 2) d) * e2
+  have hpole_eq : (1 - GenericParameter.rzpow q (-2 * d)) * (q ^ 2 * xa) = q ^ 2 * xa - xb := by
+    rw [hneg, hinv]
+    linear_combination -xb * Ring.inverse_mul_cancel _ hxa
+  have hpole_inv : Ring.inverse (1 - GenericParameter.rzpow q (-2 * d))
+      = (q ^ 2 * xa) * Ring.inverse (q ^ 2 * xa - xb) := by
+    have h1 : (1 - GenericParameter.rzpow q (-2 * d)) * ((q ^ 2 * xa) * Ring.inverse (q ^ 2 * xa - xb)) = 1 := by
+      rw [← mul_assoc, hpole_eq, Ring.mul_inverse_cancel _ hden]
+    exact GenericParameter.inverse_eq_of_mul_eq_one h1
+  rw [seminormalParam, hpole_inv]
+  ring
 
 /-- The `d = 1` value in the shape the `a = b` term of the corner identity produces:
-`(q − q⁻¹)·Q/(Q − 1) = q`. -/
-theorem seminormalParam_one' (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 - 1 ≠ 0) :
-    (q - q⁻¹) * q ^ 2 / (q ^ 2 - 1) = q := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q*(q^2*(q ^ 2 - 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq)
-      + (q^2*q⁻¹) * (mul_inv_cancel₀ hq2)
+`(q − q⁻¹)·Q·(Q − 1)⁻¹ = q`. -/
+theorem seminormalParam_one' (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
+    (q - Ring.inverse q) * q ^ 2 * Ring.inverse (q ^ 2 - 1) = q := by
+  have eq1 := Ring.mul_inverse_cancel q hq
+  have eq2 := Ring.mul_inverse_cancel _ hq2
+  linear_combination (-q * (q ^ 2 * Ring.inverse (q ^ 2 - 1) - 1)) * eq1
+    + (q ^ 2 * Ring.inverse q) * eq2
 
 /-! ## The content-to-β dictionary
 
@@ -103,11 +120,12 @@ theorem axialDistance_corner_addable (r : ℕ) (ν : YoungDiagram) {s c : ℕ ×
   omega
 
 /-- The dictionary in the form `seminormalParam_node_form` consumes. -/
-theorem zpow_node_dictionary {Q : K} (hQ : Q ≠ 0) (ba bb : ℕ) :
-    Q ^ ((ba : ℤ) - (bb : ℤ) + 1) * Q ^ bb = Q * Q ^ ba := by
-  rw [← zpow_natCast Q bb, ← zpow_add₀ hQ, ← zpow_natCast Q ba,
-    show ((ba : ℤ) - (bb : ℤ) + 1) + (bb : ℤ) = (ba : ℤ) + 1 from by ring,
-    zpow_add₀ hQ, zpow_one]
+theorem zpow_node_dictionary {Q : K} (hQ : IsUnit Q) (ba bb : ℕ) :
+    GenericParameter.rzpow Q ((ba : ℤ) - (bb : ℤ) + 1) * Q ^ bb = Q * Q ^ ba := by
+  rw [← GenericParameter.rzpow_natCast Q bb, ← GenericParameter.rzpow_add hQ,
+    show ((ba : ℤ) - (bb : ℤ) + 1) + (bb : ℤ) = (ba : ℤ) + ((1 : ℕ) : ℤ) from by ring,
+    GenericParameter.rzpow_add hQ]
+  simp only [GenericParameter.rzpow_natCast, pow_one]
   ring
 
 end QOU.SchurWeyl

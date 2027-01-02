@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-e-hartree-categorical-derivation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:e-hartree-categorical-derivation",
+  "kind": "remark",
+  "title": "Reading $E_h = m_e c_q^2 \\alpha_{EM}^2$ as a categorical trace ratio via $J^1$-vanishing in the molecular LP dual",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bmw-section-infinite-curvature-rank",
+    "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
+    "papers/meqou-empirics/blocks/prop-alpha-em-shift-multiplicative-chain",
+    "papers/meqou-standard-model/blocks/prop-h2-lp-dual-binding",
+    "papers/meqou-standard-model/blocks/rem-ilp-covalent-bond",
+    "papers/meqou-standard-model/blocks/prop-lp-dual-stability",
+    "papers/meqou-geometry-and-mass/blocks/prop-spectral-sequence-collapse",
+    "papers/meqou-standard-model/blocks/cor-commutative-chirality-vanishes",
+    "papers/meqou-empirics/blocks/rem-bohr-radius-categorical"
+  ],
+  "tags": [
+    "tier:E",
+    "hartree-energy",
+    "molecular-binding",
+    "fine-structure",
+    "alpha-em",
+    "lp-dual",
+    "j1-vanishing",
+    "open-problem",
+    "derivation-roadmap",
+    "reading"
+  ],
+  "text": "e-hartree-categorical-derivation.md",
+  "leanSource": "e-hartree-categorical-derivation.lean",
+  "provenance": "authored"
+}

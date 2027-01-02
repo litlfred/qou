@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import MathlibExt.DGBimodule.DualOne
 import MathlibExt.DGBimodule.GradedLift
 
@@ -111,7 +112,7 @@ theorem IsDehom.exists_normal (hπ : Function.Surjective π) (hl : ∀ (u : S) c
   have b2 : ∀ c, Φ' c = w • Φ c := b2
   have c2 : ∀ c, Ψ c = w • ψ₀ (Φ c) := c2
   obtain ⟨χ, e1, e2⟩ := h.kap_descend hπ hl hk c1 (2 * (r * N + 2 * N : ℕ))
-  refine ⟨r * N + 2 * N, Φ', ?_, fun c => by rw [b2, I.d_right, a2, smul_zero], χ, ?_, fun c => ?_⟩
+  refine ⟨r * N + 2 * N, Φ', ?_, fun c => by erw [b2, I.d_right, a2, smul_zero], χ, ?_, fun c => ?_⟩
   · rwa [show (2 * N : ℤ) + ((r * N : ℕ) : ℤ) = ((r * N + 2 * N : ℕ) : ℤ) by push_cast; ring] at b1
   · rwa [← sub_eq_add_neg] at e1
   · have f1 : kap s t δ (2 * N) (Φ c) = φ (π c) := a3 c
@@ -120,7 +121,7 @@ theorem IsDehom.exists_normal (hπ : Function.Surjective π) (hl : ∀ (u : S) c
         show 2 * ((r * N + 2 * N : ℕ) : ℤ) - 2 * ((N * (r + 1) : ℕ) : ℤ) = 2 * N by push_cast; ring]
     have f3 : t ^ (N * (r + 1)) • Φ c = s ^ N • w • Φ c - I.d (w • ψ₀ (Φ c)) := by
       have := d4 (Φ c)
-      rw [a2, map_zero, add_zero] at this
+      erw [a2, map_zero, add_zero] at this
       rw [pow_mul, d6, mul_smul, smul_comm (s ^ N) w, this, smul_add, I.d_right]; abel
     rw [e2, c2, b2, ← f1, f2, f3, map_sub, h.kap_d, h.kap_left, map_pow, hS.map_eq, one_pow, one_smul]; abel
 
@@ -146,13 +147,14 @@ theorem IsDehom.exists_coboundary (hl : ∀ (u : S) c, π (u • c) = πS u • 
     have := (IsMap.right_mul (hT.pow_mem c)).comp hΦ' (add_zero q) rfl
     refine ⟨fun a x => ?_, fun p l x hx => ?_⟩
     · change s ^ N • t ^ c • Φ (a • x) = a • s ^ N • t ^ c • Φ x
-      rw [map_smul, ← smul_comm a (t ^ c), smul_smul, smul_smul, hS.pow_central]
+      erw [Φ.map_smul]
+      rw [← smul_comm a (t ^ c), smul_smul, smul_smul, hS.pow_central]
     · have := I.left_mem (hS.pow_mem N) (this.deg p l x hx)
       rwa [show (N : ℤ) + (l + (g + c)) = l + 2 * N by omega] at this
   obtain ⟨k, hk⟩ := h.exists_kill (ofGr hS C) (hU.sub ((IsMap.d I).comp hΨ (by ring) (add_zero _))).left
     (hU.sub ((IsMap.d I).comp hΨ (by ring) (add_zero _))).deg fun x => by
       change kap s t δ (2 * N) (s ^ N • t ^ c • Φ x - I.d (Ψ x)) = 0
-      rw [map_sub, h.kap_left, map_pow, hS.map_eq, one_pow, one_smul, h.kap_right _ (hT.pow_mem c), map_pow, hT.map_eq,
+      erw [map_sub, h.kap_left, map_pow, hS.map_eq, one_pow, one_smul, h.kap_right _ (hT.pow_mem c), map_pow, hT.map_eq,
         one_pow, one_smul, h.kap_d, a3, show 2 * (N : ℤ) - 2 * c = 2 * g by omega, he, sub_eq_zero]
       rfl
   obtain ⟨b₀, d1, d2, ⟨ψ₀, d3, d4⟩, r, w, d5, d6⟩ := exists_divide hS.graded.internal hT.graded hI hb hd

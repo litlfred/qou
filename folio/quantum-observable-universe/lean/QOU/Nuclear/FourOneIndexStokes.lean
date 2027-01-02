@@ -284,7 +284,7 @@ theorem two_finPart {K i : ℕ} (hK : 1 ≤ K) (hi : 2 * K ≤ i) :
   rw [← sum_add_distrib]
   refine sum_congr rfl fun b _ => ?_
   have cc := conv_closed (col_Fp hK) b (i + b) (by omega)
-  simp only at cc
+  beta_reduce at cc
   rw [← mul_sum, ← mul_sum, cc]
   simp only [term, hw, invQPoch_eq, map_mul, map_add, map_sub, map_pow, map_neg, map_one, hE,
     pr_hsum, map_ofNat, map_natCast, if_true, one_ne_zero, if_false]
@@ -332,7 +332,7 @@ theorem two_SS (i : ℕ) (j : ℤ) : 2 * SS (-i) 0 j = cz (B i) j := by
         · exact ih (d - 2) (by omega) (i + 2) (by omega)
       have r := SS_rec (i + 1) j
       have b := congrArg (fun a => cz a j) (B_rec i)
-      simp only at b
+      beta_reduce at b
       have add : ∀ a b : PowerSeries ℤ, cz (a + b) j = cz a j + cz b j := fun a b => by
         unfold cz; split_ifs <;> simp
       rw [add, cz_sub, two_mul, add, cz_X_pow_mul', ← h2 j hj, ← h1 j hj,

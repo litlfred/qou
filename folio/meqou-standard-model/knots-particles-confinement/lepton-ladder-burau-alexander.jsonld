@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-lepton-ladder-burau-alexander",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-ladder-burau-alexander",
+  "kind": "proposition",
+  "title": "The lepton ladder's Alexander polynomials from the coloured Burau matrices",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary",
+    "papers/meqou-foundations/blocks/thm-closed-labelled-braid-alexander"
+  ],
+  "tags": [
+    "generation",
+    "leptons",
+    "alexander-polynomial",
+    "burau",
+    "three-braid",
+    "two-component-link"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.LeptonAlexander.ladder_alexander",
+  "text": "lepton-ladder-burau-alexander.md",
+  "provenance": "authored"
+}

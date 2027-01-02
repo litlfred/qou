@@ -196,7 +196,7 @@ theorem coform_comp_form (g : 𝟙_ (ModuleCat.{u} R) ⟶ Y ⊗ Y) (e : Y ⊗ Y 
   refine h6.trans (Eq.trans ?_ (h7 _).symm)
   rw [hw, Fintype.sum_prod_type, he']
   simp only [map_sum, map_smul, smul_eq_mul]
-  rfl
+  (try rfl)
 
 end Matrices
 

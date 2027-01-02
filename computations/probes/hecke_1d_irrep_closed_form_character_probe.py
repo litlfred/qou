@@ -223,7 +223,7 @@ def main() -> int:
             name="max_residue_across_all_tests_at_q0",
             computed=max_residue,
             expected=0,
-            tolerance=1e-40,
+            tolerance="1e-40",
             unit=(
                 "max over {trivial, sign} × {9 test braids} of "
                 "|χ_direct(β) − χ_closed_form(β)|"
@@ -244,10 +244,10 @@ def main() -> int:
     for r in results:
         print(f"  {r['label']:<58} "
               f"{r['writhe']:<3} {r['averaged_count']:<3} "
-              f"{float(mp.mpf(r['chi_n_residue'])):<10.2e} "
-              f"{float(mp.mpf(r['chi_1n_residue'])):<10.2e}")
+              f"{mp.nstr(mp.mpf(r['chi_n_residue']), 3):<10} "
+              f"{mp.nstr(mp.mpf(r['chi_1n_residue']), 3):<10}")
     print()
-    print(f"max residue across all tests: {float(max_residue):.2e}")
+    print(f"max residue across all tests: {mp.nstr(max_residue, 3)}")
     return 0
 
 

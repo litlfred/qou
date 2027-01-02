@@ -86,7 +86,7 @@ lemma exists_fld_flow (ha : ContDiff ℝ 2 a) (hρc : ContDiff ℝ 1 ρ) (hρ : 
     ∃ (K : ℝ≥0) (Ξ : ℝ) (G : ℝ → Eu4 → Eu4), LipschitzWith K (fld ρ a) ∧ (∀ x, ‖fld ρ a x‖ ≤ Ξ) ∧
       (∀ x, G 0 x = x) ∧ ∀ x t, HasDerivAt (fun s => G s x) (fld ρ a (G t x)) t := by
   have hc := contDiff_fld ha hρc hρ
-  obtain ⟨K, hK⟩ := hc.lipschitzWith_of_hasCompactSupport compact_fld le_rfl
+  obtain ⟨K, hK⟩ := hc.lipschitzWith_of_hasCompactSupport compact_fld one_ne_zero
   obtain ⟨Ξ, hΞ⟩ := (compact_fld (ρ := ρ) (a := a)).exists_bound_of_continuous hc.continuous
   obtain ⟨G, h0, hd⟩ := exists_flow hK hΞ
   exact ⟨K, Ξ, G, hK, hΞ, h0, hd⟩

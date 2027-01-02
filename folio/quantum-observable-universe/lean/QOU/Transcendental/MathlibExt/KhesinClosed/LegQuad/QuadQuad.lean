@@ -50,7 +50,7 @@ theorem quad_quad (A B z z' : R3) (x' x y' y : M) (n : ℤ) (hn : Link μ
     refine (absGauss_cseg_le hk.target _ _ _ _ _).trans ?_
     rw [ENNReal.ofReal_le_one]; norm_num
   calc _ ≤ 4 * ∑ _i : Fin 4, (4 : ℝ≥0∞) := by
-        refine mul_le_mul_left' (Finset.sum_le_sum fun i _ => ?_) _
+        refine mul_le_mul_right (Finset.sum_le_sum fun i _ => ?_) _
         rw [bdry, absGauss_jn_left, absGauss_jn_left, absGauss_jn_left, absGauss_rev_left,
           absGauss_rev_left]
         refine (add_le_add (add_le_add (h2 i 0) (h2 i 1)) (add_le_add (h2 i 2) (h2 i 3))).trans ?_

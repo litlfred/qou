@@ -644,6 +644,7 @@ theorem exists_isMap_form_iff (a b : ι) :
 theorem form_gaugeRigid (a b : ι) : (formFamily D).GaugeRigid a b :=
   tensorFamily_gaugeRigid _ a b
 
+set_option backward.isDefEq.respectTransparency false in
 open CategoryTheory in
 /-- **Terminal objects.** A pair is terminal up to gauge if and only if its base is terminal and its form
 is isometric to every form of the family. -/

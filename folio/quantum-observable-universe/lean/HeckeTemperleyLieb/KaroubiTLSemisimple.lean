@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.TLRectBridge
 import HeckeTemperleyLieb.KaroubiTLFusion
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Semisimplicity data for `Karoubi (TLCat)` at generic `q` (milestone M6, partial)
 
@@ -59,21 +62,22 @@ underlying endomorphism back along the bijection `toEnd`; the idempotent sandwic
 back because `toEnd` is injective and multiplicative. -/
 noncomputable def karPreimage {P Q : Karoubi (SingleObj (TLFin K δ n))}
     (g : (kar δ n).obj P ⟶ (kar δ n).obj Q) : P ⟶ Q where
-  f := (toEndEquiv δ n).symm g.f
+  f := (toEndEquiv δ n).symm (End.of g.f)
   comm := by
     rw [SingleObj.comp_as_mul, SingleObj.comp_as_mul]
     apply toEnd_injective δ n
-    rw [toEnd_mul, toEnd_mul]
-    have h1 : toEnd δ n ((toEndEquiv δ n).symm g.f) = g.f :=
-      (toEndEquiv δ n).apply_symm_apply g.f
-    rw [h1]
+    have h1 : toEnd δ n ((toEndEquiv δ n).symm (End.of g.f)) = End.of g.f :=
+      (toEndEquiv δ n).apply_symm_apply (End.of g.f)
+    apply End.ext
+    rw [toEnd_mul, toEnd_mul, h1]
     exact g.comm
 
 /-- **The transport functor `Karoubi(TL_{n+1}) ⥤ Karoubi(TLCat)` is fully faithful**, because the
 bridge `toEnd : TL_{n+1} → End(n + 1)` is bijective (M4c). -/
 noncomputable def karFullyFaithful : (kar δ n).FullyFaithful where
   preimage g := karPreimage δ n g
-  map_preimage g := Karoubi.hom_ext _ _ ((toEndEquiv δ n).apply_symm_apply g.f)
+  map_preimage g := Karoubi.hom_ext _ _
+    (congrArg End.asHom ((toEndEquiv δ n).apply_symm_apply (End.of g.f)))
   preimage_map f := Karoubi.hom_ext _ _ ((toEndEquiv δ n).symm_apply_apply f.f)
 
 end FullyFaithful
@@ -90,7 +94,7 @@ and additive, so it identifies the endomorphism rings of `pₙ` in `Karoubi(TL_{
 noncomputable def endJWRectEquiv : End (jwR δ n hg) ≃+* K :=
   (RingEquiv.symm
     { (karFullyFaithful δ n).mulEquivEnd (jwObj δ n hg) with
-      map_add' := fun f g => kar_map_add n f g }).trans (endJWEquiv δ n hg)
+      map_add' := fun f g => End.ext (kar_map_add n f.asHom g.asHom) }).trans (endJWEquiv δ n hg)
 
 end EndJW
 
@@ -114,16 +118,17 @@ cap on two neighbouring bottom points, then `pₙ ≫ d = 0`: the generator `U�
 one loop, so `δ (pₙ ≫ d) = pₙ ≫ Uₐ ≫ d`, and `pₙ ≫ Uₐ = toEnd(eₐ pₙ) = 0`. -/
 theorem jw_comp_cap {n m : ℕ} (hn : 1 ≤ n) (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1)))
     (d : TLDiagram (n + 1) m) {a : ℕ} (ha : a + 1 < n + 1) (hcap : partner d.w a = a + 1) :
-    toEnd δ n (jw δ n) ≫ dg (δ := δ) d = 0 := by
-  have hU : toEnd δ n (jw δ n) ≫ Uh (n + 1) a ha = 0 := by
+    (toEnd δ n (jw δ n)).asHom ≫ dg (δ := δ) d = 0 := by
+  have hU : (toEnd δ n (jw δ n)).asHom ≫ Uh (n + 1) a ha = 0 := by
     have h0 := (jw_spec_of_isUnit (δ := δ) n hg).2.1 ⟨a, by omega⟩
-    rw [show Uh (δ := δ) (n + 1) a ha = toEnd δ n (e K δ adjFin ⟨a, by omega⟩) from
-      (toEnd_e δ n ⟨a, by omega⟩).symm, ← toEnd_mul, h0, map_zero]
+    rw [show Uh (δ := δ) (n + 1) a ha = (toEnd δ n (e K δ adjFin ⟨a, by omega⟩)).asHom from
+      congrArg End.asHom (toEnd_e δ n ⟨a, by omega⟩).symm, ← toEnd_mul, h0, map_zero]
+    try rfl
   have hloop := dg_comp1 δ (comp_U_left_loop d ha hcap)
-  have : δ • (toEnd δ n (jw δ n) ≫ dg (δ := δ) d) = 0 := by
+  have : δ • ((toEnd δ n (jw δ n)).asHom ≫ dg (δ := δ) d) = 0 := by
     rw [← Linear.comp_smul, ← hloop, ← Category.assoc, hU, Limits.zero_comp]
   have hinv := Ring.inverse_mul_cancel δ (isUnit_delta δ hn hg)
-  rw [← one_smul K (toEnd δ n (jw δ n) ≫ dg (δ := δ) d), ← hinv, mul_smul, this, smul_zero]
+  rw [← one_smul K ((toEnd δ n (jw δ n)).asHom ≫ dg (δ := δ) d), ← hinv, mul_smul, this, smul_zero]
 
 /-- **The Jones–Wenzl projector kills every cup.** If a diagram `d` into `m + 1` strands has a cup
 on two neighbouring top points, then `d ≫ pₘ = 0`: `d ≫ Uᵢ = δ d` (one loop) and
@@ -131,23 +136,24 @@ on two neighbouring top points, then `d ≫ pₘ = 0`: `d ≫ Uᵢ = δ d` (one 
 theorem cup_comp_jw {n m : ℕ} (hm : 1 ≤ m) (hg : ∀ k ≤ m, IsUnit (qint δ (k + 1)))
     (d : TLDiagram n (m + 1)) {i : ℕ} (hi : i + 1 < m + 1)
     (hcup : partner d.w (n + (m + 1) - 1 - i) = n + (m + 1) - 2 - i) :
-    dg (δ := δ) d ≫ toEnd δ m (jw δ m) = 0 := by
-  have hU : Uh (δ := δ) (m + 1) i hi ≫ toEnd δ m (jw δ m) = 0 := by
+    dg (δ := δ) d ≫ (toEnd δ m (jw δ m)).asHom = 0 := by
+  have hU : Uh (δ := δ) (m + 1) i hi ≫ (toEnd δ m (jw δ m)).asHom = 0 := by
     have h0 := (jw_spec_of_isUnit (δ := δ) m hg).1 ⟨i, by omega⟩
-    rw [show Uh (δ := δ) (m + 1) i hi = toEnd δ m (e K δ adjFin ⟨i, by omega⟩) from
-      (toEnd_e δ m ⟨i, by omega⟩).symm, ← toEnd_mul, h0, map_zero]
+    rw [show Uh (δ := δ) (m + 1) i hi = (toEnd δ m (e K δ adjFin ⟨i, by omega⟩)).asHom from
+      congrArg End.asHom (toEnd_e δ m ⟨i, by omega⟩).symm, ← toEnd_mul, h0, map_zero]
+    try rfl
   have hloop := dg_comp1 δ (comp_U_right_loop d hi hcup)
-  have : δ • (dg (δ := δ) d ≫ toEnd δ m (jw δ m)) = 0 := by
+  have : δ • (dg (δ := δ) d ≫ (toEnd δ m (jw δ m)).asHom) = 0 := by
     rw [← Linear.smul_comp, ← hloop, Category.assoc, hU, Limits.comp_zero]
   have hinv := Ring.inverse_mul_cancel δ (isUnit_delta δ hm hg)
-  rw [← one_smul K (dg (δ := δ) d ≫ toEnd δ m (jw δ m)), ← hinv, mul_smul, this, smul_zero]
+  rw [← one_smul K (dg (δ := δ) d ≫ (toEnd δ m (jw δ m)).asHom), ← hinv, mul_smul, this, smul_zero]
 
 /-- Every diagram `n + 1 → m + 1` with `n ≠ m` is killed by the two projectors: with `n < m` it
 has a cup on two neighbouring top points (`pₘ` kills it), with `n > m` a cap on two neighbouring
 bottom points (`pₙ` kills it). -/
 theorem jw_dg_jw {n m : ℕ} (hnm : n ≠ m) (hgn : ∀ k ≤ n, IsUnit (qint δ (k + 1)))
     (hgm : ∀ k ≤ m, IsUnit (qint δ (k + 1))) (d : TLDiagram (n + 1) (m + 1)) :
-    toEnd δ n (jw δ n) ≫ dg (δ := δ) d ≫ toEnd δ m (jw δ m) = 0 := by
+    (toEnd δ n (jw δ n)).asHom ≫ dg (δ := δ) d ≫ (toEnd δ m (jw δ m)).asHom = 0 := by
   rcases Nat.lt_or_gt_of_ne hnm with h | h
   · obtain ⟨i, hi, hcup⟩ := rect_exists_top_cup d (by omega)
     rw [cup_comp_jw δ (by omega) hgm d hi hcup, Limits.comp_zero]
@@ -161,7 +167,7 @@ projector on that side kills it (`jw_dg_jw`). -/
 theorem hom_jwR_eq_zero {n m : ℕ} (hnm : n ≠ m) (hgn : ∀ k ≤ n, IsUnit (qint δ (k + 1)))
     (hgm : ∀ k ≤ m, IsUnit (qint δ (k + 1))) (g : jwR δ n hgn ⟶ jwR δ m hgm) : g = 0 := by
   apply Karoubi.hom_ext
-  have hc : toEnd δ n (jw δ n) ≫ g.f ≫ toEnd δ m (jw δ m) = g.f := g.comm
+  have hc : (toEnd δ n (jw δ n)).asHom ≫ g.f ≫ (toEnd δ m (jw δ m)).asHom = g.f := g.comm
   rw [← hc, eq_sum_dg δ g.f, Preadditive.sum_comp, Preadditive.comp_sum]
   refine (Finset.sum_eq_zero fun d _ => ?_).trans rfl
   rw [Linear.smul_comp, Linear.comp_smul, jw_dg_jw δ hnm hgn hgm d, smul_zero]
@@ -180,8 +186,9 @@ ring is `K`. -/
 theorem jwR_id_ne_zero [Nontrivial K] (n : ℕ) (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1))) :
     (𝟙 (jwR δ n hg)) ≠ 0 := by
   intro h
-  have h1 : endJWRectEquiv δ n hg (𝟙 (jwR δ n hg)) = 1 := map_one (endJWRectEquiv δ n hg)
-  rw [h, map_zero] at h1
+  have h1 : endJWRectEquiv δ n hg (End.of (𝟙 (jwR δ n hg))) = 1 := map_one (endJWRectEquiv δ n hg)
+  have h0 : End.of (𝟙 (jwR δ n hg)) = 0 := End.ext h
+  rw [h0, map_zero] at h1
   exact zero_ne_one h1
 
 /-- **The projectors `pₙ` are pairwise non-isomorphic** over a nontrivial ring: an isomorphism

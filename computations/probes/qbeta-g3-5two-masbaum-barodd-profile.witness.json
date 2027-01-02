@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+exact-int",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T09:38:40.549840+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:24:29.360814+00:00",
+  "commitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
   "assertions": [
     {
       "name": "exact_structure_certified",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 10,
   "computation": "qbeta-g3-5two-masbaum-barodd-profile",
   "scriptFile": "qbeta_g3_5two_masbaum_barodd_profile.py",
-  "scriptHash": "dedceb70df65",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "69c393f073b9",
+  "scriptCommitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -144,5 +145,8 @@
       "tail_F": "0.986156552142"
     },
     "verdict": "MASBAUM-FACE ODD-CHANNEL DATA EXTRACTED (exact, scope-(a)): (M1) the convergent-side Habiro tail at the substrate is F = 0.986156552142 (truncation-certified to 1e-40); (M2) the bar-side divergence is characterized EXACTLY — max_exp(C_n) = 3n^2+5n as an exact integer identity, so the bar image is q-Gevrey of quadratic type with growth constant (3/2)t·n^2 — the derived datum the W9 q-Borel/Ecalle lane must resum (structural echo of the theta^-2/x^2-slot growth on the state-integral face, noted not claimed); (M3) the exact per-n bar-odd profile rho_n = O_n/E_n at q0 is recorded for n = 1..10 (rho_1 = -0.30318397, rho_2 = -0.66917709, rho_3 = -0.9033444) — the first exact odd-channel numbers on this face, same order class as the S anchors, with NO identification claimed. The odd-channel derivation now has: exact finite-n data (this probe), the certified analytic backbone (W3 #4172), and a precisely-posed resummation step (the (3/2)t·n^2 q-Gevrey constant) owned by the W9 sibling lane. No fit; no c_k wired."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates 5_2 Masbaum bar-odd profile rho_n = O_n/E_n at canonical proton pin t = log(q_at(50))",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

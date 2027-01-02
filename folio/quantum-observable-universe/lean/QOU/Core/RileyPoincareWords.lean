@@ -234,7 +234,7 @@ variable {ω}
 
 /-- `ω` is a unit: `ω (−ω − 1) = 1`. -/
 theorem isUnit_omega (hω : ω ^ 2 + ω + 1 = 0) : IsUnit ω :=
-  isUnit_of_mul_eq_one ω (-ω - 1) (by linear_combination (-1 : R) * hω)
+  IsUnit.of_mul_eq_one (a := ω) (-ω - 1) (by linear_combination (-1 : R) * hω)
 
 /-- **The `4₁` cusp potential takes unit values.** -/
 theorem figPsi_isUnit (hω : ω ^ 2 + ω + 1 = 0) (i : Fin 2) (m : Fin 4) : IsUnit (figPsi ω i m) := by
@@ -453,13 +453,13 @@ theorem ftP_isUnit (hu : u ^ 3 - u ^ 2 + 2 * u - 1 = 0) (i : Fin 3) :
   fin_cases i
   · show IsUnit (u ^ 2 + 2 - (-3 * u ^ 2 + 2 * u - 5))
     rw [show u ^ 2 + 2 - (-3 * u ^ 2 + 2 * u - 5) = 4 * u ^ 2 - 2 * u + 7 by ring]
-    exact isUnit_of_mul_eq_one _ _ (ftCert_edge_0 hu)
+    exact IsUnit.of_mul_eq_one _ (ftCert_edge_0 hu)
   · show IsUnit (-3 * u ^ 2 + 2 * u - 5 - (-u ^ 2 + u - 1))
     rw [show -3 * u ^ 2 + 2 * u - 5 - (-u ^ 2 + u - 1) = -2 * u ^ 2 + u - 4 by ring]
-    exact isUnit_of_mul_eq_one _ _ (ftCert_edge_1 hu)
+    exact IsUnit.of_mul_eq_one _ (ftCert_edge_1 hu)
   · show IsUnit (-3 * u ^ 2 + 2 * u - 5 - (u ^ 2 + 2))
     rw [show -3 * u ^ 2 + 2 * u - 5 - (u ^ 2 + 2) = -4 * u ^ 2 + 2 * u - 7 by ring]
-    exact isUnit_of_mul_eq_one _ _ (ftCert_edge_2 hu)
+    exact IsUnit.of_mul_eq_one _ (ftCert_edge_2 hu)
 
 /-- **Each `5₂` tetrahedron is `(∞, P₁, P₂, P₁ + (1 − u)(P₂ − P₁))`**: shape `1 − u`. -/
 theorem ftV_eq (hu : u ^ 3 - u ^ 2 + 2 * u - 1 = 0) (i : Fin 3) (m : Fin 4) :
@@ -476,8 +476,8 @@ theorem ftV_eq (hu : u ^ 3 - u ^ 2 + 2 * u - 1 = 0) (i : Fin 3) (m : Fin 4) :
 /-- **The `5₂` cusp potential takes unit values.** -/
 theorem ftPsi_isUnit (hu : u ^ 3 - u ^ 2 + 2 * u - 1 = 0) (i : Fin 3) (m : Fin 4) :
     IsUnit (ftPsi u i m) := by
-  have h1 : IsUnit u := isUnit_of_mul_eq_one _ _ (ftCert_u hu)
-  have h2 : IsUnit (u ^ 2 + 2) := isUnit_of_mul_eq_one _ _ (ftCert_u2 hu)
+  have h1 : IsUnit u := IsUnit.of_mul_eq_one _ (ftCert_u hu)
+  have h2 : IsUnit (u ^ 2 + 2) := IsUnit.of_mul_eq_one _ (ftCert_u2 hu)
   fin_cases i <;> fin_cases m <;> simp [ftPsi, h1, h2, IsUnit.pow]
 
 end FiveTwo

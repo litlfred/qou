@@ -602,24 +602,24 @@ theorem g_hecke : HeckePair (1 : ℤˣ) g0 g1 := by
 
 /-- The trace `2 ε(x) - x(1)`, with `ε` the sum of the coefficients. -/
 noncomputable def tr3 : RLinearTrace ℤ G3 where
-  toFun x := 2 * MonoidAlgebra.lift ℤ (Equiv.Perm (Fin 3)) ℤ 1 x - x 1
+  toFun x := 2 * MonoidAlgebra.lift ℤ ℤ (Equiv.Perm (Fin 3)) 1 x - x.coeff 1
   map_zero' := by simp
   map_add' x y := by simp; ring
   map_smul' r x := by
-    have h1 : (r • x : G3) 1 = r * x 1 := rfl
+    have h1 : (r • x : G3).coeff 1 = r * x.coeff 1 := rfl
     simp only [map_smul, h1, smul_eq_mul]; ring
 
 theorem tr3_of (g : Equiv.Perm (Fin 3)) :
     tr3 (MonoidAlgebra.of ℤ _ g) = 2 - if g = 1 then 1 else 0 := by
-  change 2 * MonoidAlgebra.lift ℤ (Equiv.Perm (Fin 3)) ℤ 1 (MonoidAlgebra.of ℤ _ g) -
-    (MonoidAlgebra.of ℤ _ g : G3) 1 = _
-  simp [MonoidAlgebra.single_apply]
+  change 2 * MonoidAlgebra.lift ℤ ℤ (Equiv.Perm (Fin 3)) 1 (MonoidAlgebra.of ℤ _ g) -
+    (MonoidAlgebra.of ℤ _ g : G3).coeff 1 = _
+  simp [Finsupp.single_apply]
 
 theorem tr3_comm (x y : G3) : tr3 (x * y) = tr3 (y * x) := by
   induction x using MonoidAlgebra.induction_on with
-  | hM g =>
+  | of g =>
     induction y using MonoidAlgebra.induction_on with
-    | hM g' =>
+    | of g' =>
       rw [← map_mul, ← map_mul, tr3_of, tr3_of]
       have hg : g * g' = 1 ↔ g' * g = 1 :=
         ⟨fun k => by rw [eq_inv_of_mul_eq_one_left k, mul_inv_cancel],
@@ -627,11 +627,11 @@ theorem tr3_comm (x y : G3) : tr3 (x * y) = tr3 (y * x) := by
       by_cases hh : g * g' = 1
       · rw [if_pos hh, if_pos (hg.1 hh)]
       · rw [if_neg hh, if_neg fun k => hh (hg.2 k)]
-    | hadd a b ha hb => rw [mul_add, add_mul, map_add, map_add, ha, hb]
-    | hsmul r a ha => rw [mul_smul_comm, smul_mul_assoc, RLinearTrace.map_smul,
+    | add a b ha hb => rw [mul_add, add_mul, map_add, map_add, ha, hb]
+    | smul r a ha => rw [mul_smul_comm, smul_mul_assoc, RLinearTrace.map_smul,
         RLinearTrace.map_smul, ha]
-  | hadd a b ha hb => rw [mul_add, add_mul, map_add, map_add, ha, hb]
-  | hsmul r a ha => rw [mul_smul_comm, smul_mul_assoc, RLinearTrace.map_smul,
+  | add a b ha hb => rw [mul_add, add_mul, map_add, map_add, ha, hb]
+  | smul r a ha => rw [mul_smul_comm, smul_mul_assoc, RLinearTrace.map_smul,
       RLinearTrace.map_smul, ha]
 
 /-- **The two requirements are independent.** In one algebra with one normalised trace: the

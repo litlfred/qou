@@ -133,8 +133,10 @@ def _main() -> None:
         rows.append({"n": n, "log_q_abs_a": la, "n_squared": n * n,
                      "log_q_abs_b": lb,
                      "ratio_b_over_n2": _rat(ratio)})
+        from decimal import Decimal as _Dec
+        _r_dec = _Dec(mp.nstr(mp.mpf(ratio.numerator) / mp.mpf(ratio.denominator), 18))
         print(f"{n:>3} {la:>11} {n*n:>6} {lb:>11} "
-              f"{float(mp.mpf(ratio.numerator) / mp.mpf(ratio.denominator)):>16.4f}")
+              f"{_r_dec:>16.4f}")
 
     b_positive_order = ratios[-1] > Fraction(9, 10)
     monotone = all(ratios[i] <= ratios[i + 1]

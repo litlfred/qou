@@ -202,12 +202,12 @@ theorem ramis_sauloy_theorem_3_8 {q : Kˣ} (hq : 1 < ‖(q : K)‖) {δ : ℕ} (
           rw [← hPv j hj, hpoly U' hU'0, hpoly P hP0] at h4
           simp only [h3, smul_sub, map_sub, sum_sub_distrib]
           exact sub_eq_zero.2 h4) hr
-      have h5 := (smul_eq_zero.1 h2).resolve_left hδK
+      have h5 := (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_left hδK
       have h6 := congrArg ((L ^ (-(r : ℤ)) : ((W →L[K] V) →L[K] (W →L[K] V))ˣ) :
           (W →L[K] V) →L[K] (W →L[K] V)) h5
       rw [map_zero, ← ContinuousLinearMap.mul_apply, ← Units.val_mul, ← zpow_add, neg_add_cancel,
         zpow_zero, Units.val_one, ContinuousLinearMap.one_apply] at h6
-      exact sub_eq_zero.1 ((smul_eq_zero.1 h6).resolve_left (ht0 _))
+      exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h6).resolve_left (ht0 _))
     · rw [hU'0 n hn, hP0 n hn]
 
 end MathlibExt.QBorelLevel

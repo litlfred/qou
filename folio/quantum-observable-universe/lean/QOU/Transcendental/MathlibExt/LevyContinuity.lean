@@ -36,11 +36,11 @@ theorem ProbabilityMeasure.tendsto_of_tendsto_integral_exp [DecidableEq ι]
   have hpi : ∀ {S : Set (Measure (ι → ℝ))},
       (∀ i, IsTightMeasureSet ((Measure.map fun x : ι → ℝ => x i) '' S)) →
         IsTightMeasureSet S := fun {S} h => by
-    rw [IsTightMeasureSet_iff_exists_isCompact_measure_compl_le]
+    rw [isTightMeasureSet_iff_exists_isCompact_measure_compl_le]
     intro ε hε
     have hε' : 0 < ε / (Fintype.card ι + 1) := ENNReal.div_pos hε.ne' (by finiteness)
     choose K hK hKμ using fun i =>
-      IsTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp (h i) _ hε'
+      isTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp (h i) _ hε'
     refine ⟨univ.pi K, isCompact_univ_pi hK, fun μ hμ => ?_⟩
     have hsub : (univ.pi K)ᶜ ⊆ ⋃ i, (fun x : ι → ℝ => x i) ⁻¹' (K i)ᶜ := fun x hx => by
       by_contra hx'
@@ -71,7 +71,7 @@ theorem ProbabilityMeasure.tendsto_of_tendsto_integral_exp [DecidableEq ι]
   rw [← range_comp]
   have : ∀ ρ : ProbabilityMeasure (ι → ℝ),
       IsProbabilityMeasure ((ρ : Measure (ι → ℝ)).map fun x : ι → ℝ => x i) := fun ρ =>
-    Measure.isProbabilityMeasure_map (measurable_pi_apply i).aemeasurable
+    inferInstance
   have hν := this ν
   have hμ : ∀ n, IsProbabilityMeasure (((Measure.map fun x : ι → ℝ => x i) ∘
       fun n => (μs n : Measure (ι → ℝ))) n) := fun n => this (μs n)

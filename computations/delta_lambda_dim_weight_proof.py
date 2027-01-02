@@ -18,14 +18,21 @@ Proof:
 Verified: Burnside identity Σ (f^λ)² = n! for S_2 through S_20.
 """
 
-import json, time, math
+import json, time
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
 def dim_sn(lam):
     n = sum(lam)
-    num = math.factorial(n)
+    num = _factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -49,7 +56,7 @@ total = 0
 for N in range(2, 21):
     parts = parts_of(N)
     sum_f2 = sum(dim_sn(lam)**2 for lam in parts)
-    nfac = math.factorial(N)
+    nfac = _factorial(N)
     ok = (sum_f2 == nfac)
     total += len(parts)
     results[N] = {"partitions": len(parts), "burnside_holds": ok,

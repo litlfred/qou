@@ -74,55 +74,63 @@ theorem four_values {R : Type*} [CommRing R] (q : R) (hq : IsUnit q) :
       = -((3 * q ^ 2 + 1) * q ^ 3 * (q - Ring.inverse q) ^ 4) := by
   obtain ⟨u, rfl⟩ := hq
   have ha : algebraMap ℤ[T;T⁻¹] GenericField (Ring.inverse (T 1)) = genericQ⁻¹ := by
-    rw [map_ringInverse _ isUnit_T_one, Ring.inverse_eq_inv']; rfl
+    rw [map_ringInverse_of_isUnit _ isUnit_T_one, Ring.inverse_eq_inv']; rfl
   have hq0 := genericQ_ne_zero
   refine ⟨?_, ?_, ?_, ?_⟩
   · refine (sum_eq_of_generic _ _ (-(4 * T 1 * (T 1 - Ring.inverse (T 1)) ^ 4)) ?_ u).trans ?_
     · rw [S_GL _ hq0]
       simp only [map_neg, map_mul, map_pow, map_sub, map_ofNat, ha]; rfl
-    · simp only [map_neg, map_mul, map_pow, map_sub, map_ofNat, map_ringInverse _ isUnit_T_one,
+    · simp only [map_neg, map_mul, map_pow, map_sub, map_ofNat, map_ringInverse_of_isUnit _ isUnit_T_one,
         atUnit_T]
   · refine (sum_eq_of_generic _ _
       ((3 * T 1 ^ 2 + 1) * (T 1 - Ring.inverse (T 1)) ^ 4 * Ring.inverse (T 1)) ?_ u).trans ?_
     · rw [S_GR _ hq0]
       simp only [map_mul, map_pow, map_sub, map_add, map_one, map_ofNat, ha, div_eq_mul_inv]; rfl
     · simp only [map_mul, map_pow, map_sub, map_add, map_one, map_ofNat,
-        map_ringInverse _ isUnit_T_one, atUnit_T]
+        map_ringInverse_of_isUnit _ isUnit_T_one, atUnit_T]
   · refine (sum_eq_of_generic _ _
       ((T 1 ^ 2 + 1) * (3 * T 1 ^ 4 - 2 * T 1 ^ 2 + 1) * (T 1 - Ring.inverse (T 1)) ^ 4 *
         Ring.inverse (T 1)) ?_ u).trans ?_
     · rw [S_GpL _ hq0]
       simp only [map_mul, map_pow, map_sub, map_add, map_one, map_ofNat, ha, div_eq_mul_inv]; rfl
     · simp only [map_mul, map_pow, map_sub, map_add, map_one, map_ofNat,
-        map_ringInverse _ isUnit_T_one, atUnit_T]
+        map_ringInverse_of_isUnit _ isUnit_T_one, atUnit_T]
   · refine (sum_eq_of_generic _ _
       (-((3 * T 1 ^ 2 + 1) * T 1 ^ 3 * (T 1 - Ring.inverse (T 1)) ^ 4)) ?_ u).trans ?_
     · rw [S_GpR _ hq0]
       simp only [map_neg, map_mul, map_pow, map_sub, map_add, map_one, map_ofNat, ha]; rfl
     · simp only [map_neg, map_mul, map_pow, map_sub, map_add, map_one, map_ofNat,
-        map_ringInverse _ isUnit_T_one, atUnit_T]
+        map_ringInverse_of_isUnit _ isUnit_T_one, atUnit_T]
 
 /-- **`q = 1`:** in all four configurations `F(O₊) = 6` and `F(O₋) = −6`. The integers are
-checked in `ℚ` and mapped to `R`. -/
+checked in `GenericField` and mapped to `R`. -/
 theorem at_one {R : Type*} [CommRing R] :
     (Fp64 [0, 1, 2] (word64 (1 : R) wGL) = 6 ∧ Fm64 [0, 1, 2] (word64 (1 : R) wGL) = -6) ∧
     (Fp64 [3, 4, 5] (word64 (1 : R) wGR) = 6 ∧ Fm64 [3, 4, 5] (word64 (1 : R) wGR) = -6) ∧
     (Fp64 [0, 1, 2] (word64 (1 : R) wGpL) = 6 ∧ Fm64 [0, 1, 2] (word64 (1 : R) wGpL) = -6) ∧
     (Fp64 [3, 4, 5] (word64 (1 : R) wGpR) = 6 ∧ Fm64 [3, 4, 5] (word64 (1 : R) wGpR) = -6) := by
-  have hp : ∀ js w, Fp64 js (word64 (1 : ℚ) w) = 6 → Fp64 js (word64 (1 : R) w) = 6 :=
+  have hinj : Function.Injective (Int.castRingHom GenericField) := by
+    have hcomp : Int.castRingHom GenericField =
+        (algebraMap ℤ[T;T⁻¹] GenericField).comp LaurentPolynomial.C := Subsingleton.elim _ _
+    rw [hcomp]
+    exact (IsFractionRing.injective ℤ[T;T⁻¹] GenericField).comp
+      (fun a b hab => by
+        have h0 := congrArg (atUnit (1 : ℤˣ)) hab
+        simpa [LaurentPolynomial.C_eq_algebraMap] using h0)
+  have hp : ∀ js w, Fp64 js (word64 (1 : GenericField) w) = 6 → Fp64 js (word64 (1 : R) w) = 6 :=
     fun js w h => by
-      have e := Fp64_map (Int.castRingHom ℚ) (isUnit_one (M := ℤ)) js w
+      have e := Fp64_map (Int.castRingHom GenericField) (isUnit_one (M := ℤ)) js w
       rw [map_one, h] at e
       have z : Fp64 js (word64 (1 : ℤ) w) = 6 := by
-        apply (Int.castRingHom ℚ).injective_int; rw [e, map_ofNat]
+        apply hinj; rw [e, map_ofNat]
       have e' := Fp64_map (Int.castRingHom R) (isUnit_one (M := ℤ)) js w
       rwa [map_one, z, map_ofNat, eq_comm] at e'
-  have hm : ∀ js w, Fm64 js (word64 (1 : ℚ) w) = -6 → Fm64 js (word64 (1 : R) w) = -6 :=
+  have hm : ∀ js w, Fm64 js (word64 (1 : GenericField) w) = -6 → Fm64 js (word64 (1 : R) w) = -6 :=
     fun js w h => by
-      have e := Fm64_map (Int.castRingHom ℚ) (isUnit_one (M := ℤ)) js w
+      have e := Fm64_map (Int.castRingHom GenericField) (isUnit_one (M := ℤ)) js w
       rw [map_one, h] at e
       have z : Fm64 js (word64 (1 : ℤ) w) = -6 := by
-        apply (Int.castRingHom ℚ).injective_int; rw [e, map_neg, map_ofNat]
+        apply hinj; rw [e, map_neg, map_ofNat]
       have e' := Fm64_map (Int.castRingHom R) (isUnit_one (M := ℤ)) js w
       rwa [map_one, z, map_neg, map_ofNat, eq_comm] at e'
   exact ⟨⟨hp _ _ Fp_GL_at_one, hm _ _ Fm_GL_at_one⟩, ⟨hp _ _ Fp_GR_at_one, hm _ _ Fm_GR_at_one⟩,

@@ -80,6 +80,7 @@ a drift between the two is caught.
 
 import json
 import os
+import shutil
 import sys
 import tempfile
 import importlib.util
@@ -98,6 +99,8 @@ spec = importlib.util.spec_from_file_location(
     "m2probe", os.path.join(HERE, "gswz_epsm_descent_m2_probe.py")
 )
 m2 = importlib.util.module_from_spec(spec)
+_m2_wit = os.path.join(HERE, "gswz_epsm_descent_m2.witness.json")
+_m2_wit_orig = open(_m2_wit, "rb").read() if os.path.exists(_m2_wit) else None
 _cwd = os.getcwd()
 _tmp = tempfile.mkdtemp(prefix="epsm_alpha_")
 os.makedirs(os.path.join(_tmp, "computations", "probes"), exist_ok=True)
@@ -108,6 +111,10 @@ except SystemExit:
     pass
 finally:
     os.chdir(_cwd)
+    if _m2_wit_orig is not None:
+        with open(_m2_wit, "wb") as _wf:
+            _wf.write(_m2_wit_orig)
+    shutil.rmtree(_tmp, ignore_errors=True)
 
 R, sigma, teich = m2.R, m2.sigma, m2.teich
 alpha, z624 = m2.alpha_F, m2.z624
@@ -135,7 +142,11 @@ for e in range(24):
 checks["alpha_dlog_found"] = e_alpha is not None
 detail["e_alpha"] = e_alpha
 
-from math import gcd
+def gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 checks["alpha_generates_mu24"] = (
     e_alpha is not None and gcd(e_alpha, 24) == 1
@@ -256,7 +267,12 @@ from qou_substrate.witness import WitnessBuilder as _WB
 import os as _os  # noqa: E402 -- provenance stamp
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _WB.stamp_staleness_metadata(
-    witness, script_path=__file__, engine=None, q0_anchor=False)
+    witness,
+    script_path=__file__,
+    engine=None,
+    q0_anchor="independent",
+    q0_anchor_reason="exact 5-adic Q_25 Teichmuller discrete logarithm and order-24 generator test; never reads q0",
+)
 from qou_substrate.witness import atomic_write_json as _atomic_write_json
 _atomic_write_json(
     os.path.join(HERE, "gswz_epsm_alpha_teichmuller_order.witness.json"),

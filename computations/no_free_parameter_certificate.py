@@ -242,8 +242,8 @@ def _is_power_of_ten(v: float) -> bool:
     """1e3, 1e6, 1e-9 ... — unit scaling, never a physics parameter."""
     if v == 0:
         return False
-    a = abs(float(v))
-    import math
+    a = abs(float(v))  # float64-ok: AST Python numeric-literal classifier
+    import math  # float64-ok: AST power-of-10 magnitude classifier
     lg = math.log10(a)
     return abs(lg - round(lg)) < 1e-12
 
@@ -259,7 +259,7 @@ def _is_integral_float(v: float) -> bool:
     """An integer written as a float (2.0, 8.0). Gets EXACTLY the same
     scrutiny as a bare integer -- it must be in STRUCTURAL_INTS or within the
     index/exponent range -- so writing `8.0` buys no leniency over `8`."""
-    x = float(v)
+    x = float(v)  # float64-ok: AST Python numeric-literal classifier
     if abs(x - round(x)) >= 1e-12:
         return False
     n = int(round(x))
@@ -268,7 +268,7 @@ def _is_integral_float(v: float) -> bool:
 
 def _is_half_odd(v: float) -> bool:
     """x.5 with |x| <= MAX_HALF_ODD: a square-root derivative coefficient."""
-    x = float(v)
+    x = float(v)  # float64-ok: AST Python numeric-literal classifier
     if abs(x) > MAX_HALF_ODD:
         return False
     return abs(abs(x % 1.0) - 0.5) < 1e-12
@@ -407,7 +407,7 @@ def audit_module(mod: str) -> list[dict]:
         elif _is_integral_float(val) or _is_half_odd(val):
             cls = "structural_float"    # integer-as-float, or sqrt-derivative n/2
         else:
-            key = (mod, float(val), name)
+            key = (mod, float(val), name)  # float64-ok: VERDICT_LEDGER float key lookup
             cls = "adjudicated" if key in VERDICT_LEDGER else "UNTRACEABLE"
 
         if cls in ("UNTRACEABLE", "unit_conversion", "structural_float", "adjudicated"):
@@ -421,7 +421,7 @@ def audit_module(mod: str) -> list[dict]:
                 "value": val,
                 "assigned_to": name or None,
                 "class": cls,
-                "verdict": VERDICT_LEDGER.get((mod, float(val), name)),
+                "verdict": VERDICT_LEDGER.get((mod, float(val), name)),  # float64-ok: VERDICT_LEDGER float key lookup
                 "source": lines[n.lineno - 1].strip()[:120] if n.lineno <= len(lines) else "",
             })
     return findings

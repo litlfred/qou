@@ -71,7 +71,6 @@ section Voltage
 
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
-omit [DecidableEq E] in
 theorem branches_s5 (s : Sys S5 E) : ∀ t ∈ s.branches, S5Branch t := by
   intro t ht
   simp only [Sys.branches, List.mem_append, Sys.branch, List.mem_map] at ht

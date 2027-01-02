@@ -55,7 +55,7 @@ theorem dual [DecidableEq ι] (h : GenericParam a b q) {m : ℕ} (hm : m < Finty
   refine a1.eqOn_of_preconnected_of_eventuallyEq a2 hGc (z₀ := 0) ⟨by simp, by simp⟩ ?_ ⟨ht, ht'⟩
   have c1 : ContinuousAt (fun t : ℂ => ‖t‖) 0 := by fun_prop
   have c2 : ContinuousAt (fun t : ℂ => ‖t * C‖) 0 := by fun_prop
-  filter_upwards [c1.eventually (gt_mem_nhds (b := 1) (by simp)), c2.eventually (gt_mem_nhds (b := 1) (by simp))] with t h1 h2
+  filter_upwards [c1.eventually_lt_const (u := 1) (by simp), c2.eventually_lt_const (u := 1) (by simp)] with t h1 h2
   exact dual_small h hm h1 h2
 
 end QOU.QCalculus.GaroufalidisWheelerTheoremOneFour

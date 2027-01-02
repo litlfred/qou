@@ -1,4 +1,6 @@
 {
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "computedAt": "2027-01-02T10:23:22.112761+00:00",
  "distinct_sin2_theta13_at_q0": [
   "0.0",
   "0.00259780717170629",
@@ -7,6 +9,9 @@
   "6.11733592070474e-104"
  ],
  "dps": 50,
+ "durationMs": 0,
+ "engine": "mpmath",
+ "engineVersion": "mpmath 1.4.1",
  "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P2",
  "q0": "1.10997858275138080759166909561",
  "q0Anchor": "proton",
@@ -141,6 +146,9 @@
    "sin2_theta13_at_q0": "0.00259780717170629"
   }
  ],
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptFile": "pmns_theta13_hecke_deformation_probe.py",
+ "scriptHash": "6d52064f5fc1",
  "verdict": {
   "note": "value depends on which Z3 lift is taken; the strand order of the Hecke lift decides it",
   "single_value": false

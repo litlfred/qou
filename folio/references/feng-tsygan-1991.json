@@ -33,5 +33,6 @@
   },
   "DOI": "10.1007/BF02099132",
   "URL": "https://doi.org/10.1007/BF02099132",
-  "note": "Hochschild and cyclic homology of the quantum groups O_q(G) and U_q(g); the dimension drop of HH in top degree at q != 1. Cited by thm:qou-obstruction-reduction (proof, Step 2). Ingested 2026-09-15 (owner upload 8a3c9a474; the library directory is keyed by the download name 1104248094)."
+  "note": "Hochschild and cyclic homology of the quantum groups O_q(G) and U_q(g); the dimension drop of HH in top degree at q != 1. Cited by thm:qou-obstruction-reduction (proof, Step 2). Ingested 2026-09-15 (owner upload 8a3c9a474; the library directory is keyed by the download name 1104248094).",
+  "issue": "3"
 }

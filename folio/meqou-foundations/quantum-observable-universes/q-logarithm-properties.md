@@ -1,0 +1,1 @@
+The $q$-logarithm is base-ring independent: the adjoint pair $(\log_q, \exp_q)$ operates on the formal-power-series ring $\widehat{\mathbb{Z}[q]}[\![x]\!]$ over the :refterm[Habiro ring]{#meqou-geometry-and-mass:habiro-ring}, and $\log_q$ measures cosmological displacement in Hopf-algebraic units as the infinitesimal generator of the Reeb-flow holonomy.

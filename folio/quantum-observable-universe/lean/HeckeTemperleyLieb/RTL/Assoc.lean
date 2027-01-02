@@ -18,6 +18,9 @@ Builds on F16's general `pairsGo` lemmas (`RTL.Inj.pos_inv`, `bit_inv`, `fst_nod
 -/
 import HeckeTemperleyLieb.RTL.Injective
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace RTL
 
 namespace Assoc

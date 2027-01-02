@@ -1,4 +1,5 @@
 {
+  "scriptFile": "nucleus_operator_selection_sdp.py",
   "description": "Symbolic χ^λ_q(β_atomic(2, 2)) — helium-4 — for the canonical atomic braid word at H_12, per partition λ ⊢ 12.  Incrementally saved per partition so a SIGTERM/timeout mid-loop preserves work done so far.",
   "atom": "helium-4",
   "Z": 2,

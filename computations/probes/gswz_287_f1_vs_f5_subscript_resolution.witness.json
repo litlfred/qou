@@ -5,7 +5,7 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "Reads no q0. Resolves a source ambiguity in GSWZ (287) from ramification and cyclotomic field degrees; no numerical anchor of any kind is used.",
  "scriptFile": "gswz_287_f1_vs_f5_subscript_resolution_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
  "beans": [
   "qou-xx9f"
  ],
@@ -121,5 +121,9 @@
   },
   "verdict": "The (287) subscript is a typographical error for f_1: the prose one sentence earlier says f_1, only f_1 is ever defined as a series ((281)/(282)), and (287)'s own right-hand side lives in K with unramified 5-power digits, which the m = 5 fibre cannot supply."
  },
- "scope": "scope-(a) SOURCE RESOLUTION, evidenced, not a theorem. GSWZ state the (287) experiment twice and disagree: the prose on p. 56 says f_1, the display on p. 57 says f_5. Since f_5 exists as an object ((285)), the glyph cannot settle it. Settled instead from (287)'s own right-hand side, using GSWZ's coordinate-field rule after (345): the m-th fibre's coordinates lie in K[zeta_m + zeta_m^-1], which collapses to K only when phi(m) <= 2. At m = 5 that is a quadratic extension, and it is RAMIFIED at 5 (disc 5; Q_5(zeta_5) totally ramified of degree 4 by Eisenstein), so it embeds in neither unramified component of K_5 = Q_{5^2} x Q_5 and admits no clean powers-of-5 digit expansion over a K-basis. (287) prints every coefficient as exactly three coordinates against {1, alpha, alpha^2} with ordinary base-5 digits. The control re-derives GSWZ's phi(m) <= 2 boundary -- the test does not fire for m = 1, 2, 3, 4 -- so it discriminates rather than always firing. VERDICT: the printed subscript is a typo for f_1. This does NOT close qou-xx9f: the printed x^1..x^3 digits remain unreproduced under the f_1 reading, which is a normalisation question, not a fibre-identification one, and that is now the whole of the bean. Nothing wired."
+ "scope": "scope-(a) SOURCE RESOLUTION, evidenced, not a theorem. GSWZ state the (287) experiment twice and disagree: the prose on p. 56 says f_1, the display on p. 57 says f_5. Since f_5 exists as an object ((285)), the glyph cannot settle it. Settled instead from (287)'s own right-hand side, using GSWZ's coordinate-field rule after (345): the m-th fibre's coordinates lie in K[zeta_m + zeta_m^-1], which collapses to K only when phi(m) <= 2. At m = 5 that is a quadratic extension, and it is RAMIFIED at 5 (disc 5; Q_5(zeta_5) totally ramified of degree 4 by Eisenstein), so it embeds in neither unramified component of K_5 = Q_{5^2} x Q_5 and admits no clean powers-of-5 digit expansion over a K-basis. (287) prints every coefficient as exactly three coordinates against {1, alpha, alpha^2} with ordinary base-5 digits. The control re-derives GSWZ's phi(m) <= 2 boundary -- the test does not fire for m = 1, 2, 3, 4 -- so it discriminates rather than always firing. VERDICT: the printed subscript is a typo for f_1. This does NOT close qou-xx9f: the printed x^1..x^3 digits remain unreproduced under the f_1 reading, which is a normalisation question, not a fibre-identification one, and that is now the whole of the bean. Nothing wired.",
+ "scriptHash": "2182cb7e1878",
+ "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+ "computedAt": "2027-01-02T12:38:45.250978+00:00",
+ "durationMs": 0
 }

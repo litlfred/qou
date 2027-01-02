@@ -129,7 +129,7 @@ def main() -> int:
             name=f"frobenius_co_casimir_n{n}_matches_documented",
             computed=frob,
             expected=doc,
-            tolerance=1e-3,
+            tolerance="1e-3",
             source=f"knot-mass-formula-unified.md (n={n}, A={A})",
         )
 
@@ -141,7 +141,10 @@ def main() -> int:
     print("  why deuteron 6_2 fails single-term PSD-feasibility (see")
     print("  docs/audits/2026-06-02-subgoal-1-sdp-canonical-knot-run.md).")
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Frobenius co-Casimir sum m_e * sum 1/dim_q(lambda) at canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"\n  Witness: {out.name}")
     return 0
 

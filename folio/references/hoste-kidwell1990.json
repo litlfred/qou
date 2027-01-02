@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hoste-kidwell1990",
+  "type": "article-journal",
+  "title": "Dichromatic link invariants",
+  "author": [
+    {
+      "family": "Hoste",
+      "given": "Jim"
+    },
+    {
+      "family": "Kidwell",
+      "given": "Mark E."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "321",
+  "issue": "1",
+  "page": "197-229",
+  "note": "Data and the statement on the solid torus taken from the survey arXiv:2311.06556 (Theorem 9 and [22]); the article itself was not read."
+}

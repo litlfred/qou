@@ -61,9 +61,9 @@ theorem IsEigen.comp_smul {l : ℝ} {f : ℍ → ℝ} (hf : IsEigen l f) (g : GL
     rw [ofComplex_apply, ofComplex_apply_of_im_pos hz]
   -- the two cases of the sign of the determinant
   have main : ∀ z : ℍ, ContDiffAt ℝ 2 (fun w : ℂ => f (g • ofComplex w)) z ∧
-      InnerProductSpace.laplacian (fun w : ℂ => f (g • ofComplex w)) (z : ℂ) =
+      Laplacian.laplacian (fun w : ℂ => f (g • ofComplex w)) (z : ℂ) =
         (Complex.normSq (denom g z) ^ 2)⁻¹ *
-          InnerProductSpace.laplacian F ((g • z : ℍ) : ℂ) := by
+          Laplacian.laplacian F ((g • z : ℍ) : ℂ) := by
     intro z
     have hFg := hf.contDiffAt (g • z)
     have hsm : σ g (H z) = ((g • z : ℍ) : ℂ) := (coe_smul g z).symm

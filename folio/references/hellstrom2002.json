@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hellstrom2002",
+  "type": "thesis",
+  "title": "The Diamond Lemma for Power Series Algebras",
+  "author": [
+    {
+      "family": "Hellström",
+      "given": "Lars"
+    }
+  ],
+  "publisher": "Umeå University",
+  "genre": "Doctoral thesis",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "note": "Checked against OpenAlex (Umeå University DiVA record) on 2026-12-27: title, author, institution and year. A later framework by the same author is hellstrom2007diamond. Not ingested into library/."
+}

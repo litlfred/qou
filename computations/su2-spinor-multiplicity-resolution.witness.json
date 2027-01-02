@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T02:09:04.002014+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2027-01-02T15:07:40.520922+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "spin_ladder_(2)",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 117,
+  "durationMs": 115,
   "computation": "su2-spinor-multiplicity-resolution",
   "scriptFile": "su2_spinor_multiplicity_resolution.py",
   "scriptHash": "d43ccb6cd304",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptCommitSha": "9cd6824af687405c94b955f11707b3a552398be3",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

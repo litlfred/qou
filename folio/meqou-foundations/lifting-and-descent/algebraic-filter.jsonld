@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-algebraic-filter",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:algebraic-filter",
+  "kind": "remark",
+  "title": "The algebraic filter",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-weight-space-decomposition",
+    "papers/meqou-foundations/blocks/def-algebraic-filter-classification"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-algebraic-filter-classification",
+  "tags": [
+    "fermion",
+    "boson",
+    "algebraic-filter",
+    "curvature"
+  ],
+  "text": "algebraic-filter.md",
+  "provenance": "authored"
+}

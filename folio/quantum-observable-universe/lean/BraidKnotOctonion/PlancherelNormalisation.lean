@@ -58,12 +58,12 @@ theorem numSYT_diagram_eq_sytDim (k : ℕ) (p : Nat.Partition k) :
     numSYT ((SpechtClassification.partitionEquivYoungIndex k p).diagram)
       = sytDim (p.parts.sort (· ≥ ·)) := by
   rw [RSKBurnsideDischarge.diagram_partitionEquiv k p]
-  show numSYT (YoungDiagram.ofRowLens (p.parts.sort (· ≥ ·)) (Multiset.sort_sorted _ _)) = _
+  show numSYT (YoungDiagram.ofRowLens (p.parts.sort (· ≥ ·)) (Multiset.pairwise_sort _ _).sortedGE) = _
   rw [SYTEncodingBridge.numSYT_eq_numStandardYoungTableaux,
     ← QOU.Mathlib.SYTEnum.numSYTenum_eq_numStandardYoungTableaux
-        (p.parts.sort (· ≥ ·)) (Multiset.sort_sorted _ _),
+        (p.parts.sort (· ≥ ·)) (Multiset.pairwise_sort _ _),
     ← YoungDiagramKernelDimPos.sytDim_eq_numSYTenum (p.parts.sort (· ≥ ·))
-        (Multiset.sort_sorted _ _) (SpechtClassification.sorted_parts_pos k p)]
+        (Multiset.pairwise_sort _ _) (SpechtClassification.sorted_parts_pos k p)]
 
 /-- **The reindexing**, over Mathlib's `Nat.Partition` (no dependency on the red custom-`Partition`
 file): the enumerator's `Finset` sums like `Finset.univ`.
@@ -83,7 +83,7 @@ theorem sum_toFinset_eq_sum_natPartition {M : Type*} [AddCommMonoid M] (k : ℕ)
   · -- surjective
     intro p _
     refine ⟨p.parts.sort (· ≥ ·), List.mem_toFinset.mpr ?_, ?_⟩
-    · refine mem_partsFuel _ k k k ?_ ?_ ?_ (Multiset.sort_sorted _ _) ?_
+    · refine mem_partsFuel _ k k k ?_ ?_ ?_ (Multiset.pairwise_sort _ _) ?_
       · rw [← Multiset.sum_coe, Multiset.sort_eq]; exact p.parts_sum
       · exact SpechtClassification.sorted_parts_pos k p
       · intro x hx

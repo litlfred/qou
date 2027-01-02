@@ -80,7 +80,7 @@ theorem near_energy (h : E3 → ℝ) (hh : Integrable h) (hm : Measurable h) (r1
           div_le_div_of_nonneg_left (by positivity) (by positivity) hxy2
         have t2 : 2 * r2 - 2 * r1 ^ 3 / r2 ^ 2 ≤ 2 * P := by
           have : 2 * r2 - 2 * r1 ^ 3 / r2 ^ 2 = 2 * ((r2 ^ 3 - r1 ^ 3) / r2 ^ 2) := by field_simp
-          rw [this, hP]; gcongr; linarith
+          rw [this, hP]; gcongr <;> linarith
         linarith
       have : 0 ≤ (2 * π / 3) * (y - x) := by have := sub_nonneg.2 hxy; positivity
       have k0 : 0 ≤ (x + y) - 2 * r1 ^ 3 / (x * y) := by
@@ -143,7 +143,7 @@ theorem near_energy (h : E3 → ℝ) (hh : Integrable h) (hm : Measurable h) (r1
       intro w
       obtain ⟨i2, e2⟩ := newton_ball r2 (by linarith) (x - w)
       obtain ⟨_, e1⟩ := newton_ball r1 h1 (x - w)
-      rw [integral_diff Metric.isOpen_ball.measurableSet i2 (Metric.ball_subset_ball h12), e2, e1]
+      rw [setIntegral_sdiff Metric.isOpen_ball.measurableSet i2 (Metric.ball_subset_ball h12), e2, e1]
     simp_rw [eL, eR]
     have hc : ∀ w y : E3, x - w - y = x - y - w := fun w y => sub_right_comm _ _ _
     have hψm : Measurable fun r : ℝ => ballPotential r2 r - ballPotential r1 r := by
@@ -168,7 +168,7 @@ theorem near_energy (h : E3 → ℝ) (hh : Integrable h) (hm : Measurable h) (r1
           refine i2.congr_fun (fun y _ => ?_) Metric.isOpen_ball.measurableSet; simp only [hc]
         refine ⟨i2'.mono_set diff_subset, ?_⟩
         simp_rw [hc']
-        rw [integral_diff Metric.isOpen_ball.measurableSet i2 (Metric.ball_subset_ball h12), e2, e1]
+        rw [setIntegral_sdiff Metric.isOpen_ball.measurableSet i2 (Metric.ball_subset_ball h12), e2, e1]
       refine ⟨Filter.Eventually.of_forall fun w => (hin w).1, ?_⟩
       refine Integrable.congr (f := fun w => ballPotential r2 ‖x - w‖ - ballPotential r1 ‖x - w‖) ?_
         (Filter.Eventually.of_forall fun w => ((hin w).2).symm)
@@ -219,7 +219,7 @@ theorem near_energy (h : E3 → ℝ) (hh : Integrable h) (hm : Measurable h) (r1
     obtain ⟨_, e1⟩ := newton_ball r1 h1 x
     have iA : IntegrableOn (fun y => 1 / ‖x - y‖) S := i2.mono_set diff_subset
     have eA : ∫ y in S, 1 / ‖x - y‖ = ballPotential r2 ‖x‖ - ballPotential r1 ‖x‖ := by
-      rw [integral_diff Metric.isOpen_ball.measurableSet i2 (Metric.ball_subset_ball h12), e2, e1]
+      rw [setIntegral_sdiff Metric.isOpen_ball.measurableSet i2 (Metric.ball_subset_ball h12), e2, e1]
     haveI : IsFiniteMeasure (volume.restrict S) := isFiniteMeasure_restrict.2 hSfin.ne
     have iB : IntegrableOn (fun y => ballPotential Δ ‖x - y‖ / V) S := by
       refine Integrable.of_bound (C := 2 * π * Δ ^ 2 / V)

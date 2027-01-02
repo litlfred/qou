@@ -57,7 +57,7 @@ theorem isDehn_of : D.IsDehn fun x => (PresentedGroup.of x : D.DehnGroup x₀) :
     have h : (PresentedGroup.mk (D.dehnRels x₀)) ((FreeGroup.of (c, 0))⁻¹ * FreeGroup.of (c, 1) *
         ((FreeGroup.of (c, 2))⁻¹ * FreeGroup.of (c, 3))) = 1 :=
       PresentedGroup.one_of_mem (Or.inr (Or.inl ⟨c, rfl⟩))
-    simpa only [map_mul, map_inv] using h
+    exact h
 
 theorem of_base : (PresentedGroup.of x₀ : D.DehnGroup x₀) = 1 :=
   PresentedGroup.one_of_mem (Or.inr (Or.inr rfl))
@@ -97,10 +97,10 @@ theorem above_map (b : Bool) (i : Fin (n + 1)) : (r.map φ).above w b i = φ (r.
 theorem dehn_map {r : RegionLabels n Δ} (hr : w.Dehn r) : w.Dehn (r.map φ) := by
   refine ⟨?_, fun i hi => ?_, congrArg φ hr.closed⟩
   · have := congrArg φ hr.first
-    simpa only [map_mul, map_inv, map_one] using this
+    (have hsf := this; simp only [map_mul, map_inv, map_one] at hsf ⊢; exact hsf)
   · have := congrArg φ (hr.cross i hi)
     rw [above_map, above_map]
-    simpa only [map_mul, map_inv, map_one] using this
+    (have hsf := this; simp only [map_mul, map_inv, map_one] at hsf ⊢; exact hsf)
 
 theorem cornerLab_map (x : Fin (n + 1) × Fin 4) :
     cornerLab w (r.map φ) x = φ (cornerLab w r x) := by

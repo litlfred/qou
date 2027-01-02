@@ -273,14 +273,12 @@ theorem IsPass.baseChange {T : TensorTower R M} {C : Fin 2 × Fin 2 → Fin 2 ×
     (T.baseChange S).IsPass (fun x y => algebraMap R S (C x y)) fun m i j => (L m i j).baseChange S where
   zero i j v := by
     induction v with
-    | zero => simp
     | add x y hx hy => rw [map_add, hx, hy]; split_ifs <;> simp
     | tmul s x => rw [LinearMap.baseChange_tmul, H.zero]; split_ifs <;> simp
   succ m i a j v := by
     have e : ∀ a, (T.baseChange S).put a m = (T.put a m).baseChange S := fun a => by fin_cases a <;> rfl
     simp only [e]
     induction v with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy, smul_add, Finset.sum_add_distrib]
     | tmul s x => simp [LinearMap.baseChange_tmul, H.succ, TensorProduct.tmul_add]
 

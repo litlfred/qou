@@ -41,7 +41,7 @@ def m42e0 (d : R) (v : Fin 9 → R) : Fin 9 → R :=
 
 theorem m42e0_eq (v : Fin 9 → R) : kop (tlE1S6D2 q qi) v = m42e0 (q + qi) v := by
   funext a
-  rw [kop_apply]
+  refine (kop_apply (tlE1S6D2 q qi) v a).trans ?_
   fin_cases a <;> simp [tlE1S6D2, m42e0, Fin.sum_univ_succ] <;> try ring
 
 /-- `E_1` on a vector, with loop value `d`. -/
@@ -50,7 +50,7 @@ def m42e1 (d : R) (v : Fin 9 → R) : Fin 9 → R :=
 
 theorem m42e1_eq (v : Fin 9 → R) : kop (tlE2S6D2 q qi) v = m42e1 (q + qi) v := by
   funext a
-  rw [kop_apply]
+  refine (kop_apply (tlE2S6D2 q qi) v a).trans ?_
   fin_cases a <;> simp [tlE2S6D2, m42e1, Fin.sum_univ_succ] <;> try ring
 
 /-- `E_2` on a vector, with loop value `d`. -/
@@ -59,7 +59,7 @@ def m42e2 (d : R) (v : Fin 9 → R) : Fin 9 → R :=
 
 theorem m42e2_eq (v : Fin 9 → R) : kop (tlE3S6D2 q qi) v = m42e2 (q + qi) v := by
   funext a
-  rw [kop_apply]
+  refine (kop_apply (tlE3S6D2 q qi) v a).trans ?_
   fin_cases a <;> simp [tlE3S6D2, m42e2, Fin.sum_univ_succ] <;> try ring
 
 /-- `E_3` on a vector, with loop value `d`. -/
@@ -68,7 +68,7 @@ def m42e3 (d : R) (v : Fin 9 → R) : Fin 9 → R :=
 
 theorem m42e3_eq (v : Fin 9 → R) : kop (tlE4S6D2 q qi) v = m42e3 (q + qi) v := by
   funext a
-  rw [kop_apply]
+  refine (kop_apply (tlE4S6D2 q qi) v a).trans ?_
   fin_cases a <;> simp [tlE4S6D2, m42e3, Fin.sum_univ_succ] <;> try ring
 
 /-- `E_4` on a vector, with loop value `d`. -/
@@ -77,7 +77,7 @@ def m42e4 (d : R) (v : Fin 9 → R) : Fin 9 → R :=
 
 theorem m42e4_eq (v : Fin 9 → R) : kop (tlE5S6D2 q qi) v = m42e4 (q + qi) v := by
   funext a
-  rw [kop_apply]
+  refine (kop_apply (tlE5S6D2 q qi) v a).trans ?_
   fin_cases a <;> simp [tlE5S6D2, m42e4, Fin.sum_univ_succ] <;> try ring
 
 theorem m42sq0 : kop (tlE1S6D2 q qi) * kop (tlE1S6D2 q qi) = (q + qi) • kop (tlE1S6D2 q qi) := by

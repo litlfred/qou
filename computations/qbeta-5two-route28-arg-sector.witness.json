@@ -100,5 +100,14 @@
     "so_the_margins_were": "an artefact of the uniform window, not of the mathematics.",
     "still_open": "the bridge from 'three complex roots satisfying the Vieta relations' to 'a real root in (0,1) plus a conjugate pair (or three reals)'. That is algebra, not analysis, and it is stated as hypotheses in the Lean file rather than assumed silently. hcont's consumer is NOT closed by this file.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route28_arg_sector_probe.py",
+  "scriptHash": "fa3262e6e20e",
+  "scriptCommitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "commitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "engine": "python",
+  "computedAt": "2027-01-02T12:04:22.840735+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact 5_2 knot argument-sector Stokes geometry; no q0 calibration pin enters the computation."
 }

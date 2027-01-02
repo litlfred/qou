@@ -66,7 +66,7 @@ theorem cocycle_AvU_eq_V (γ : SL(2, ℤ)) {z u τ : ℂ} (hτ : 0 < τ.im) :
     fin_cases i <;> fin_cases k <;> simp [a, b, c, d]
   have hM : IsUnit (AvM z u τ).det := by
     have h := congrArg (·.det) hsq
-    simp only at h
+    (try simp only at h)
     exact isUnit_iff_exists_inv.mpr ⟨_, by simpa using h⟩
   exact cocycle_eq_of_monodromy_modular kappa kappa AvU V AvM γ hj rfl rfl hlaw hV hM
 

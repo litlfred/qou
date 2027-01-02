@@ -2,6 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import Mathlib.Topology.Algebra.Polynomial
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyLe
 import QOU.Transcendental.MathlibExt.CompositeEulerMaclaurin
 
@@ -45,7 +46,7 @@ theorem abs_integral_sub_sum_gaussPoly_le {a : ℝ} (ha : 0 < a) (p : ℝ[X]) (�
     (fun x _ => hasDerivAt_gaussPoly a (gaussDIter a p 1) x)
     (fun x _ => hasDerivAt_gaussPoly a (gaussDIter a p 2) x)
     (fun x _ => hasDerivAt_gaussPoly a (gaussDIter a p 3) x)
-    (by unfold gaussPoly; fun_prop : Continuous (gaussPoly a (gaussDIter a p 4))).continuousOn
+    (by unfold gaussPoly; exact (Polynomial.continuous _).mul (by fun_prop) : Continuous (gaussPoly a (gaussDIter a p 4))).continuousOn
     (fun x _ => abs_gaussPoly_le ha _ x)
   simp only [mul_one, one_pow, one_mul, gaussDIter] at h ⊢
   convert h using 3

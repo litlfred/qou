@@ -374,12 +374,12 @@ def main() -> int:
         "near-miss is reported, not suppressed. auditOnly; comparison to "
         "observed; no fit; nothing wired.")
     w.add_assertion("zeta12_calibration",
-                    computed=d12, expected=0.0, tolerance=0.05,
+                    computed=d12, expected=0.0, tolerance="0.05",
                     source="frame check: the zeta12 pole is recovered, so "
                            "the pole map is read in the right frame")
     w.add_assertion("reality_line_populated",
                     computed=ref["im_dev"], expected=0.0,
-                    tolerance=0.10,
+                    tolerance="0.1",
                     source="a Pade pole sits on the line Im zeta = Vol")
     # Was `expected=d_ggm` -- the measured value as its own expectation, so it
     # passed however far V3_measured sat from BOTH candidates (bean qou-3e5m).
@@ -430,7 +430,10 @@ def main() -> int:
                   "rel": mp.nstr(s["rel"], 6)} for s in scan],
     })
     w.add_data("verdict", verdict)
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure 5_2 Borel-Pade pole and asymptotic V_3 hyperbolic volume study; reads no value of q0.",
+    })
     print("\n  witness written")
 
     return 0 if (g0 and g1 and g2) else 1

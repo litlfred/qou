@@ -28,7 +28,7 @@ theorem exists_regular_avoid {Ω : Set (Fin 3 → ℝ)} (hΩ : IsOpen Ω) {u : (
   -- the maps
   let F : ι → (Fin 3 → ℝ) → SL2C := fun j y => G j (y 0) * rotation (halfCircle (y 1))
   let F' : ι' → (Fin 3 → ℝ) → SL2C := fun j y => (G' j (y 0) * rotation (halfCircle (y 1)))⁻¹
-  have hc : ∀ {f : ℝ → ℂ} (i : Fin 3), ContDiff ℝ 2 f → ContDiff ℝ 2 fun y : Fin 3 → ℝ => f (y i) := fun i h => h.comp (contDiff_apply ℝ ℝ i)
+  have hc : ∀ {f : ℝ → ℂ} (i : Fin 3), ContDiff ℝ 2 f → ContDiff ℝ 2 fun y : Fin 3 → ℝ => f (y i) := fun i h => h.comp (contDiff_apply ℝ (fun _ : Fin 3 => ℝ) i)
   have hprod : ∀ {G : ℝ → SL2C}, (∀ a b, ContDiff ℝ 2 fun x => G x a b) → ∀ a b, ContDiff ℝ 2 fun y : Fin 3 → ℝ =>
       (G (y 0) * rotation (halfCircle (y 1))) a b := fun h a b => by
     simp only [mul_entry]

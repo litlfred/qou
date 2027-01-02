@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-atomic-q-reeb-universal-rho",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:atomic-q-reeb-universal-rho",
+  "kind": "remark",
+  "title": "Reading: one universal scale ρ on the atomic q-Reeb object (Lever 3)",
+  "cites": [
+    "references/ame2020"
+  ],
+  "tags": [
+    "mass-theory",
+    "q-reeb",
+    "binding",
+    "lever-3",
+    "reading"
+  ],
+  "text": "atomic-q-reeb-universal-rho.md",
+  "provenance": "authored"
+}

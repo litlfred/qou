@@ -19,8 +19,8 @@ open SSet
 variable {n : ℕ} {Z : TopCat.{u}} {z : Z}
 
 theorem coord_one_dim (t : simplex.{u} 1) : (t.down.1 0 : ℝ) + t.down.1 1 = 1 := by
-  have h : ∑ i : Fin 2, t.down.1 i = 1 := t.down.2
+  have h : ∑ i : Fin 2, t.down.1 i = 1 := sum_eq_one t
   rw [Fin.sum_univ_two] at h
-  exact_mod_cast h
+  exact h
 
 end TopCat

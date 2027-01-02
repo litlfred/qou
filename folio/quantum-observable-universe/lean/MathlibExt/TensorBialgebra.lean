@@ -152,12 +152,12 @@ noncomputable def compose (M : W →ₗ[R] Z ⊗[R] B) (N : V →ₗ[R] W ⊗[R]
 theorem hat_compose (M : W →ₗ[R] Z ⊗[R] B) (N : V →ₗ[R] W ⊗[R] C) (x : TensorAlgebra R V) :
     hat (compose M N) x =
       TensorProduct.assoc R (TensorAlgebra R Z) B C ((hat M).toLinearMap.rTensor C (hat N x)) := by
-  have h : hat (compose M N) = (Algebra.TensorProduct.assoc R R (TensorAlgebra R Z) B C).toAlgHom.comp
+  have h : hat (compose M N) = (Algebra.TensorProduct.assoc R R R (TensorAlgebra R Z) B C).toAlgHom.comp
       ((Algebra.TensorProduct.map (hat M) (AlgHom.id R C)).comp (hat N)) := by
     refine TensorAlgebra.hom_ext (LinearMap.ext fun x => ?_)
     have key : ∀ z : W ⊗[R] C, (TensorAlgebra.ι R).rTensor (B ⊗[R] C)
         (TensorProduct.assoc R Z B C (M.rTensor C z)) =
-        (Algebra.TensorProduct.assoc R R (TensorAlgebra R Z) B C)
+        (Algebra.TensorProduct.assoc R R R (TensorAlgebra R Z) B C)
           ((Algebra.TensorProduct.map (hat M) (AlgHom.id R C)) ((TensorAlgebra.ι R).rTensor C z)) := by
       intro z
       induction z using TensorProduct.induction_on with
@@ -169,7 +169,10 @@ theorem hat_compose (M : W →ₗ[R] Z ⊗[R] B) (N : V →ₗ[R] W ⊗[R] C) (x
         | tmul z b => simp
         | add s t hs ht => simp only [add_tmul, map_add, hs, ht]
       | add s t hs ht => simp only [map_add, hs, ht]
-    simpa [compose] using key (N x)
+    first
+      | exact key (N x)
+      | (have k := key (N x); simp [compose] at k ⊢; exact k)
+      | (simp only [compose]; exact key (N x))
   rw [h]; rfl
 
 /-- Change of the coefficient algebra. -/
@@ -255,9 +258,9 @@ theorem push_map_right (f : C →ₐ[R] D) (M : W →ₗ[R] Z ⊗[R] B) (N : V �
 
 theorem push_assoc_compose {U : Type*} [AddCommGroup U] [Module R U] (L : Z →ₗ[R] U ⊗[R] B)
     (M : W →ₗ[R] Z ⊗[R] C) (N : V →ₗ[R] W ⊗[R] D) :
-    push (Algebra.TensorProduct.assoc R R B C D).toAlgHom (compose (compose L M) N) =
+    push (Algebra.TensorProduct.assoc R R R B C D).toAlgHom (compose (compose L M) N) =
       compose L (compose M N) := by
-  have h : (Algebra.TensorProduct.assoc R R B C D).toAlgHom.toLinearMap.lTensor U ∘ₗ
+  have h : (Algebra.TensorProduct.assoc R R R B C D).toAlgHom.toLinearMap.lTensor U ∘ₗ
       (TensorProduct.assoc R U (B ⊗[R] C) D).toLinearMap ∘ₗ
         (TensorProduct.assoc R U B C).toLinearMap.rTensor D =
       (TensorProduct.assoc R U B (C ⊗[R] D)).toLinearMap ∘ₗ
@@ -290,7 +293,7 @@ theorem push_rid_compose (M : V →ₗ[R] W ⊗[R] B) :
 
 /-- If `Δ` carries `M` to `M ∘ M`, the two ways to apply it twice agree on `M`. -/
 theorem push_coassoc {M : V →ₗ[R] V ⊗[R] B} {Δ : B →ₐ[R] B ⊗[R] B} (h : push Δ M = compose M M) :
-    push ((Algebra.TensorProduct.assoc R R B B B).toAlgHom.comp
+    push ((Algebra.TensorProduct.assoc R R R B B B).toAlgHom.comp
       ((Algebra.TensorProduct.map Δ (AlgHom.id R B)).comp Δ)) M =
       push ((Algebra.TensorProduct.map (AlgHom.id R B) Δ).comp Δ) M := by
   rw [push_comp, push_comp, push_comp, h, push_map_left, push_map_right, h, push_assoc_compose]
@@ -488,7 +491,7 @@ noncomputable def freeLift (M : V →ₗ[R] V ⊗[R] B) : FreeCoef R V →ₐ[R]
 theorem push_freeLift (M : V →ₗ[R] V ⊗[R] B) : push (freeLift M) (freeGen R V) = M :=
   LinearMap.ext fun x => coef_ext fun ξ => by
     refine (map_coef _ _ _).symm.trans ?_
-    rw [coef_freeGen]; simp [freeLift]
+    rw [coef_freeGen]; simp [freeLift]; rfl
 
 /-- A map `V → V ⊗ B` that carries `t` to `t` gives an algebra map. -/
 noncomputable def lift (M : V →ₗ[R] V ⊗[R] B) (hM : Carries t t M) : TensorBialgebra t →ₐ[R] B :=
@@ -634,9 +637,10 @@ theorem tensorFamily_gaugeRigid (a b : ι) : (tensorFamily V T).GaugeRigid a b :
   change CarriesLin (T a) (T b) g'.toLinearMap at hg'
   obtain ⟨P, hP⟩ := exists_point (g'.trans g.symm) (hg'.trans hg.symm)
   refine ⟨P, (covers_conj_iff hφ hφ' P).mpr ⟨LinearEquiv.refl R _, Covers.refl _, ?_⟩⟩
-  rw [hP]
+  erw [hP]
   exact LinearEquiv.ext fun x => (g.apply_symm_apply (g' x)).symm
 
+set_option backward.isDefEq.respectTransparency false in
 open CategoryTheory in
 /-- **Terminal objects.** A pair is terminal up to gauge if and only if its base is terminal and its
 module with tensors is isomorphic to every member of the family. -/

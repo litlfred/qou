@@ -15,7 +15,11 @@ Archimedean step: T3 `QOU.Eightfold.ButruilleNK.Flag.evalL_apply`
 
 namespace QOU.Eightfold.ButruilleNK.Flag
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open MathlibExt.FlagFrame NormedSpace
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 /-- The algebra of the continuous complex linear maps of `ℂ³`. -/
 abbrev End3 := C3 →L[ℂ] C3

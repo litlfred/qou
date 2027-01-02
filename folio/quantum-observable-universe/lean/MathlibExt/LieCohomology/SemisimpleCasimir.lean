@@ -2,6 +2,7 @@ import MathlibExt.LieCohomology.CasimirHomotopy
 import MathlibExt.CartanCriterion
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.Algebra.Lie.InvariantForm
+import Mathlib.LinearAlgebra.Matrix.BilinearForm
 
 /-!
 # The Casimir operator of a module of a semisimple Lie algebra
@@ -17,6 +18,8 @@ Schur's lemma it is bijective (`exists_invariantPair_bijective`).
 set_option autoImplicit false
 
 namespace LieCohomology
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 open Finset Function Module LieAlgebra LieAlgebra.CartanCriterion
 
@@ -107,7 +110,7 @@ theorem exists_invariantPair_bijective [LieModule.IsIrreducible K L M]
     rw [hS] at hxS
     simpa using hxS
   let BI : LinearMap.BilinForm K I := B.restrict I.toSubmodule
-  have hBI : BI.Nondegenerate := fun x h => Subtype.ext (hrad x x.2 fun y hy => h ⟨y, hy⟩)
+  have hBI : BI.Nondegenerate := .ofSeparatingLeft fun x h => Subtype.ext (hrad x x.2 fun y hy => h ⟨y, hy⟩)
   let b := Module.finBasis K I
   let b' := BI.dualBasis hBI b
   have hd : ∀ i j, B (b' i) (b j) = if j = i then 1 else 0 := fun i j =>

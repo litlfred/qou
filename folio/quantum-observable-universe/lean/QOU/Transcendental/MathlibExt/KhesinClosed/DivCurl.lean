@@ -26,7 +26,7 @@ theorem divE_curlE {a : V3 → V3} (ha : ContDiff ℝ 1 a) (hc : ContDiff ℝ 1 
     unfold divE
     refine continuous_finset_sum _ fun i _ => ?_
     have : Continuous fun x => fderiv ℝ (curlE a) x (ee i) :=
-      (hc.continuous_fderiv le_rfl).clm_apply continuous_const
+      (hc.continuous_fderiv one_ne_zero).clm_apply continuous_const
     exact (EuclideanSpace.proj i : V3 →L[ℝ] ℝ).continuous.comp this
   have hz : ∀ φ : V3 → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
       ∫ x, φ x • divE (curlE a) x = 0 := by
@@ -38,25 +38,26 @@ theorem divE_curlE {a : V3 → V3} (ha : ContDiff ℝ 1 a) (hc : ContDiff ℝ 1 
       intro i
       have e : (fun x => φ x * fderiv ℝ (curlE a) x (ee i) i) = fun x =>
           φ x * fderiv ℝ (fun y => curlE a y i) x (ee i) := funext fun x => by
-        rw [fderiv_coord (hc.differentiable le_rfl x) i]
+        rw [fderiv_coord (hc.differentiable one_ne_zero x) i]
       rw [e]
       refine integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable ?_ ?_ ?_
-        (hφ1.differentiable le_rfl) ((hck i).differentiable le_rfl)
-      · exact (((hφ1.continuous_fderiv le_rfl).clm_apply continuous_const).mul
+        (fun x _ => hφ1.differentiable one_ne_zero x)
+        (fun x _ => (hck i).differentiable one_ne_zero x)
+      · exact (((hφ1.continuous_fderiv one_ne_zero).clm_apply continuous_const).mul
           (hck i).continuous).integrable_of_hasCompactSupport
             (hs.fderiv_apply (𝕜 := ℝ) (ee i)).mul_right
-      · exact (hφ.continuous.mul (((hck i).continuous_fderiv le_rfl).clm_apply
+      · exact (hφ.continuous.mul (((hck i).continuous_fderiv one_ne_zero).clm_apply
           continuous_const)).integrable_of_hasCompactSupport hs.mul_right
       · exact (hφ.continuous.mul (hck i).continuous).integrable_of_hasCompactSupport hs.mul_right
     have i1 : ∀ i, Integrable fun x => φ x * fderiv ℝ (curlE a) x (ee i) i := fun i =>
       (hφ.continuous.mul ((EuclideanSpace.proj i : V3 →L[ℝ] ℝ).continuous.comp
-        ((hc.continuous_fderiv le_rfl).clm_apply
+        ((hc.continuous_fderiv one_ne_zero).clm_apply
           continuous_const))).integrable_of_hasCompactSupport hs.mul_right
     have i2 : ∀ i j k, Integrable fun x => fderiv ℝ φ x (ee i) * pd a j k x := fun i j k => by
       have hc1 : Continuous fun x => pd a j k x :=
         (EuclideanSpace.proj k : V3 →L[ℝ] ℝ).continuous.comp
-          ((ha.continuous_fderiv le_rfl).clm_apply continuous_const)
-      exact (((hφ1.continuous_fderiv le_rfl).clm_apply continuous_const).mul
+          ((ha.continuous_fderiv one_ne_zero).clm_apply continuous_const)
+      exact (((hφ1.continuous_fderiv one_ne_zero).clm_apply continuous_const).mul
         hc1).integrable_of_hasCompactSupport (hs.fderiv_apply (𝕜 := ℝ) (ee i)).mul_right
     simp only [divE, smul_eq_mul, Finset.mul_sum]
     rw [integral_finset_sum _ fun i _ => i1 i]

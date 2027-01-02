@@ -179,7 +179,7 @@ def main() -> int:
         isotopes[atom] = (blocks, n, AME_B[atom])
 
     print(f"Loaded {len(isotopes)} isotopes: {', '.join(isotopes)}")
-    print(f"m_e = {float(M_E_MEV)} MeV\n")
+    print(f"m_e = {mp.nstr(M_E_MEV, 12)} MeV\n")
 
     TOL = mp.mpf("0.05")  # 5 % per-isotope tolerance for a "hit"
     results = {}
@@ -208,21 +208,21 @@ def main() -> int:
             err = (B_pred - B) / B
             per[atom] = {"B_pred_MeV": fmt(B_pred),
                          "B_AME_MeV": fmt_datum(B, _ISO_SIG[atom]),
-                         "rel_err": float(err)}
+                         "rel_err": float(err)}  # float64-ok: frozen witness JSON float field (zero-drift)
             worst = max(worst, abs(err))
         closes_all = worst <= TOL
         any_rule_closes_all = any_rule_closes_all or closes_all
         results[rule_name] = {"kind": kind, "global_scale": fmt(scale),
-                              "worst_rel_err": float(worst),
+                              "worst_rel_err": float(worst),  # float64-ok: frozen witness JSON float field (zero-drift)
                               "closes_all_within_5pct": bool(closes_all),
                               "per_isotope": per}
-        print(f"── {rule_name}  [{kind}]  scale={float(scale):.4g}")
+        print(f"── {rule_name}  [{kind}]  scale={mp.nstr(scale, 4)}")
         for atom in isotopes:
             p = per[atom]
-            print(f"    {atom:<10} B_pred={float(mp.mpf(p['B_pred_MeV'])):8.4f}  "
-                  f"AME={float(mp.mpf(p['B_AME_MeV'])):8.4f}  "
+            print(f"    {atom:<10} B_pred={mp.nstr(mp.mpf(p['B_pred_MeV']), 6):>8}  "
+                  f"AME={mp.nstr(mp.mpf(p['B_AME_MeV']), 6):>8}  "
                   f"err={p['rel_err']*100:+8.2f}%")
-        print(f"    worst |err| = {float(worst)*100:.2f}%  "
+        print(f"    worst |err| = {mp.nstr(worst * 100, 5)}%  "
               f"→ closes all 4 within 5%: {closes_all}\n")
 
     w = WitnessBuilder("probe-volume-wedderburn-delta-lambda", engine="mpmath")
@@ -248,7 +248,10 @@ def main() -> int:
                 "reproduce all four bindings; the principled q-6j saddle "
                 "volume remains the candidate to compute next."),
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates volume-weighted Wedderburn delta_lambda rules using proton-pinned y-lambda and atom-chi witnesses",
+    })
     print(f"Witness: {out}")
     print(f"\nany rule closes all 4 within 5%: {any_rule_closes_all}")
     return 0

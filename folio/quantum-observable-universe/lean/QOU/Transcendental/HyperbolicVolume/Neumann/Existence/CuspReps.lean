@@ -29,7 +29,7 @@ theorem exists_cusp_reps {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 →
       (∀ g ∈ C, ∃ b : ℂ, b ≠ 0 ∧ ‖b‖ ≤ T g ∧ g * transl b * g⁻¹ ∈ Γ) ∧
       (∀ g ∈ C, ∀ g' ∈ C, ∀ γ ∈ Γ, ∀ p ∈ upperHalfSpace, ∀ p' ∈ upperHalfSpace, T g < p 2 → T g' < p' 2 → γ • g • p = g' • p' → g = g') ∧
       ∀ p ∈ upperHalfSpace, (∃ γ : Γ, γ • p ∈ K) ∨ ∃ g ∈ C, ∃ γ ∈ Γ, ∃ q ∈ upperHalfSpace, 2 * T g < q 2 ∧ γ • p = g • q := by
-  haveI : DecidableEq SL2C := fun a b => decidable_of_iff (∀ i j, a i j = b i j) ⟨sl_ext, fun e _ _ => by rw [e]⟩
+  haveI : DecidableEq SL2C := fun a b => decidable_of_iff (a.1 = b.1) Subtype.ext_iff.symm
   have hex : ∀ g : SL2C, ∃ b : ℂ, b ≠ 0 ∧ ((∃ b' : ℂ, b' ≠ 0 ∧ g * transl b' * g⁻¹ ∈ Γ) → g * transl b * g⁻¹ ∈ Γ) := fun g => by
     by_cases hc : ∃ b' : ℂ, b' ≠ 0 ∧ g * transl b' * g⁻¹ ∈ Γ
     · obtain ⟨b, h1, h2⟩ := hc

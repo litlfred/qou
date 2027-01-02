@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-trace-ratio-observable",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:trace-ratio-observable",
+  "kind": "proposition",
+  "title": "Cancellation in the ratio of parent and daughter Markov traces",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
+  ],
+  "examples": [
+    "papers/meqou-empirics/blocks/ex-hadron-half-life-verification",
+    "papers/meqou-empirics/blocks/rem-hadron-half-life-regimes",
+    "papers/meqou-empirics/blocks/ex-half-life-shell-worked",
+    "papers/meqou-empirics/blocks/ex-tritium-decay-knot-equation",
+    "papers/meqou-empirics/blocks/ex-nitrogen-14-threading",
+    "papers/meqou-empirics/blocks/ex-terminal-resolution-cz"
+  ],
+  "tags": [
+    "markov-trace",
+    "half-life",
+    "generator-volume",
+    "ratio"
+  ],
+  "leanRef": "qou:QOU.Archimedean.trace_ratio_observable_of_local",
+  "text": "trace-ratio-observable.md",
+  "leanSource": "trace-ratio-observable.lean",
+  "provenance": "authored"
+}

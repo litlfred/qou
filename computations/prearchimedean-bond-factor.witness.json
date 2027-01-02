@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-16T19:53:56.476935+00:00",
-  "commitSha": "6465362ef2e7902778c4f8796f81286e3aeb81bc",
+  "computedAt": "2027-01-02T14:28:12.372951+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "symbolic_f_bond_matches_numeric_at_q0",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 169,
+  "durationMs": 210,
   "computation": "prearchimedean-bond-factor",
   "scriptFile": "prearchimedean_bond_factor.py",
-  "scriptHash": "120254ce5c75",
-  "scriptCommitSha": "6465362ef2e7902778c4f8796f81286e3aeb81bc",
+  "scriptHash": "07ac373f401b",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,10 +30,11 @@
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

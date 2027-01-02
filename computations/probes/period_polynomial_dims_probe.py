@@ -50,7 +50,9 @@ if __name__ == "__main__":
         out.append({"w": w, "dim_W": dw, "dim_S_w_plus_2": ds,
                     "matches_2dimS_plus_1": dw == 2 * ds + 1})
         print(w, dw, ds, dw == 2 * ds + 1)
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped({"probe": "period_polynomial_dims", "arithmetic": "exact (sympy)",
+               "rows": out, "all_match": all(r["matches_2dimS_plus_1"] for r in out)}, "independent", "exact/symbolic computation; reads no q0 anchor")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy", q0_anchor="independent")
     with open(__file__.replace(".py", ".witness.json"), "w") as f:
-        json.dump(q0_stamped({"probe": "period_polynomial_dims", "arithmetic": "exact (sympy)",
-                   "rows": out, "all_match": all(r["matches_2dimS_plus_1"] for r in out)}, "independent", 'exact/symbolic computation; reads no q0 anchor'),
-                  f, indent=2)
+        json.dump(_payload, f, indent=2)

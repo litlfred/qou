@@ -39,5 +39,7 @@ if __name__ == "__main__":
             ok &= a == b
             out["rows"].append({"n": n, "l": l, "R0": str(a), "dirac_check": str(b), "equal": a == b})
     out["G1"] = "holds" if ok else "fails"
-    atomic_write_json(Path(__file__).resolve().parent / "r0.witness.json", q0_stamped(out, "independent",
-        reason="reads no value of q0: exact rational Dirac alpha^2 Z^4 centroid coefficients"), indent=1)
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "independent", reason="reads no value of q0: exact rational Dirac alpha^2 Z^4 centroid coefficients")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy", q0_anchor="independent")
+    atomic_write_json(Path(__file__).resolve().parent / "r0.witness.json", _payload, indent=1)

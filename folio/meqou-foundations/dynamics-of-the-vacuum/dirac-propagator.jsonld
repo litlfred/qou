@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-dirac-propagator",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dirac-propagator",
+  "kind": "proposition",
+  "title": "The Dirac propagator from the square of the Dirac operator",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-odd-dirac-operator",
+    "papers/meqou-foundations/blocks/thm-odd-dirac-square-laplacian"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-dirac-propagator"
+  ],
+  "cites": [
+    "references/bjorkendrell1964",
+    "references/connes1994"
+  ],
+  "tags": [
+    "dirac",
+    "propagator",
+    "laplacian",
+    "green-function",
+    "ring-level"
+  ],
+  "leanRef": "qou:MathlibExt.DiracPropagator.dirac_propagator",
+  "text": "dirac-propagator.md",
+  "provenance": "authored"
+}

@@ -27,7 +27,7 @@ theorem ne_zero_of_ofMap {f : X → ℂ} {hf} (h : ofMap f hf ≠ 0) (p : X) : �
   rw [Ne, ofMap_eq_zero] at h
   push_neg at h
   obtain ⟨q, hq⟩ := h
-  exact eventually_ne_zero (fun p => (hf p).dichotomy) hq p
+  exact eventually_ne_zero (fun p => (hf p).dichotomy) (fun h' => hq (h'.mono fun x hx hne => hne hx)) p
 
 end MeroFun
 

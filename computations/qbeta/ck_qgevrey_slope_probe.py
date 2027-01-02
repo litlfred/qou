@@ -55,6 +55,12 @@ Ref: QOU.Mathlib.QGevreyOrder.IsQGevreyOrder
 
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import json
 from pathlib import Path
 
@@ -128,17 +134,17 @@ def main() -> int:
 
     for r in (a, b):
         print(f"--- {r['name']} ---")
-        print("  ratio      :", " ".join(f"{float(mpf(v)):.4g}"
+        print("  ratio      :", " ".join(f"{_df(mpf(v)):.4g}"
                                           for v in r["ratios"].values()))
-        print("  q-Gevrey s :", " ".join(f"{float(mpf(v)):.3g}"
+        print("  q-Gevrey s :", " ".join(f"{_df(mpf(v)):.3g}"
                                           for v in r["qgevrey_slope_estimates"].values()))
-        print("  |c_k u^k|  :", " ".join(f"{float(mpf(v)):.3g}"
+        print("  |c_k u^k|  :", " ".join(f"{_df(mpf(v)):.3g}"
                                           for v in r["ladder_terms_abs_ck_uk"].values()))
         print(f"  slope turning over: {r['slope_turning_over']}   "
               f"ladder terms decay: {r['ladder_terms_decay']}")
 
-    print(f"\nlog10(1/u) = {float(log10(1 / U))}   (AGENTS.md truncation constant: 2.07)")
-    print(f"1/u        = {float(1 / U)}   (dataset B ratio from k=6: 117.4)")
+    print(f"\nlog10(1/u) = {_df(log10(1 / U))}   (AGENTS.md truncation constant: 2.07)")
+    print(f"1/u        = {_df(1 / U)}   (dataset B ratio from k=6: 117.4)")
 
     witness = {
         "computation": "ck-qgevrey-slope-probe",

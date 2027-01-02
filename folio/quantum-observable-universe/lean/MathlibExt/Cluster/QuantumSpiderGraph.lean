@@ -3,6 +3,9 @@ import MathlibExt.Cluster.QuantumSpiderMove
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Sum
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Quantum Hamiltonians of a ribbon graph and the spider move
 
@@ -197,7 +200,7 @@ theorem quantize_partition (s : E → Fin 2 ⊕ O) (t : E → B) (v : E → Λ) 
 theorem Homog.sum {h : Λ →+ ℤ} {n : ℤ} {κ : Type*} (S : Finset κ) {f : κ → AddMonoidAlgebra R Λ}
     (hf : ∀ k, Homog h n (f k)) : Homog h n (∑ k ∈ S, f k) := by
   intro v hv
-  rw [Finsupp.finset_sum_apply] at hv
+  rw [AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply] at hv
   obtain ⟨k, -, hk⟩ := exists_ne_zero_of_sum_ne_zero hv
   exact hf k v hk
 

@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/circle-modes-miss-atomic-shells",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/circle-modes-miss-atomic-shells"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6bfec9fdff5f",
+          "ts": "5a64e7e5f5bf"
+        },
+        "result": "pass",
+        "evidence": "Against circle_modes_miss_shells, over a nontrivial commutative ring with a finite index set for the c*r component functions. Item 1 is conjunct 1: rank |I|(2n-1) for frequencies |k| < n. Item 2 is conjunct 2: for n >= 2 this is neither n^2 nor 2n^2, for every index set. Item 3 is conjunct 3: rank 2|I| for a single frequency l >= 1, and this is not 2l+1. The page states it for real sections in sines and cosines; the passage to complex powers z^k is in the narrative proof, not in Lean. The hydrogen numbers in the discussion are the standard ones and are not used in the proof.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T19:54:56.000Z",
+        "reviewed_sha": "ee1e0eb219459644e8d7cf00483294da9df0899b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "6bfec9fdff5f",
+          "ts": "5a64e7e5f5bf"
+        },
+        "result": "pass",
+        "evidence": "Against circle_modes_miss_shells, over a nontrivial commutative ring with a finite index set for the c*r component functions. Item 1 is conjunct 1: rank |I|(2n-1) for frequencies |k| < n. Item 2 is conjunct 2: for n >= 2 this is neither n^2 nor 2n^2, for every index set. Item 3 is conjunct 3: rank 2|I| for a single frequency l >= 1, and this is not 2l+1. The page states it for real sections in sines and cosines; the passage to complex powers z^k is in the narrative proof, not in Lean. The hydrogen numbers in the discussion are the standard ones and are not used in the proof.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T19:54:56.000Z",
+        "reviewed_sha": "ee1e0eb219459644e8d7cf00483294da9df0899b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

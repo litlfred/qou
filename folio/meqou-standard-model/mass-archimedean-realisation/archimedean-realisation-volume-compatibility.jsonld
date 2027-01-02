@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-archimedean-realisation-volume-compatibility",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:archimedean-realisation-volume-compatibility",
+  "kind": "remark",
+  "title": "The hyperbolic volume at the archimedean place: the figure-eight knot, and what is open",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture",
+    "papers/meqou-foundations/blocks/rem-generating-functions-solve-reeb-flow",
+    "papers/meqou-foundations/blocks/def-q-dilogarithm",
+    "papers/meqou-geometry-and-mass/blocks/prop-thurston-volume-additivity",
+    "papers/meqou-standard-model/blocks/def-archimedean-realization-functor",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class",
+  "cites": [
+    "references/kashaev1997",
+    "references/murakami-murakami2001"
+  ],
+  "tags": [
+    "archimedean-realisation",
+    "habiro-ring",
+    "hyperbolic-volume",
+    "volume-conjecture",
+    "tau-infty"
+  ],
+  "text": "archimedean-realisation-volume-compatibility.md",
+  "provenance": "authored"
+}

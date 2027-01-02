@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hashizume1958",
+  "type": "article-journal",
+  "title": "On the uniqueness of the decomposition of a link",
+  "author": [
+    {
+      "family": "Hashizume",
+      "given": "Yoko"
+    }
+  ],
+  "container-title": "Osaka Mathematical Journal",
+  "volume": "10",
+  "page": "283-300",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "note": "Checked against zbMATH (Zbl 0106.16704): title, author and pages on 2026-12-27. Not ingested into library/. zbMATH dates the entry 1959; the Lean comment gives Osaka Math. J. 10 (1958)."
+}

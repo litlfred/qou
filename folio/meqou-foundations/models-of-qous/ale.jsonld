@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ex-ale",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:ale",
+  "kind": "example",
+  "title": "ALE links",
+  "uses": [
+    "papers/meqou-foundations/blocks/ex-c-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/ex-reeb-decomposition"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-aether-parameter",
+  "cites": [
+    "references/boyer-galicki1999",
+    "references/dragomir-tomassini2006",
+    "references/mckay1980graphs"
+  ],
+  "tags": [
+    "ale",
+    "orbifold",
+    "mckay-correspondence"
+  ],
+  "text": "ale.md",
+  "provenance": "authored"
+}

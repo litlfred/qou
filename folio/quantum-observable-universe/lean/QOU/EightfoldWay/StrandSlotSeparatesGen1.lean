@@ -100,9 +100,15 @@ def smCharge : Gen1Quark → ℚ
 theorem slotCharge_values :
     slotCharge colour = 1 / 3 ∧ slotCharge colIso3 = 2 / 3 ∧
       slotCharge colIso4 = -(1 / 3) ∧ slotCharge colCol = -(2 / 3) := by
-  obtain ⟨hc, -, -, hcc, h3, h4, -⟩ := charges_at_one_sixth (K := ℚ)
-  exact ⟨hc 0 (by decide), h3 0 (by decide), h4 0 (by decide),
-    hcc 0 1 (by decide) (by decide)⟩
+  let u3 : ℚˣ := Units.mk0 (3 : ℚ) (by norm_num)
+  have h := charges_at_one_sixth u3 (by simp [u3])
+  have hα : ⅟(2 : ℚ) * ((u3⁻¹ : ℚˣ) : ℚ) = 1 / 6 := by simp [u3, invOf_eq_inv]; norm_num
+  have hi3 : ((u3⁻¹ : ℚˣ) : ℚ) = 1 / 3 := by simp [u3]
+  dsimp only at h
+  rw [hα, hi3] at h
+  obtain ⟨hc, -, -, hcc, h3, h4, -⟩ := h
+  exact ⟨hc 0 (by decide), by rw [slotCharge, h3 0 (by decide)]; norm_num,
+    h4 0 (by decide), by rw [slotCharge, hcc 0 1 (by decide) (by decide)]; norm_num⟩
 
 /-- **The slot charge, sign-flipped by the dual flag, is each state's charge.** -/
 theorem charge_from_slot (x : Gen1Quark) :
@@ -117,9 +123,15 @@ theorem charge_colour_independent (i j : Fin 5) (hi : i.1 < 3) (hj : j.1 < 3) :
       qWeight10 (1 / 6 : ℚ) i 4 = slotCharge colIso4 ∧
       qWeight10 (1 / 6 : ℚ) i j = slotCharge colCol := by
   obtain ⟨h1, h2, h3, h4⟩ := slotCharge_values
-  obtain ⟨hc, -, -, hcc, k3, k4, -⟩ := charges_at_one_sixth (K := ℚ)
+  let u3 : ℚˣ := Units.mk0 (3 : ℚ) (by norm_num)
+  have h := charges_at_one_sixth u3 (by simp [u3])
+  have hα : ⅟(2 : ℚ) * ((u3⁻¹ : ℚˣ) : ℚ) = 1 / 6 := by simp [u3, invOf_eq_inv]; norm_num
+  have hi3 : ((u3⁻¹ : ℚˣ) : ℚ) = 1 / 3 := by simp [u3]
+  dsimp only at h
+  rw [hα, hi3] at h
+  obtain ⟨hc, -, -, hcc, k3, k4, -⟩ := h
   rw [h1, h2, h3, h4]
-  exact ⟨hc i hi, k3 i hi, k4 i hi, hcc i j hi hj⟩
+  exact ⟨hc i hi, (k3 i hi).trans (by norm_num), k4 i hi, (hcc i j hi hj).trans (by norm_num)⟩
 
 /-- **The strand slot separates the first-generation quark states.**
 1. Slot and dual flag together are injective on the eight states; the slot alone is not.

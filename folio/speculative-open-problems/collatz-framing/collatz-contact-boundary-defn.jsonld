@@ -15,7 +15,7 @@
   "title": "Orbit $[2]_q$-contact average and heuristic contact locus",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-collatz",
-    "papers/quantum-observable-universe/blocks/def-two-q-adic-valuation"
+    "papers/meqou-foundations/blocks/def-skein-two-q-adic-valuation"
   ],
   "tags": [
     "collatz",

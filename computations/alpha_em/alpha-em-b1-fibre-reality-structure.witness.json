@@ -3,8 +3,8 @@
   "description": "Bean B1 (qou-qcz1): the anti-holomorphic ingredient of the tau-correspondence is the fibre parameter conjugation rho: q->conj(q) \u2014 Hodge-type through the nome (tau->-conj tau), = bar pointwise on |q|=1 (brick 3's exchange was rho's restriction), fixes q0 (fibre-only doubling), and completes the type-consistent dictionary. Conjugation pairs with rho, not the transpose. B2 = the functorial statement. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-b1-fibre-reality-structure.md",
   "tier": "symbolic-exact (sympy; nome analytic types + circle restriction + degenerate actions)",
-  "computedAt": "2026-12-20T21:32:54.238856+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2027-01-02T12:57:42.173477+00:00",
+  "commitSha": "a85069166b4881c52955fd229ed9859149fe1fc7",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_b1_fibre_reality_structure_probe.py",
@@ -47,7 +47,7 @@
     "next": "B2 (qou-tq20): the functorial statement tau(rho) = Hodge conjugation",
     "scope_guard": "derives NO clause; no fit; nothing wired; 1/(8pi) stays phase-4"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

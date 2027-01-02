@@ -56,11 +56,11 @@ theorem exists_maurerCartan_map {Θ : W → W →L[ℝ] L} {Ω : V → V →L[�
       t1.eventually (hΘ.eventually (by simp)), t2.eventually (hΩ.eventually (by simp))]
       with p k1 k2 k3 k4 k5 h k
     obtain ⟨E, hE⟩ := k3
-    have dΘ := (k4.differentiableAt one_le_two).hasFDerivAt
-    have dΩ := (k5.differentiableAt one_le_two).hasFDerivAt
+    have dΘ := (k4.differentiableAt two_ne_zero).hasFDerivAt
+    have dΩ := (k5.differentiableAt two_ne_zero).hasFDerivAt
     have dI : HasFDerivAt (fun x => (Ω x).inverse) (fderiv ℝ (fun x => (Ω x).inverse) p.2) p.2 := by
       have h1 : ContDiffAt ℝ 2 ContinuousLinearMap.inverse (Ω p.2) := hE ▸ contDiffAt_map_inverse E
-      exact ((h1.comp p.2 k5).differentiableAt one_le_two).hasFDerivAt
+      exact ((h1.comp p.2 k5).differentiableAt two_ne_zero).hasFDerivAt
     have e1 (v : V) : (Ω p.2).inverse (Ω p.2 v) = v := by
       rw [← hE, ContinuousLinearMap.inverse_equiv]; exact E.symm_apply_apply v
     have e2 (l : L) : Ω p.2 ((Ω p.2).inverse l) = l := by

@@ -29,7 +29,7 @@ theorem Surgery.extendedClass_mem (M : Surgery B) (hM : ∀ j, M.lam j = 0) {p q
     · exact ⟨h2.1, h2.2.1⟩
     · rw [hM, zero_re] at h2
       exact absurd h2 (lt_irrefl 0)
-  haveI : IsAddTorsionFree ℂ := IsAddTorsionFree.of_noZeroSMulDivisors_int inferInstance
+  haveI : IsAddTorsionFree ℂ := inferInstance
   have key := sum_alternating_eq_zero h B.basis.int exteriorPower.wedge exteriorPower.wedge_self ht (fun j => by rw [eval_sub_mul, hc.l, (h0 j).2]; ring)
     fun j => by rw [eval_sub_mul, hc.m, (h0 j).1]; ring
   refine AddMonoidHom.mem_ker.2 (Eq.trans ?_ key)

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-jones-value-of-a-link-at-i",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jones-value-of-a-link-at-i",
+  "kind": "proposition",
+  "title": "The Jones polynomial of a link at $t = i$ is zero or a power of $\\sqrt2$, up to sign",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-arf-invariant-from-the-jones-polynomial",
+    "papers/meqou-foundations/blocks/prop-jones-polynomial-of-a-knot-near-one"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-jones-value-of-a-link-at-i"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/murakami1986"
+  ],
+  "tags": [
+    "jones-polynomial",
+    "linking-number",
+    "quadratic-form"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.jones_fourth_root_links",
+  "text": "jones-value-of-a-link-at-i.md",
+  "provenance": "authored"
+}

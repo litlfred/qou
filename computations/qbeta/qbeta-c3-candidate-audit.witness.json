@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T11:33:07.246258+00:00",
-  "commitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T03:55:33.882918+00:00",
+  "commitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "assertions": [
     {
       "name": "no_existing_candidate_predicts_c_3_eq_neg_2_structurally",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2274,
+  "durationMs": 224,
   "computation": "qbeta-c3-candidate-audit",
   "scriptFile": "qbeta_c3_candidate_audit.py",
-  "scriptHash": "58f3ecb165a0",
-  "scriptCommitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
+  "scriptHash": "18a3bf4f1582",
+  "scriptCommitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -131,5 +134,8 @@
       "empirical_c3_target": -2,
       "j_hopf_q0_value": "-2.0437062085325219894020193356773883097682139607135"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates N=3 c_3 candidate Taylor audit and J_Hopf(q0) at canonical proton anchor q_parameter.Q_50_DIGIT_STR",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

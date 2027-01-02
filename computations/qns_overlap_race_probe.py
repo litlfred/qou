@@ -16,7 +16,7 @@ model-level; the PDE-level uniformity of the model is the remaining question.
 Run: python3 -u computations/qns_overlap_race_probe.py 2>&1 | tee /tmp/qns_race.log
 """
 from __future__ import annotations
-import math, sys
+import math, sys  # float64-ok: exploratory q-NS vortex overlap ODE diagnostic (no substrate q0)
 from pathlib import Path
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
@@ -90,7 +90,13 @@ def main() -> None:
     w.add_data("finding",
                "Race DECIDED in-model: u_overlap = 1-(V1_0/d0^2)^(1/2) < 1 always; "
                "pair channel branch B for every positive core size. Scope (a).")
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exploratory q-NS vortex overlap ODE scaling diagnostic; "
+            "no substrate q0 read"
+        ),
+    })
     print("Saved witness: qns-overlap-race-probe.witness.json")
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 
 Producer for `prop:neutron-prediction-comparison` and its table block
 `tbl:neutron-prediction-comparison-table-data`
-(folio/quantum-observable-universe/observations/).  Before this script the
+(folio/meqou-empirics/observations/).  Before this script the
 block's table had NO producer, and its constant c = 0.01497 traced to no chain
 stated in the corpus (bean qou-opjb).
 

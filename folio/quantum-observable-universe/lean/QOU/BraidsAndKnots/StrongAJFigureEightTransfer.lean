@@ -81,7 +81,8 @@ theorem recOp_eq : recOp k = monomial 2 (h₀ k * y₁ • a₁ k) +
 
 /-- The coefficients of a sum. -/
 theorem coeffAt_add' {A : Type*} [CommRing A] [MulSemiringAction Ldeg A] (f g : QuantumTorus A)
-    (n : ℤ) : coeffAt (f + g) n = coeffAt f n + coeffAt g n := coeff_add f g _
+    (n : ℤ) : coeffAt (f + g) n = coeffAt f n + coeffAt g n :=
+  DFunLike.congr_fun (coeff_add f g) _
 
 /-- The coefficients of `Â`, one by one. -/
 theorem coeffAt_recOp (n : ℤ) : coeffAt (recOp k) n = (if n = 2 then h₀ k * y₁ • a₁ k else 0) +
@@ -245,8 +246,8 @@ theorem span_recIdeal_fractionRing_eq :
     letI := fractionAction (Coef k)
     Ideal.span (mapCoef (algebraMap (Coef k) (FractionRing (Coef k))) fractionAction_algebraMap ''
         recIdeal (colouredJones (k := k))) =
-      Ideal.span {mapCoef (algebraMap (Coef k) (FractionRing (Coef k))) fractionAction_algebraMap
-        (recOp k)} := by
+      Ideal.span {(mapCoef (algebraMap (Coef k) (FractionRing (Coef k))) fractionAction_algebraMap
+        (recOp k))} := by
   letI := fractionAction (Coef k)
   refine span_recIdeal_eq (nonZeroDivisors (Coef k)) _ (IsFractionRing.injective _ _) ?_
   refine IsLocalization.map_units (FractionRing (Coef k))

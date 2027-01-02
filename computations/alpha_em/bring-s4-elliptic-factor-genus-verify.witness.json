@@ -3,8 +3,8 @@
   "description": "AG-backed verification for the \u03b1_EM 1/(8\u03c0) magnitude leg: genus(Bring/S\u2084)=1 (H^{1,0}=std=(4,1) from the canonical {\u03a3x\u1d62=0} embedding; corpus confirmed, prior genus-0 was a wrong-monodromy artifact), and the algebraic route to \u03c4_E is obstructed (single-root invariant Y=x\u2085\u2075/e\u2085 \u21d2 genus-0 artifact t=Y/(1\u2212Y)\u2075). \u03c4_E needs the numerical period matrix (period-blocked here). Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-bring-s4-elliptic-factor-genus-and-period-block.md",
   "tier": "structural-exact (computational group theory: dim(std^H) invariant-differentials formula; symbolic resultant for the genus-0 artifact)",
-  "computedAt": "2026-12-20T21:33:50.445766+00:00",
-  "commitSha": "2079e4041b05d543803aa9054d0a72cd84523850",
+  "computedAt": "2027-01-02T12:58:38.818350+00:00",
+  "commitSha": "a85069166b4881c52955fd229ed9859149fe1fc7",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "bring_s4_elliptic_factor_genus_verify.py",
@@ -48,7 +48,7 @@
     "remaining_step": "numerical period matrix of the genus-4 Bring curve \u2192 \u03c4_E \u2192 j(E); corpus-flagged tool-blocked (conjugate singularities), needs Sage/Magma or a bespoke mpmath period computation",
     "scope_guard": "does NOT compute \u03c4_E/q\u2080, no 8\u03c0, wires nothing, no tier change; scope-(a)"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

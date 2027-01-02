@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-vacuum-ring-strand",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vacuum-ring-strand",
+  "kind": "proposition",
+  "title": "The strand of degree two over the vacuum ring is the aether ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/cor-vacuum-ring",
+    "papers/meqou-foundations/blocks/def-snake-identity"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-vacuum-ring-strand"
+  ],
+  "cites": [
+    "references/bichon2003"
+  ],
+  "tags": [
+    "vacuum-ring",
+    "aether-ring",
+    "volume-form",
+    "hopf-algebra",
+    "chirality",
+    "classical-limit"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.VacuumRingStrand.vacuum_ring_strand_every_item",
+  "text": "vacuum-ring-strand.md",
+  "provenance": "authored"
+}

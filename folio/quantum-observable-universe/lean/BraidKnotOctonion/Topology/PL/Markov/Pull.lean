@@ -54,7 +54,7 @@ lemma rad_pos_seg {x y z : Fin 3 → ℝ} (h : 0 < turn x y) (hz : z ∈ segment
 lemma exists_rad_lt (hS : S.Finite) (h : ∀ e ∈ S, 0 < turn e.1 e.2) :
     ∃ d, 0 < d ∧ ∀ e ∈ S, ∀ z ∈ segment ℝ e.1 e.2, d ≤ rad z := by
   have hK := hS.isCompact_biUnion (f := fun e => segment ℝ e.1 e.2) fun e _ => by
-    have := (Set.toFinite {e.1, e.2}).isCompact_convexHull
+    have := (Set.toFinite {e.1, e.2}).isCompact_convexHull (𝕜 := ℝ)
     rwa [convexHull_pair] at this
   rcases (⋃ e ∈ S, segment ℝ e.1 e.2).eq_empty_or_nonempty with h0 | h0
   · refine ⟨1, one_pos, fun e he z hz => ?_⟩

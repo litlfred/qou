@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T12:57:03.921649+00:00",
-  "commitSha": "d5b4e87f4c56d47886952c030e8692c0934031b2",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:57:02.730029+00:00",
+  "commitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "assertions": [
     {
       "name": "lambda_1_reproduces_the_casson_invariant",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 7,
   "computation": "mu-p-sigma235-ohtsuki-resolution",
   "scriptFile": "mu_p_sigma235_ohtsuki_resolution_probe.py",
-  "scriptHash": "bfbf21a4fd27",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "6c64373a8634",
+  "scriptCommitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,11 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

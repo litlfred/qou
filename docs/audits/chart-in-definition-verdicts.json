@@ -194,6 +194,7 @@
  },
  "def:confined-particle": {
   "counts": {
+   "matrix": 2,
    "normal-form": 3,
    "order": 1
   },
@@ -340,13 +341,6 @@
   "reason": "a composite of morphisms; the words occur in an example",
   "verdict": "sound"
  },
- "def:fundamental-object": {
-  "counts": {
-   "matrix": 1
-  },
-  "reason": "a morphism with snake identities; the word names the determinant",
-  "verdict": "sound"
- },
  "def:gibbs-weight": {
   "counts": {
    "basis": 1
@@ -441,13 +435,6 @@
   "reason": "the Casimir element does not depend on the basis that writes it",
   "verdict": "sound"
  },
- "def:lepton-number-categorical": {
-  "counts": {
-   "normal-form": 2
-  },
-  "reason": "counts the steps of a chosen sequence of crossing changes on a normal form",
-  "verdict": "depends"
- },
  "def:local-cohomology-group": {
   "counts": {
    "chart": 1
@@ -473,8 +460,8 @@
   "counts": {
    "matrix": 1
   },
-  "reason": "signs of the trace pairings with the permutation braids; no basis. The matrix is a theorem (prop:stability-matrix-form)",
-  "verdict": "sound"
+  "reason": "on origin/main still writes NF decomposition x = sum x_i b_i and Gram matrix G x >= 0 (pending PR #21410 restatement)",
+  "verdict": "depends"
  },
  "def:markov-axiom-recursive-ascent": {
   "counts": {
@@ -613,14 +600,6 @@
   "reason": "the words name the coordinate ring and coend",
   "verdict": "sound"
  },
- "def:quantum-universe": {
-  "counts": {
-   "chart": 1,
-   "order": 1
-  },
-  "reason": "the order comes from the braiding; the other word names a coordinate algebra",
-  "verdict": "sound"
- },
  "def:quaternionic-spectral-resolvents": {
   "counts": {
    "basis": 2
@@ -670,8 +649,8 @@
    "matrix": 1,
    "normal-form": 1
   },
-  "reason": "signs of the trace pairings with the permutation braids; no basis. The matrix is a theorem (prop:stability-matrix-form)",
-  "verdict": "sound"
+  "reason": "on origin/main still defines stability via Gram matrix G(q) x(K, q) >= 0 in normal-form basis (pending PR #21410 restatement)",
+  "verdict": "depends"
  },
  "def:standard-part-functor": {
   "counts": {
@@ -717,8 +696,8 @@
    "matrix": 1,
    "normal-form": 1
   },
-  "reason": "signs of the trace pairings with the permutation braids; no basis. The matrix is a theorem (prop:stability-matrix-form)",
-  "verdict": "sound"
+  "reason": "on origin/main still references normal-form coordinate vector x(K, q) and Gram matrix G(q) (pending PR #21410 restatement)",
+  "verdict": "depends"
  },
  "def:virtual-subword": {
   "counts": {

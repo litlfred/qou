@@ -87,5 +87,6 @@
    ]
   }
  ],
- "verdict": "newton_fails_at_theta_0.0375000"
+ "verdict": "newton_fails_at_theta_0.0375000",
+ "scriptFile": "leray_dss_logphase_search.py"
 }

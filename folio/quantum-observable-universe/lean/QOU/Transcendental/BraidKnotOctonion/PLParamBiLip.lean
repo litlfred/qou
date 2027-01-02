@@ -77,7 +77,7 @@ lemma IsSimple.not_sameRay (hQ : Q.IsSimple) (i : Fin (Q.n + 1)) :
   have : (r₁ / (r₁ + r₂)) • (Q.v i - Q.v j) = 0 := by
     have := hmem; simp only [x] at this
     exact add_eq_left.mp this
-  rcases smul_eq_zero.mp this with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero this with h | h
   · exact (div_pos h₁ hpos).ne' h
   · exact hu h
 

@@ -1,6 +1,5 @@
 import QOU.Transcendental.MassTheory.Fig8PeriodConjecture
-import Mathlib.RingTheory.Real.Irrational
-
+import Mathlib.NumberTheory.Real.Irrational
 /-!
 # `Fig8SmallStatements`, step 1 of 5: `Fig8NoRelationDeg.mono`
 

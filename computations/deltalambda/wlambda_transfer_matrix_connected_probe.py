@@ -109,14 +109,16 @@ def q_factorial(n):
 
 def dim_classical(lam):
     """Ordinary dimension dim(lambda) = #SYT via the integer hook-length formula."""
-    import math
     n = sum(lam)
     lam_c = conj(lam)
     denom = 1
     for i, row in enumerate(lam):
         for j in range(row):
             denom *= (row - j) + (lam_c[j] - i) - 1
-    return math.factorial(n) // denom
+    nfact = 1
+    for k in range(2, n + 1):
+        nfact *= k
+    return nfact // denom
 
 
 def w_lambda(n):

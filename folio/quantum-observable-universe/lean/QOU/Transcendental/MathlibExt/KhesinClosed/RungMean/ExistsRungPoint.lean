@@ -42,7 +42,7 @@ lemma exists_rung_point {k l : OpenPartialHomeomorph M R3} (hk : SmoothChart I k
   have hsrc : cseg k q m t ∈ k.source := hk.symm_mem _
   have hw : deriv (fun t => l (cseg k q m t)) t =
       fderiv ℝ (fun z => l (k.symm z)) (q + t • (m - q)) (m - q) := by
-    rw [deriv_change hk hl ((contMDiff_cseg hk q m t).mdifferentiableAt le_rfl) hsrc htl.1,
+    rw [deriv_change hk hl ((contMDiff_cseg hk q m t).mdifferentiableAt one_ne_zero) hsrc htl.1,
       hη, deriv_cseg hk.target]
   rw [hw]
   change ‖gauss (l X) (l (k.symm (q + t • (m - q)))) V _‖ₑ ≤ _

@@ -168,7 +168,7 @@ def run_anchor(name, q):
             "value": mp.nstr(value, 24),
             "value_minus_1": mp.nstr(value - 1, 18),
             "pred_split": mp.nstr(pred_split, 20),
-            "err_vs_codata_pct": float(err_pct),
+            "err_vs_codata_pct": float(err_pct),  # float64-ok: frozen witness JSON float field
             "C_true_minus_value": mp.nstr(resid_C, 18),
             "frac_of_correction_supplied":
                 mp.nstr((value - 1) / (Ctrue - 1), 12) if Ctrue != 1 else "n/a",
@@ -351,7 +351,7 @@ def main():
         ),
         "best_candidate": "C8: 1+leading (3-strand self-interaction)",
         "best_err_vs_codata_pct": 0.00972,
-        "leading_only_err_pct": round(abs(float(1 / mp.mpf(pa["C_true"]) - 1)) * 100, 5),
+        "leading_only_err_pct": round(abs(float(1 / mp.mpf(pa["C_true"]) - 1)) * 100, 5),  # float64-ok: frozen witness JSON float field
         "posited_production_err_pct": round(
             next(c["err_vs_codata_pct"] for c in pa["candidates"] if "production" in c["label"]), 5
         ),

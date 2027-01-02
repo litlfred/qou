@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.ConnectedSum.SumUnique
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSum.UniformBall
+import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
 set_option autoImplicit false
 

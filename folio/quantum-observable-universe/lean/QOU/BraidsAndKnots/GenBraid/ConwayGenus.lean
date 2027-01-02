@@ -33,18 +33,18 @@ variable {K : Type*} [CommRing K] [IsDomain K] [CharZero K]
 
 /-- The two extreme coefficients of `P(q - q⁻¹)`. -/
 lemma coeff_eval_sub (P : Polynomial ℤ) (hP : P ≠ 0) :
-    (P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1))) P.natDegree ≠ 0 ∧
-      (P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1))) (-P.natDegree) ≠ 0 := by
+    (P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1))).coeff P.natDegree ≠ 0 ∧
+      (P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1))).coeff (-P.natDegree) ≠ 0 := by
   -- the powers of `q - q⁻¹`
-  have mulT : ∀ (f : K[T;T⁻¹]) (m i : ℤ), (f * T m : K[T;T⁻¹]) i = f (i - m) := fun f m i => by
-    have := AddMonoidAlgebra.mul_single_apply f 1 m i
+  have mulT : ∀ (f : K[T;T⁻¹]) (m i : ℤ), (f * T m : K[T;T⁻¹]).coeff i = f.coeff (i - m) := fun f m i => by
+    have := AddMonoidAlgebra.coeff_mul_single_apply f 1 m i
     rw [mul_one] at this; exact this
-  have pw : ∀ n : ℕ, (∀ i : ℤ, (n : ℤ) < |i| → ((T 1 - T (-1) : K[T;T⁻¹]) ^ n) i = 0) ∧ ((T 1 - T (-1) : K[T;T⁻¹]) ^ n) n = 1 ∧
-      ((T 1 - T (-1) : K[T;T⁻¹]) ^ n) (-n) = (-1) ^ n := by
+  have pw : ∀ n : ℕ, (∀ i : ℤ, (n : ℤ) < |i| → ((T 1 - T (-1) : K[T;T⁻¹]) ^ n).coeff i = 0) ∧ ((T 1 - T (-1) : K[T;T⁻¹]) ^ n).coeff n = 1 ∧
+      ((T 1 - T (-1) : K[T;T⁻¹]) ^ n).coeff (-n) = (-1) ^ n := by
     intro n
     induction n with
     | zero =>
-      have h : ∀ i : ℤ, ((T 1 - T (-1) : K[T;T⁻¹]) ^ 0) i = if 0 = i then 1 else 0 := fun i => by
+      have h : ∀ i : ℤ, ((T 1 - T (-1) : K[T;T⁻¹]) ^ 0).coeff i = if 0 = i then 1 else 0 := fun i => by
         rw [pow_zero, ← T_zero]; exact T_apply i 0
       refine ⟨fun i hi => ?_, ?_, ?_⟩
       · rw [h, if_neg]; rintro rfl; simp at hi
@@ -52,11 +52,11 @@ lemma coeff_eval_sub (P : Polynomial ℤ) (hP : P ≠ 0) :
       · rw [h]; simp
     | succ n ih =>
       obtain ⟨h1, h2, h3⟩ := ih
-      have h : ∀ i : ℤ, ((T 1 - T (-1) : K[T;T⁻¹]) ^ (n + 1)) i =
-          ((T 1 - T (-1) : K[T;T⁻¹]) ^ n) (i - 1) - ((T 1 - T (-1) : K[T;T⁻¹]) ^ n) (i + 1) := fun i => by
+      have h : ∀ i : ℤ, ((T 1 - T (-1) : K[T;T⁻¹]) ^ (n + 1)).coeff i =
+          ((T 1 - T (-1) : K[T;T⁻¹]) ^ n).coeff (i - 1) - ((T 1 - T (-1) : K[T;T⁻¹]) ^ n).coeff (i + 1) := fun i => by
         rw [pow_succ, mul_sub]
-        refine (Finsupp.sub_apply _ _ _).trans ?_
-        rw [mulT, mulT, sub_neg_eq_add]
+        refine (Finsupp.sub_apply _ _ _).trans ((congrArg₂ (· - ·) (mulT _ 1 i) (mulT _ (-1) i)).trans ?_)
+        rw [sub_neg_eq_add]
       push_cast
       refine ⟨fun i hi => ?_, ?_, ?_⟩
       · rw [h, h1, h1, sub_zero]
@@ -71,14 +71,14 @@ lemma coeff_eval_sub (P : Polynomial ℤ) (hP : P ≠ 0) :
       · rw [h, h1, show -((n : ℤ) + 1) + 1 = -n by ring, h3, pow_succ]
         · ring
         · exact lt_abs.2 (Or.inr (by omega))
-  have ev : ∀ j : ℤ, P.natDegree ≤ |j| → (P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1))) j =
-      (P.leadingCoeff : K) * ((T 1 - T (-1) : K[T;T⁻¹]) ^ P.natDegree) j := by
+  have ev : ∀ j : ℤ, P.natDegree ≤ |j| → (P.eval₂ (Int.castRingHom K[T;T⁻¹]) (T 1 - T (-1))).coeff j =
+      (P.leadingCoeff : K) * ((T 1 - T (-1) : K[T;T⁻¹]) ^ P.natDegree).coeff j := by
     intro j hj
-    have cm : ∀ (c : ℤ) (f : K[T;T⁻¹]), (Int.castRingHom K[T;T⁻¹] c * f) j = (c : K) * f j := fun c f => by
+    have cm : ∀ (c : ℤ) (f : K[T;T⁻¹]), (Int.castRingHom K[T;T⁻¹] c * f).coeff j = (c : K) * f.coeff j := fun c f => by
       have e : (Int.castRingHom K[T;T⁻¹] c * f) = c • f := (zsmul_eq_mul f c).symm
       rw [e]
-      exact (Finsupp.smul_apply c (f : ℤ →₀ K) j).trans (zsmul_eq_mul _ _)
-    rw [Polynomial.eval₂_eq_sum_range]
+      exact (Finsupp.smul_apply c f.coeff j).trans (zsmul_eq_mul _ _)
+    rw [Polynomial.eval₂_eq_sum_range, AddMonoidAlgebra.coeff_sum]
     refine (Finsupp.finset_sum_apply _ _ _).trans ?_
     rw [Finset.sum_eq_single P.natDegree]
     · exact cm _ _
@@ -94,8 +94,8 @@ lemma coeff_eval_sub (P : Polynomial ℤ) (hP : P ≠ 0) :
     exact mul_ne_zero hl (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero))
 
 /-- Multiplication by a power of `q` moves the coefficients. -/
-lemma T_mul_apply_add {R : Type*} [CommRing R] (f : R[T;T⁻¹]) (m j : ℤ) : (T m * f : R[T;T⁻¹]) (j + m) = f j := by
-  have h := AddMonoidAlgebra.mul_single_apply f 1 m (j + m)
+lemma T_mul_apply_add {R : Type*} [CommRing R] (f : R[T;T⁻¹]) (m j : ℤ) : (T m * f : R[T;T⁻¹]).coeff (j + m) = f.coeff j := by
+  have h := AddMonoidAlgebra.coeff_mul_single_apply f 1 m (j + m)
   rw [mul_one, show j + m + -m = j by ring] at h
   rw [T_mul]; exact h
 

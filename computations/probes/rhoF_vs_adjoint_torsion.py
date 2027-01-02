@@ -4,7 +4,7 @@
 Literature cross-check — NO FIT, nothing wired to production.
 
 The corpus conjecture `conj:kashaev-density-equals-sdp-multiplicity`
-(folio/quantum-observable-universe/mass-theory/
+(folio/meqou-standard-model/mass-theory/
  kashaev-density-equals-sdp-multiplicity.md) states that the *binding-density
 prefactor* ρ_F in
 
@@ -12,7 +12,7 @@ prefactor* ρ_F in
 
 — named there the "Kashaev density prefactor" — equals the joint-tower SDP
 Wedderburn multiplicity ν_SDP(K_w), a positive integer, and moreover
-ρ_F ∈ {1, 2} for every atom (prop:cpt-orbit-closure-density, Type-B
+ρ_F ∈ {1, 2} for every atom (`cpt-orbit-closure-density` (retired; record docs/audits/2026-10-11-retired-label-records.md §F), Type-B
 fold-orbit closure).
 
 The knot-theory literature identifies the *topological density selecting the
@@ -136,7 +136,7 @@ def _run_main() -> int:
         name="tau_adj_4_1_amplitude_crosscheck",
         computed=sqrt_abs_tau,
         expected=ohtsuki_amp,
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="√|τ_adj(4₁)| = 3^{-1/4} = Ohtsuki's Kashaev N^{3/2} amplitude; "
                "confirms |τ_adj(4₁)| = 1/√3 (Porti/Dubois, meridian; "
                "Ohtsuki–Takata Geom. Topol. 19 (2015) 853)",
@@ -187,7 +187,7 @@ def _run_main() -> int:
         name="vol_5_2_geometric_shape",
         computed=vol52,
         expected=vol52_ref,
-        tolerance=1e-12,
+        tolerance="1e-12",
         source="Vol(5₂) = 3·|D(z)|, z root of z³-z²+1 (disc -23); "
                "SnapPy value 2.828122088330783",
     )

@@ -1,23 +1,23 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:38:08.609208+00:00",
-  "commitSha": "727ee2499de13593061c3cb59ed1110fdeb262a2",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T02:37:59.305763+00:00",
+  "commitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "assertions": [
     {
       "name": "correction_is_small",
       "computed": "0.00000000000285178752113701854333668388243083309259693324091990210804945",
-      "expected": 0.0,
+      "expected": 0,
       "passed": true,
       "tolerance": "0.0001"
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 12,
   "computation": "proton-brane-tower-correction-probe",
   "scriptFile": "proton_brane_tower_correction_probe.py",
-  "scriptHash": "5c122de5a4a0",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "a721c6906239",
+  "scriptCommitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,15 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

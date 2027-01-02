@@ -94,7 +94,8 @@ private theorem pow_inj_of_mul_eq {q c : K} (hq : IsUnit q) (hgen : GenericUnits
 theorem map_raiseEnd {S : Type*} [CommRing S] (φ : K →+* S) (q qi : K) (i j : Fin d)
     (v : Tensor K d n) (a : Fin n → Fin d) :
     φ (raiseEnd q qi n i j v a) = raiseEnd (φ q) (φ qi) n i j (fun c => φ (v c)) a := by
-  rw [raiseEnd, raiseEnd, endOf_apply, endOf_apply, map_sum, ← raiseOp_map φ q qi i j]
+  change φ (∑ b, raiseOp q qi i j a b * v b) = ∑ b, raiseOp (φ q) (φ qi) i j a b * φ (v b)
+  rw [map_sum, ← raiseOp_map φ q qi i j]
   exact sum_congr rfl fun c _ => map_mul φ _ _
 
 variable {q qi : K} (hqi : q * qi = 1) (hgen : GenericUnits q)
@@ -119,7 +120,7 @@ theorem content_of_hw_word {μ : Fin d → ℕ} {v : Tensor K d n} (hv : v ∈ h
   change (∏ k, (fun y => if y = x then q else (1 : K)) (a k)) * v a = _ at h1
   rw [prod_eq_prod_pow_content (fun y => if y = x then q else (1 : K)) a] at h1
   simp only [ite_pow, one_pow, prod_ite_eq', mem_univ, if_true] at h1
-  exact pow_inj_of_mul_eq (isUnit_of_mul_eq_one q qi hqi) hgen ha h1
+  exact pow_inj_of_mul_eq (IsUnit.of_mul_eq_one (a := q) qi hqi) hgen ha h1
 
 omit hqi hgen in
 theorem mem_hw_word {q qi : K} {μ : Fin d → ℕ} {v : Tensor K d n} (h : ∀ a, v a ≠ 0 → content a = μ)
@@ -190,7 +191,9 @@ theorem hw_dword_ne_bot [IsDomain K] [NeZero d] {β : Fin d → ℕ}
     exact congrFun (hv.2 j.rev i.rev (by rw [Fin.val_rev, Fin.val_rev]; omega)) _
   · funext b
     have h2 := congrFun h (Fin.rev ∘ b)
-    simpa only [← Function.comp_assoc, Fin.rev_involutive.comp_self, Function.id_comp] using h2
+    have e1 : Fin.rev ∘ (Fin.rev ∘ b) = b := by
+      rw [← Function.comp_assoc, Fin.rev_involutive.comp_self, Function.id_comp]
+    exact (congrArg v e1).symm.trans h2
 
 /-! ## The mixed tensor space -/
 
@@ -200,7 +203,7 @@ theorem weight_of_mem {μ : Fin d → ℕ} {v : (Fin m → Fin d) × (Fin n → 
   have h1 := hv.1 (fun y => if y = x then q else 1) (a, b)
   rw [mixed_wt] at h1
   simp only [ite_pow, one_pow, prod_ite_eq', mem_univ, if_true] at h1
-  have h3 := pow_inj_of_mul_eq (isUnit_of_mul_eq_one q qi hqi) hgen hab h1
+  have h3 := pow_inj_of_mul_eq (IsUnit.of_mul_eq_one (a := q) qi hqi) hgen hab h1
   have h4 := exponent_eq b x
   have h5 := content_le b x
   omega
@@ -270,7 +273,7 @@ theorem exists_e_ne_zero [IsDomain K] [NeZero d] {α β μ : Fin d → ℕ} (hα
 omit hqi hgen in
 theorem raise_ne_zero {q qi : K} {i j : Fin d} (hij : (j : ℕ) = i + 1) {v : Tensor K d n} {a : Fin n → Fin d}
     (h : raiseEnd q qi n i j v a ≠ 0) : ∃ c, v c ≠ 0 ∧ content a j = content c j + 1 := by
-  rw [raiseEnd, endOf_apply] at h
+  change (∑ b, raiseOp q qi i j a b * v b) ≠ 0 at h
   obtain ⟨c, -, hc⟩ := exists_ne_zero_of_sum_ne_zero h
   exact ⟨c, right_ne_zero_of_mul hc, (content_of_raiseOp_ne_zero q qi hij (left_ne_zero_of_mul hc)).1⟩
 
@@ -285,7 +288,6 @@ theorem rows_of_top [IsDomain K] {μ : Fin d → ℕ} (hs : ∑ x, (μ x - n) = 
   have hc' : ∀ a b, v (a, b) ≠ 0 → content b = fun x => n - μ x := fun a b hab => funext fun x => by
     have h1 := weight_of_mem hqi hgen hv hab x
     have h2 := congrFun (hc a b hab) x
-    simp only at h2
     omega
   have hu : ∀ i j : Fin d, (j : ℕ) = i + 1 → ∀ a b, raiseEnd q qi m i j (fun a => v (a, b)) a = 0 := fun i j hij a b => by
     by_contra h
@@ -295,8 +297,8 @@ theorem rows_of_top [IsDomain K] {μ : Fin d → ℕ} (hs : ∑ x, (μ x - n) = 
     have h4 : lowerEnd qi q n i j (fun b => v (a, b)) b ≠ 0 := fun h5 => by
       rw [h5, add_zero] at h3
       refine mul_ne_zero (prod_ne_zero_iff.2 fun k _ => ?_) h h3
-      have hq0 : q ≠ 0 := (isUnit_of_mul_eq_one q qi hqi).ne_zero
-      have hqi0 : qi ≠ 0 := (isUnit_of_mul_eq_one_right q qi hqi).ne_zero
+      have hq0 : q ≠ 0 := (IsUnit.of_mul_eq_one (a := q) qi hqi).ne_zero
+      have hqi0 : qi ≠ 0 := (IsUnit.of_mul_eq_one_right (b := qi) q hqi).ne_zero
       unfold kap; split_ifs <;> simp [hq0, hqi0]
     have h5 : ∃ c, v (a, c) ≠ 0 := by
       by_contra h6

@@ -6,7 +6,7 @@
   "author": [
     {
       "family": "King",
-      "given": "S. F."
+      "given": "Stephen F."
     }
   ],
   "container-title": "Physics Letters B",
@@ -21,5 +21,8 @@
   "URL": "https://doi.org/10.1016/j.physletb.2012.10.028",
   "_comment": [
     "arXiv:1205.0506. sin(theta13) = sin(theta_C)/sqrt(2) with tribimaximal solar and atmospheric angles. Volume and pages not verified in session 2026-12-18 (only the DOI); add them when checked."
-  ]
+  ],
+  "volume": "718",
+  "issue": "1",
+  "page": "136-142"
 }

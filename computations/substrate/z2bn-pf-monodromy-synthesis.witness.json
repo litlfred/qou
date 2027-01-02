@@ -1,13 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-24T16:08:59.013271+00:00",
-  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
-  "durationMs": 5200,
+  "computedAt": "2027-01-02T03:00:06.653935+00:00",
+  "commitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+  "durationMs": 2716,
   "computation": "z2bn-pf-monodromy-synthesis",
   "scriptFile": "z2bn_pf_monodromy_synthesis.py",
-  "scriptHash": "60702b967792",
-  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
+  "scriptHash": "455d528618a9",
+  "scriptCommitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,13 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -49,5 +51,6 @@
   "lean": "QOU/Mass/TauQuantumIntegerForm.lean (tau_quantum_integer_form, tau_bar_even, transfer_det_one; sorry-free)",
   "no_fit": true,
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "evaluates PF monodromy tau(q0) and eigenvalues at proton-anchored q_at(dps)"
 }

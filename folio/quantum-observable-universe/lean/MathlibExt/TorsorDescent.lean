@@ -1,5 +1,8 @@
 import MathlibExt.CocycleTorsor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Effective descent of torsors, converse half: a locally trivial torsor is glued from its cocycle
 
@@ -68,7 +71,7 @@ noncomputable def transition : TorsCocycle U A where
   ev i j _ a b := torsorQuot P (P.carrier.map b.op (s j)) (P.carrier.map a.op (s i))
   ev_precomp i j _ _ φ a b := by
     rw [torsorQuot_map]
-    simp only [← FunctorToTypes.map_comp_apply, ← op_comp]
+    simp only [← types_comp_apply, ← Functor.map_comp, ← op_comp]
   ev_trans i j k _ a b c := by
     symm; apply torsorQuot_eq
     rw [P.isMulAction.mul_smul, torsorQuot_spec, torsorQuot_spec]
@@ -87,7 +90,7 @@ noncomputable def descentMap {T : C} (p : P.carrier.obj (op T)) :
   val i _ h a := (torsorQuot P (P.carrier.map a.op (s i)) (P.carrier.map h.op p))⁻¹
   val_precomp i _ _ φ h a := by
     rw [hA.map_inv, torsorQuot_map]
-    simp only [← FunctorToTypes.map_comp_apply, ← op_comp]
+    simp only [← types_comp_apply, ← Functor.map_comp, ← op_comp]
   val_twist i j _ h a b := by
     -- `dⱼ = dᵢ gᵢⱼ`, so `dᵢ⁻¹ = gᵢⱼ dⱼ⁻¹`.
     have hj : torsorQuot P (P.carrier.map b.op (s j)) (P.carrier.map h.op p) =
@@ -107,7 +110,7 @@ theorem descentMap_natural {T T' : C} (f : T' ⟶ T) (p : P.carrier.obj (op T)) 
     descentMap P s hA (P.carrier.map f.op p) =
       (twistedPresheaf (transition P s)).map f.op (descentMap P s hA p) := by
   refine TwistedSection.ext ?_; funext i V h a
-  rw [twistedPresheaf_map_val, descentMap_val, descentMap_val, ← FunctorToTypes.map_comp_apply]
+  rw [twistedPresheaf_map_val, descentMap_val, descentMap_val, ← types_comp_apply, ← Functor.map_comp]
   rfl
 
 /-- The descent map is `A`-equivariant. -/
@@ -160,7 +163,7 @@ theorem descentFamily_compatible {T : C} (x : TwistedSection (transition P s) T)
   intro V W h φ hh
   obtain ⟨i, ⟨a⟩⟩ := hh
   rw [descentFamily_eq P s x (φ ≫ h) _ i (φ ≫ a), descentFamily_eq P s x h ⟨i, ⟨a⟩⟩ i a,
-    P.torsor.action.map_smul, hA.map_inv, x.val_precomp, ← FunctorToTypes.map_comp_apply]
+    P.torsor.action.map_smul, hA.map_inv, x.val_precomp, ← types_comp_apply, ← Functor.map_comp]
   rfl
 
 theorem descentMap_surjective {T : C} : Function.Surjective (descentMap P s hA (T := T)) := by
@@ -183,7 +186,7 @@ its transition cocycle; the isomorphism is `A`-equivariant (`descentMap_smul`). 
 noncomputable def descentIso : P.carrier ≅ twistedPresheaf (transition P s) :=
   NatIso.ofComponents (fun T => (descentEquiv P s hA hU T.unop).toIso) (by
     intro T T' f
-    funext p
+    ext p
     exact descentMap_natural P s hA f.unop p)
 
 end StackGerbe

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-cosimplicial-crossed-groupoid",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cosimplicial-crossed-groupoid",
+  "kind": "proof",
+  "title": "Proof: the iterates of a monad carry every descent datum",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-cosimplicial-crossed-groupoid",
+    "papers/meqou-foundations/blocks/def-ccg-cosimplicial-identities",
+    "papers/meqou-foundations/blocks/lem-ccg-crossed-module-structure",
+    "papers/meqou-foundations/blocks/prop-tangent-cosimplicial-group",
+    "papers/meqou-foundations/blocks/def-yekutieli-triple"
+  ],
+  "text": "cosimplicial-crossed-groupoid-proof.md",
+  "provenance": "authored"
+}

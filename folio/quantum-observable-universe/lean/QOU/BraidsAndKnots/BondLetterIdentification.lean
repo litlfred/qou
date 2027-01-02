@@ -157,7 +157,7 @@ theorem tr_bond_interp {g : ℕ} (t h : R)
   rw [hcomb]
   have := tr_bond_of_interiorMarkov (toTowerB S) (interiorMarkov_of_braided S)
     (g := g) (a := a) (b := b) ha hb (-(h * t))
-  simpa [sub_eq_add_neg] using this
+  rw [sub_eq_add_neg]; exact this
 
 /-- **The `σ` letter carries `d = 0`**, so a positive-crossing interface's bond
 factor is `z` itself. Immediate from `InteriorMarkov`; stated so the three
@@ -184,7 +184,7 @@ theorem tr_bond_ginv {g : ℕ} (h : R)
   rw [hgi]
   have := tr_bond_of_interiorMarkov (toTowerB S) (interiorMarkov_of_braided S)
     (g := g) (a := a) (b := b) ha hb (-h)
-  simpa [sub_eq_add_neg] using this
+  rw [sub_eq_add_neg]; exact this
 
 /-- **The unnormalised symmetric letter `σ + σ⁻¹` carries the factor `2z − h`**,
 i.e. `z − h/2` per letter wherever `2` is invertible. Stated unnormalised so the

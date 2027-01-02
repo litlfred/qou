@@ -33,6 +33,7 @@ lemma hasDerivWithinAt_Fsol (hΩ : ∀ a b, Ω a b = Ω b a) (hNR : NonResonant 
   have hprod := hH.hasDerivWithinAt.mul hU
   unfold Fsol
   convert hprod using 1
+  all_goals try (funext w; rfl)
   have hg := gauge_cseries hbM hbH (formalSol_isFormalGauge (Mc Ω κ) hNR) he2
   rw [← smul_deriv_cseries] at hg
   have hD : eArc' t • ∑' n : ℕ, ((n : ℂ) * eArc t ^ (n - 1)) • Hc Ω κ hNR n =

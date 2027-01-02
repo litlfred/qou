@@ -10,6 +10,13 @@ Checked with sympy Rationals at the illustrative q = 3/2 (owner card 2026-12-15)
     python3 computations/figures/jet_tower/jet_tower.py              # witness
     python3 computations/figures/jet_tower/jet_tower.py --page D.json # compare
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -56,7 +63,7 @@ def main():
          "q0AnchorReason": "illustrative q = 3/2 only; q0 is not read", "figure": "fig:jet-tower", "generator": "computations/figures/jet_tower/jet_tower.py",
          "q": str(Q), "illustrative": "q = 3/2 is illustrative (owner card 2026-12-15); q0 is not used",
          "checks": {"truncation_prefix": True, "jackson_flow_levelwise": True}, "levels": levels}
-    (HERE / "jet-tower.witness.json").write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "jet-tower.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(w, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     print("witness written; coefficients", [str(c) for c in cf])
 
 

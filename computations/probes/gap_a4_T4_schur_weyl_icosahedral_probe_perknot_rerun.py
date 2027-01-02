@@ -166,7 +166,7 @@ def main() -> int:
     print(f"  q₀ = {Q_0_50DPS[:18]}...")
     print("  targets:")
     for k, v in targets.items():
-        print(f"    {k:<28s} = {float(v):.10f}")
+        print(f"    {k:<28s} = {mp.nstr(v, 12)}")
 
     # ── The construction's aggregates (unchanged from original) ────
     groups = []
@@ -216,10 +216,10 @@ def main() -> int:
                 best_t, best_err = tname, err
         if best_err < MATCH_TOL:
             klass = "MATCH"
-            matches.append((name, best_t, float(best_err)))
+            matches.append((name, best_t, float(best_err)))  # float64-ok: frozen synthesis_verdict tuple repr float (zero-drift)
         elif best_err < NEAR_TOL:
             klass = "NEAR"
-            nears.append((name, best_t, float(best_err)))
+            nears.append((name, best_t, float(best_err)))  # float64-ok: frozen synthesis_verdict tuple repr float (zero-drift)
         else:
             klass = "—"
         rec = {
@@ -234,8 +234,8 @@ def main() -> int:
             },
         }
         results.append(rec)
-        print(f"  {name:<38s} {float(val):>12.6f} "
-              f"{best_t:>26s} {float(best_err):>10.4%} {klass:>7s}")
+        print(f"  {name:<38s} {mp.nstr(val, 8):>12} "
+              f"{best_t:>26s} {mp.nstr(best_err * 100, 5):>9}% {klass:>7s}")
 
     w.add_parameter("q_0_50dps", Q_0_50DPS)
     w.add_data("discipline", "EXPLORATORY")
@@ -296,7 +296,7 @@ def main() -> int:
         "original_lambda_A_form_reproduced",
         computed=a4_sum_dimq / 4,
         expected="2.5328",
-        tolerance=5e-4,
+        tolerance="0.0005",
         source="(1/4)·Σ_{λ⊢4} dim_q(V_λ) at q₀ — the original T4 target "
                "quantity (= linking_weight_family_a(q₀) ≈ 2.5328); "
                "reproduced here as a baseline cross-check, NOT a target.",
@@ -313,7 +313,7 @@ def main() -> int:
         "rho_roundtrip_proton_near_2_46",
         computed=rho_rt_p,
         expected="2.460",
-        tolerance=2e-3,
+        tolerance="0.002",
         source="Round-trip density target m_p·ℏ_q²/(m_e·Vol(𝓑₃)) — the "
                "≈2.46 the audit doc cites as the value that round-trips "
                "m_p (reported, not fitted).",

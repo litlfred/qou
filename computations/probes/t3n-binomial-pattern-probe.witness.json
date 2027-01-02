@@ -1,7 +1,7 @@
 {
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "compute": "t3n_binomial_pattern_probe",
-  "computedAt": "2026-12-22T18:00:23.347224+00:00",
+  "computedAt": "2027-01-02T13:57:32.043459+00:00",
   "description": "Searches for a T(3, n) analog of the proven T(2, 2m) binomial pattern c_{2j}(T(2, 2m)) = C(m+j, 2j)/2 by computing the (2,1)-irrep character \u03c7^{(2,1)}((\u03c3_0\u03c3_1)^n) symbolically in H_3(q), substituting q = e^\u03b7 to express in \u03b7, then re-substituting q = (h + \u221a(h\u00b2+4))/2 to expand as a polynomial in h = q \u2212 q\u207b\u00b9.",
   "durationMs": 0,
   "engine": "sympy",
@@ -96,7 +96,7 @@
     ],
     "total_n": 10
   },
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "scriptFile": "t3n_binomial_pattern_probe.py",
   "scriptHash": "5ef11012d7a9",
   "status": "exploratory",

@@ -488,6 +488,21 @@ theorem Lifts.unique (h2 : (2 : R) ≠ 0) {φ : Octonion8 R → Octonion8 R} {g 
   obtain ⟨t', ht'⟩ := key h hh
   exact (sg_e_inj h2 (ht.symm.trans ht')).1
 
+/-- Lean 4.35 port: Mathlib now writes `AddAut` as an additive group. This file uses the
+composition group `g * h = h.trans g` on `AddAut V`, which is the one Mathlib used before. -/
+instance addAutCompGroup : Group (AddAut V) where
+  mul g h := h.trans g
+  one := AddEquiv.refl V
+  inv := AddEquiv.symm
+  mul_assoc _ _ _ := rfl
+  one_mul _ := rfl
+  mul_one _ := rfl
+  inv_mul_cancel := AddEquiv.self_trans_symm
+
+theorem addAut_mul_apply (g h : AddAut V) (v : V) : (g * h) v = g (h v) := rfl
+
+theorem addAut_one_apply (v : V) : (1 : AddAut V) v = v := rfl
+
 /-- The symmetry of the plane under a signed automorphism. -/
 noncomputable def toSymm (h2 : (2 : R) ≠ 0) : signedGroup R →* AddAut V where
   toFun φ := φ.2.2.choose
@@ -584,7 +599,8 @@ theorem card_ker (h2 : (2 : R) ≠ 0) : Nat.card (toSymm h2).ker = 8 ∧
       (⟨ofSign R (AddEquiv.refl V) t.1 t.2, toSymm_ofSign h2 _ _ _⟩ : (toSymm h2).ker)) ⟨?_, ?_⟩).symm
     · intro s t H
       have := (ofSign_bijective h2).1 (a₁ := ⟨_, s⟩) (a₂ := ⟨_, t⟩) (congrArg Subtype.val H)
-      simpa using this
+      simp at this
+      exact eq_of_heq this
     · rintro ⟨φ, hφ⟩
       obtain ⟨t, rfl⟩ := hk φ hφ
       exact ⟨t, rfl⟩
@@ -699,9 +715,9 @@ theorem toFano_apply (M : Quad) (v : V) : toFano M v = fanoFun M v := by
   have hp : ∀ (g : AddAut V) (n : ℕ) (w : V), (g ^ n) w = (⇑g)^[n] w := fun g n w => by
     induction n generalizing w with
     | zero => rfl
-    | succ n ih => rw [pow_succ, AddAut.mul_apply, ih, Function.iterate_succ_apply]
+    | succ n ih => rw [pow_succ, addAut_mul_apply, ih, Function.iterate_succ_apply]
   unfold toFano fanoFun
-  split_ifs <;> simp only [bigCell, AddAut.mul_apply, hp] <;> rfl
+  split_ifs <;> simp only [bigCell, addAut_mul_apply, hp] <;> rfl
 
 theorem fanoFun_gen : ∀ a b c d : ZMod 7, a * d - b * c = 1 → ∀ v : V,
     fanoFun (qmul (1, 1, 0, 1) (a, b, c, d)) v = fanoFun (1, 1, 0, 1) (fanoFun (a, b, c, d) v) ∧
@@ -718,10 +734,10 @@ theorem toFano_mul {M N : Quad} (hM : qdet M = 1) (hN : qdet N = 1) :
   let P : Quad → Prop := fun M => qdet M = 1 ∧
     ∀ N, qdet N = 1 → toFano (qmul M N) = toFano M * toFano N
   have hT : P (1, 1, 0, 1) := ⟨by decide, fun N hN => AddEquiv.ext fun v => by
-    rw [AddAut.mul_apply, toFano_apply, toFano_apply, toFano_apply]
+    rw [addAut_mul_apply, toFano_apply, toFano_apply, toFano_apply]
     exact (fanoFun_gen N.1 N.2.1 N.2.2.1 N.2.2.2 hN v).1⟩
   have hS : P weyl := ⟨by decide, fun N hN => AddEquiv.ext fun v => by
-    rw [AddAut.mul_apply, toFano_apply, toFano_apply, toFano_apply]
+    rw [addAut_mul_apply, toFano_apply, toFano_apply, toFano_apply]
     exact (fanoFun_gen N.1 N.2.1 N.2.2.1 N.2.2.2 hN v).2⟩
   have hmul : ∀ {A B}, P A → P B → P (qmul A B) := fun {A B} hA hB =>
     ⟨by rw [qdet_mul, hA.1, hB.1, one_mul], fun N hN => by

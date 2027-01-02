@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/ariki-koike-algebra-basis",
+    "path": "folio/meqou-foundations/braids-and-knots/ariki-koike-algebra-basis"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6eca5dd81191",
+          "ts": "ff3fc5327f6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "042d0e9a55a6ebaef745bad0faf83685c1dea888",
+        "evidence": "An independent review agent compared the statement with words_independent, Alg.span_eq_top and wordBasis and found it true with the same words and hypotheses. It checked both exchange identities, all cases of the spanning argument and the base change by hand, and the rank by exact computation in seven cases. It found one wrong sentence about what the cited paragraphs use, and no circularity with the page on the simple modules. Corrected, with reasons added for the commutation relations. lean.ref names the independence; the basis itself is a definition in Lean. These corrections were not re-reviewed. The Lean was read, not rebuilt."
+      },
+      {
+        "field_hash": {
+          "md": "6eca5dd81191",
+          "ts": "ff3fc5327f6f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "80fb57d042d4e72ab8c474ce64f586c2b901df22",
+        "evidence": "An independent review agent compared the statement with words_independent, Alg.span_eq_top and wordBasis and found it true with the same words and hypotheses. It checked both exchange identities, all cases of the spanning argument and the base change by hand, and the rank by exact computation in seven cases. It found one wrong sentence about what the cited paragraphs use, and no circularity with the page on the simple modules. Corrected, with reasons added for the commutation relations. lean.ref names the independence; the basis itself is a definition in Lean. These corrections were not re-reviewed. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T14:45:54.977329+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "computedAt": "2026-12-29T18:10:52.458245+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_f6_lr_hypercharge_embedding",
@@ -78,7 +78,7 @@
     },
     {
       "name": "f6_nh1_tIR_decoupling_identity_85dps",
-      "computed": "0.0",
+      "computed": "1.78591779887855465971216179423e-102",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-85",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 14,
   "computation": "electroweak-f6-f7-running-bridge",
   "scriptFile": "electroweak_f6_f7_running_bridge_probe.py",
-  "scriptHash": "51d9e4fadb98",
-  "scriptCommitSha": "5f6ace0bba4a36011e3fefe8ddd876e07624b49d",
+  "scriptHash": "cb409865f272",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -205,7 +205,7 @@
     "selected": "none",
     "lean_module": "QOU.StandardModel.ElectroweakF6F7RunningBridge",
     "f6_two_stage_custodial_lr_85dps": {
-      "T_SM1_PDG": "-1217.02512132135593220338983051",
+      "T_SM1_PDG": "-1220.62566246135593220338983051",
       "u_U_min_nh1_for_tUV_pos": "41.4953931191500126486213002783",
       "u_U_min_nh2_for_tUV_pos": "41.0097928713858424725822532403",
       "u_U_single_stage_tF": "36.7805197309140946037802370447",
@@ -216,9 +216,9 @@
           "N_chi": 0,
           "N_Delta": 0,
           "detGap": "630.0000000",
-          "exact_unification_alpha_U_inv": "46.3502830196721109399075500770",
-          "exact_unification_log10_MR_GeV": "10.685977743066699839",
-          "exact_unification_log10_MU_GeV": "16.724087916020722443",
+          "exact_unification_alpha_U_inv": "46.3646461010175654853620955316",
+          "exact_unification_log10_MR_GeV": "10.673713173902372330",
+          "exact_unification_log10_MU_GeV": "16.729686958465306740",
           "kashaev_uU_sin2_theta_W": "0.211363549666151242802776873127",
           "kashaev_uU_t_IR_GQW": "4.4729880087628271648",
           "kashaev_uU_t_UV_GQW": "0.35578680963910988124"
@@ -229,9 +229,9 @@
           "N_chi": 1,
           "N_Delta": 0,
           "detGap": "570.0000000",
-          "exact_unification_alpha_U_inv": "45.7263663040767015939921042477",
-          "exact_unification_log10_MR_GeV": "10.664828495525705014",
-          "exact_unification_log10_MU_GeV": "16.480871569299281952",
+          "exact_unification_alpha_U_inv": "45.7388835420101516815577785034",
+          "exact_unification_log10_MR_GeV": "10.652501356793570459",
+          "exact_unification_log10_MU_GeV": "16.485751061714085214",
           "kashaev_uU_sin2_theta_W": "0.211924557781079252337439370191",
           "kashaev_uU_t_IR_GQW": "4.4355367656429208615",
           "kashaev_uU_t_UV_GQW": "0.39323805275901618453"
@@ -242,9 +242,9 @@
           "N_chi": 0,
           "N_Delta": 1,
           "detGap": "330.0000000",
-          "exact_unification_alpha_U_inv": "43.8740847208797417271993543180",
-          "exact_unification_log10_MR_GeV": "10.110919631356792925",
-          "exact_unification_log10_MU_GeV": "15.758811799936235836",
+          "exact_unification_alpha_U_inv": "43.8811220258797417271993543180",
+          "exact_unification_log10_MR_GeV": "10.096953765848759529",
+          "exact_unification_log10_MU_GeV": "15.761555094946742396",
           "kashaev_uU_sin2_theta_W": "0.215323867821334740940750073748",
           "kashaev_uU_t_IR_GQW": "4.1495454545454545455",
           "kashaev_uU_t_UV_GQW": "0.67922936385648250055"
@@ -255,9 +255,9 @@
           "N_chi": 0,
           "N_Delta": 1,
           "detGap": "360.0000000",
-          "exact_unification_alpha_U_inv": "43.2766243166440677966101694915",
-          "exact_unification_log10_MR_GeV": "10.518500055304763636",
-          "exact_unification_log10_MU_GeV": "15.525908700537395430",
+          "exact_unification_alpha_U_inv": "43.2846852296440677966101694915",
+          "exact_unification_log10_MR_GeV": "10.503835896521328571",
+          "exact_unification_log10_MU_GeV": "15.529051020276702944",
           "kashaev_uU_sin2_theta_W": "0.222530698655960590845886580787",
           "kashaev_uU_t_IR_GQW": "3.8037500000000000000",
           "kashaev_uU_t_UV_GQW": "1.0250248184019370460"
@@ -284,9 +284,9 @@
     "comparison_boundary": {
       "pdg2024_alpha_em_inv_MZ": "127.951",
       "pdg2024_alpha_s_MZ": "0.1180",
-      "pdg2024_sin2_theta_W_MSbar_MZ": "0.23122",
+      "pdg2024_sin2_theta_W_MSbar_MZ": "0.23129",
       "pdg2024_sin2_theta_W_unc": "0.00004",
-      "pdg2024_M_Z_gev": "91.1876",
+      "pdg2024_M_Z_gev": "91.1880",
       "codata2022_alpha_em_inv_0": "137.035999177",
       "codata2022_alpha_em_inv_0_unc": "0.000000021",
       "kashaev_alpha_U_inv_ref": "42.276",
@@ -297,14 +297,14 @@
       "note": "Authoritative CODATA 2022 & PDG 2024 experimental targets isolated strictly for post-hoc comparison; never fed into QOU predictions.",
       "authoritative_sources": [
         "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): 1/alpha(0) = 137.035999177(21)",
-        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): M_Z = 91.1876 +- 0.0021 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, alpha_s(M_Z) = 0.1180 +- 0.0009"
+        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): M_Z = 91.1880 +- 0.0020 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, alpha_s(M_Z) = 0.1180 +- 0.0009"
       ],
       "benchmarks": {
         "pdg2024_alpha_em_inv_MZ": "127.951",
         "pdg2024_alpha_s_MZ": "0.1180",
-        "pdg2024_sin2_theta_W_MSbar_MZ": "0.23122",
+        "pdg2024_sin2_theta_W_MSbar_MZ": "0.23129",
         "pdg2024_sin2_theta_W_unc": "0.00004",
-        "pdg2024_M_Z_gev": "91.1876",
+        "pdg2024_M_Z_gev": "91.1880",
         "codata2022_alpha_em_inv_0": "137.035999177",
         "codata2022_alpha_em_inv_0_unc": "0.000000021",
         "kashaev_alpha_U_inv_ref": "42.276",

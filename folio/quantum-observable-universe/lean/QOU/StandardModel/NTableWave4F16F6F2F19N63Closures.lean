@@ -63,7 +63,7 @@ PR #18934 (owner-approved `N66`/`F14`/`F8` retirements), and PR #18942 (`F13`/`F
      are units, ANY single non-invertible positive-degree mass scale forces zero negative-degree
      couplings, the exact operator dimension cut `w ≤ D`, and finiteness of coupled operator degrees.
    * `n63_vac_koszul_dim_four_alignment`: proves `6 * choose (k + 3) 3 = (k + 1) * (k + 2) * (k + 3)`
-     (cubic Hilbert growth `GKdim = 4` on `Vac ⊗ Vac̄` at rank 2 from axiom 3(b)) and the palindromic
+     (cubic Hilbert growth `GKdim = 4` on `Vac ⊗ Vac̄` at rank 2 from axiom N0) and the palindromic
      Koszul dual binomial expansion `(1 + t)^4 = 1 + 4 t + 6 t^2 + 4 t^3 + t^4` vanishing above
      degree `D = 4`.
 
@@ -373,8 +373,8 @@ theorem n63_nonunit_mass_forces_cut_and_finiteness {R : Type*} [CommRing R] [Non
   have htfae := cut_tfae hS0 hSadd hD hp hp0 hW
   exact ⟨hneg, htfae.1.mpr hSnonneg, htfae.2.mpr hSnonneg⟩
 
-/-- **Theorem 3.2 (`N63` ↔ Axiom 3(b) Koszul & GK-Dimension 4 Alignment):**
-For the rank-2 vacuum algebra `Vac ⊗ Vac̄` (from axiom 3(b) / former `N46`):
+/-- **Theorem 3.2 (`N63` ↔ Axiom N0 Koszul & GK-Dimension 4 Alignment):**
+For the rank-2 vacuum algebra `Vac ⊗ Vac̄` (from axiom N0 / former `N46`):
 1. The degree-`k` Hilbert rank `choose (k + 3) 3` satisfies the exact cubic identity
    `6 * choose (k + 3) 3 = (k + 1) * (k + 2) * (k + 3)` (fixing Gelfand–Kirillov dimension `4`);
 2. The Koszul dual `Λ_q ⊗ Λ_q` has palindromic Poincaré polynomial

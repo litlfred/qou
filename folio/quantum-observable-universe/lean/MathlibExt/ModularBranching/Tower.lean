@@ -319,13 +319,14 @@ theorem le_chS_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → R} (hw : ∀ l, m �
       let g : ℕ → M := fun d => if h : d < r + 1 then (f ⟨d, h⟩ : M) else 0
       have h2 := h1 g (fun d => by
         by_cases h : d < r + 1
-        · simpa [g, h] using hPV (f ⟨d, h⟩).2
-        · simp [g, h]) (by
+        · simp only [g, dif_pos h]; exact hPV (f ⟨d, h⟩).2
+        · simp only [g, dif_neg h]; exact zero_mem _) (by
         rw [← hf, hΦ, Finset.sum_range]
-        exact sum_congr rfl fun d _ => by simp [g])
+        exact sum_congr rfl fun d _ => by simp only [g, dif_pos d.2])
       funext d
       have h3 := h2 d (Nat.le_of_lt_succ d.2)
-      exact Subtype.ext (by simpa [g] using h3)
+      simp only [g, dif_pos d.2] at h3
+      exact Subtype.ext (by simpa using h3)
     have hr' : LinearMap.range Φ ≤ (tow T m m L (r + 1)).map (pr S N x n w) := by
       rintro _ ⟨f, rfl⟩
       rw [hΦ]

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-strand-two-together",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:strand-two-together",
+  "kind": "prose",
+  "title": "Two strands together",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-independent-strands",
+    "papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum",
+    "papers/meqou-foundations/blocks/prop-strands-split"
+  ],
+  "text": "strand-two-together.md",
+  "provenance": "authored"
+}

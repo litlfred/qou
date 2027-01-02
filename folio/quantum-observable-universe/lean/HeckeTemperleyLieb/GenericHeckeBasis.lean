@@ -2,6 +2,8 @@ import HeckeTemperleyLieb.GenericHeckeAlgebra
 import HeckeTemperleyLieb.TwRegularRepGeneral
 import HeckeTemperleyLieb.CoxeterGeometricRepresentationFull
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The basis `T_w` of the generic Hecke algebra with unequal parameters
 
@@ -243,7 +245,7 @@ theorem Rop_braid (hab : ConjInvariant cs a b) (i j : B) :
 
 /-- **The regular representation** `T_j ↦ Rop j`. -/
 noncomputable def regRep (hab : ConjInvariant cs a b) : H a b M →ₐ[R] Module.End R (W →₀ R) :=
-  lift R ⟨Rop_mul_Rop a b, Rop_braid hab⟩
+  lift (A := Module.End R (W →₀ R)) (M := fun i j => M i j) R ⟨Rop_mul_Rop a b, Rop_braid hab⟩
 
 /-- `T_w` sends `e_1` to `e_{w⁻¹}`. -/
 theorem regRep_Tw_one (hab : ConjInvariant cs a b) (x : W) :

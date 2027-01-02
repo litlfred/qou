@@ -22,7 +22,7 @@ forms = {(a, b): zD*(1+o)**a*q**b for a in range(-2, 3) for b in range(-2, 3)}
 hits = [(a, b, mp.nstr(v, 5), mp.nstr((v/SSTAR-1)*100, 3)) for (a, b), v in forms.items() if abs(v/SSTAR-1) < 0.01]
 random.seed(7); nt = 2000; null = 0
 for _ in range(nt):
-    t = mp.exp(random.uniform(float(mp.log(0.45)), float(mp.log(0.65))))
+    t = mp.exp(random.uniform(float(mp.log(0.45)), float(mp.log(0.65))))  # float64-ok: seeded PRNG null-model uniform draw
     null += sum(1 for v in forms.values() if abs(v/t-1) < 0.01)
 out["J2"] = {"s*": "0.5296 (fit, size only)", "hits_within_1pct": hits, "n_forms": len(forms),
              "null_expected_hits_per_target": mp.nstr(mp.mpf(null)/nt, 4)}
@@ -36,5 +36,8 @@ qr = (lo+hi)/2
 out["J3"] = {"q_req_for_vertex": mp.nstr(qr, 12), "q0": mp.nstr(q, 12), "rel_diff": mp.nstr(qr/q-1, 4),
              "pin_sigmas": mp.nstr(abs(qr/q-1)/mp.mpf("1.2e-9"), 3)}
 print(json.dumps(out, indent=1, default=_mpfj))
-_awj(Path(__file__).with_name("boost-tiering-joint.witness.json"), {"schema": "witness/v1", "scriptFile": "computations/probes/boost_tiering_gap_uses/joint_probe.py", "audit_only": True,
-           "free_parameters": 0, "q0Anchor": "proton", "result": out}, indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = {"schema": "witness/v1", "scriptFile": "computations/probes/boost_tiering_gap_uses/joint_probe.py", "audit_only": True,
+           "free_parameters": 0, "q0Anchor": "proton", "result": out}
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+_awj(Path(__file__).with_name("boost-tiering-joint.witness.json"), _payload, indent=1)

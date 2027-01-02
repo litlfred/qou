@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # gh-pages-put.sh — commit files onto gh-pages WITHOUT checking it out.
 #
-#   scripts/lib/gh-pages-put.sh [--no-push] -m "<message>" <dest>=<src> [<dest>=<src> ...]
-#   scripts/lib/gh-pages-put.sh [--no-push] -m "<message>" --tree <prefix>=<dir>
+#   scripts/lib/gh-pages-put.sh [--no-push] [--live-root] -m "<message>" <dest>=<src> [<dest>=<src> ...]
+#   scripts/lib/gh-pages-put.sh [--no-push] [--live-root] -m "<message>" --tree <prefix>=<dir>
 #
 # --tree REPLACES the whole <prefix>/ subtree with the contents of <dir>, in the
 # same single commit: every entry under <prefix>/ is dropped and every file of
@@ -16,21 +16,29 @@
 # A concurrent writer makes the push fail instead of overwriting; the commit is
 # then rebuilt on the new tip and pushed again, up to 5 attempts (site-publish.yml
 # and paper-pdf.yml both push here on every merge, 2026-11-29).
+# --live-root starts the commit's subject with "main-site: from <sha>; ", the
+# commit the live site was built from (build.json on the fetched tip). The
+# platform's publisher reads the live commit from the last 200 gh-pages subjects
+# (cat-harness-tools stage-local.ts liveRootCommit), and with no answer it skips
+# every main publish whose commit is no longer main's tip. A writer that commits
+# every few minutes pushes the publish's own subject out of those 200, so it
+# repeats the record (2027-01-02: no main publish from 09:16Z on).
 # Only the named <dest> paths change. Prints the new commit (or "unchanged").
 set -euo pipefail
-PUSH=true; MSG=""
+PUSH=true; MSG=""; LIVE_ROOT=false
 pairs=()
 trees=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --no-push) PUSH=false; shift ;;
+    --live-root) LIVE_ROOT=true; shift ;;
     -m) MSG="$2"; shift 2 ;;
     --tree) trees+=("$2"); shift 2 ;;
     *=*) pairs+=("$1"); shift ;;
     *) echo "gh-pages-put: bad argument: $1" >&2; exit 2 ;;
   esac
 done
-[ -n "$MSG" ] && [ $(( ${#pairs[@]} + ${#trees[@]} )) -gt 0 ] || { echo "usage: gh-pages-put.sh [--no-push] -m MSG dest=src ..." >&2; exit 2; }
+[ -n "$MSG" ] && [ $(( ${#pairs[@]} + ${#trees[@]} )) -gt 0 ] || { echo "usage: gh-pages-put.sh [--no-push] [--live-root] -m MSG dest=src ..." >&2; exit 2; }
 
 attempt() {
   git fetch -q --depth 1 origin gh-pages
@@ -61,7 +69,13 @@ attempt() {
   if [ "$TREE" = "$(git rev-parse "$PARENT^{tree}")" ]; then
     echo "unchanged"; return 0
   fi
-  COMMIT=$(printf '%s\n' "$MSG" | git commit-tree "$TREE" -p "$PARENT")
+  local subject="" live
+  if $LIVE_ROOT; then
+    # Read from the parent this commit is built on, so the record is never older than the site beside it.
+    live=$(git show "$PARENT:build.json" 2>/dev/null | sed -nE 's/^.*"sha": *"([0-9a-f]{40})".*$/\1/p' | head -1) || true
+    [ -n "$live" ] && subject="main-site: from $live; " || echo "gh-pages-put: build.json names no commit; no live-root record" >&2
+  fi
+  COMMIT=$(printf '%s\n' "$subject$MSG" | git commit-tree "$TREE" -p "$PARENT")
   if $PUSH && ! git push -q origin "$COMMIT:refs/heads/gh-pages"; then
     return 3
   fi

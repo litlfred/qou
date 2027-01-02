@@ -25,6 +25,6 @@ variable {d : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finit
 /-- Affine simplices have finite volume. -/
 theorem finHull : (geom hr ω hω).FinHull ν := fun v =>
   ((measure_mono (hull_subset hr ω hω v)).trans_lt
-    (finite_range v).isCompact_convexHull.measure_lt_top).ne
+    ((finite_range v).isCompact_convexHull (𝕜 := ℝ)).measure_lt_top).ne
 
 end MathlibExt.StraightDegree.Euclidean

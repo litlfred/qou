@@ -22,7 +22,7 @@ theorem hasSum_coeff_mul {f g : PowerSeries E} {u v : E} (hf : HasSum (fun n => 
   haveI : NonarchimedeanRing E :=
     { is_nonarchimedean := NonarchimedeanAddGroup.is_nonarchimedean }
   have h := hf.mul_of_nonarchimedean hg
-  have h1 := (Finset.sigmaAntidiagonalEquivProd (A := ℕ)).hasSum_iff.mpr h
+  have h1 := (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).hasSum_iff.mpr h
   have h2 := h1.sigma fun n => hasSum_fintype _
   convert h2 using 1
   ext n

@@ -178,7 +178,13 @@ def main() -> int:
                      tolerance=0.5,
                      source=f"(S01+S10)/S00 spread {mp.nstr(spread, 4)} > 1e-8 "
                             f"across q in [0.10, 0.40] — not constant")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "evaluates rank-3 Stokes ratios across generic q in [0.10, 0.40] "
+            "and q=0 classical limit; never evaluates physical q0"
+        ),
+    })
     print("  witness -> computations/probes/qbeta-l15q-rank3-generalization.witness.json")
     return 0 if (det_ok and not g1_constant) else 1
 

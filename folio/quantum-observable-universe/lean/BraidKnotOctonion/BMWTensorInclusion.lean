@@ -2,6 +2,9 @@ import BraidKnotOctonion.BMWPermutation
 import BraidKnotOctonion.BMWClosure
 import BraidKnotOctonion.BrauerRestrict
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The first tensor factors among more factors
 
@@ -89,7 +92,9 @@ theorem cups_strand_ne_zero [Nontrivial K] (φ : V →ₗ[K] K) {v : V} (hφ : �
       obtain ⟨w, hw⟩ := ih
       have hw0 : w ≠ 0 := fun h => hw (by rw [h, map_zero])
       refine ⟨(w ⊗ₜ x) ⊗ₜ y, ?_⟩
-      have e := map_cups_le ((ext1 V (TPow K V (2 * k + 3))).comp (ext1 V (TPow K V (2 * k + 2))))
+      have e := map_cups_le (A := Module.End K (TPow K V (2 * k + 2)))
+        (B := Module.End K (TPow K V (2 * k + 4)))
+        ((ext1 V (TPow K V (2 * k + 3))).comp (ext1 V (TPow K V (2 * k + 2))))
         (e := fun i : Fin (2 * k + 1) => strand c (2 * k) i)
         (e' := fun i : Fin (2 * k + 3) => strand c (2 * k + 2) i) k fun i hi => by
           rw [eN_strand c hi, eN_strand c (by omega)]

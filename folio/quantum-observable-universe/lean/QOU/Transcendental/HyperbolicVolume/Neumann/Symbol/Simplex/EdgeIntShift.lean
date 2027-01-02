@@ -28,7 +28,7 @@ theorem edgeInt_add_const {f g : (Fin 2 → ℝ) → ℂ} {V : Set (Fin 2 → �
   have hd : ∀ {k : (Fin 2 → ℝ) → ℂ}, ContDiffOn ℝ 1 k V → ∀ t ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun t => k (φ t)) (deriv (fun t => k (φ t)) t) t :=
     fun hk t ht => by
       rw [uIcc_of_le zero_le_one] at ht
-      exact (((hc hk).contDiffAt (hW.mem_nhds (hφS t ht))).differentiableAt le_rfl).hasDerivAt
+      exact (((hc hk).contDiffAt (hW.mem_nhds (hφS t ht))).differentiableAt (by simp)).hasDerivAt
   have hdc : ∀ {k : (Fin 2 → ℝ) → ℂ}, ContDiffOn ℝ 1 k V → ContinuousOn (deriv fun t => k (φ t)) (uIcc 0 1) := fun hk => by
     rw [uIcc_of_le zero_le_one]
     exact ((hc hk).continuousOn_deriv_of_isOpen hW le_rfl).mono hφS

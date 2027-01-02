@@ -137,5 +137,14 @@
     "no_go": "six unknowns, four relations, and the functional reading off A is NOT in the row space -- rank 4 -> 5 when stacked. So distribution + reflection over this tower provably cannot determine A. Unlike the retracted claim, this is a rank computation, not an integral identity.",
     "not_closed_by_this": "the five-term relation, Landen (Route 3), and any relation using a root not of the form c^m are all untouched.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route40_distribution_factors_probe.py",
+  "scriptHash": "e485229544cd",
+  "scriptCommitSha": "10fd3e06b829d9034ba1ee056f372b0247db7835",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
+  "engine": "python",
+  "computedAt": "2027-01-02T13:59:46.829748+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure 5_2 plastic-number cubic tower Kubert distribution rank proof; never reads q0"
 }

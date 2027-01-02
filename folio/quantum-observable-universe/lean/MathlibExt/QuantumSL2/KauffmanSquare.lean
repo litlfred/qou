@@ -426,17 +426,20 @@ theorem exists_algEquiv_prod_of_braiding (b : Module.Basis (Fin 2) R (F.obj X)) 
     (hc : fibreEnd F X (β_ X X).hom = a • 𝟙 _ + s • fibreEnd F X (ev ≫ coev)) {δ : Rˣ}
     (hδ : coev ≫ ev = (δ : R) • 𝟙 (𝟙_ C)) (h4 : (δ : R) ^ 2 - 4 ∈ nonZeroDivisors R)
     (hF : ∀ f g : X ⊗ X ⟶ X ⊗ X, F.map f = F.map g → f = g) :
-    ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (ev ≫ coev : X ⊗ X ⟶ X ⊗ X) = ((δ : R), 0) := by
+    ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (End.of (ev ≫ coev : X ⊗ X ⟶ X ⊗ X)) = ((δ : R), 0) := by
   have hδ' : ε F ≫ F.map (coev ≫ ev) ≫ η F = (δ : R) • 𝟙 _ := by
     rw [hδ, F.map_smul, F.map_id, Linear.smul_comp, Linear.comp_smul, Category.id_comp, Functor.Monoidal.ε_η]
   have he : (ev ≫ coev) ≫ ev ≫ coev = (δ : R) • (ev ≫ coev) := by
     rw [Category.assoc, ← Category.assoc coev, hδ, Linear.smul_comp, Category.id_comp, Linear.comp_smul]
   have key := existsUnique_eq_smul_add_cupCap F X b coev ev h hc hδ' h4 hF
-  refine exists_algEquiv_prod_of_span (A := End (X ⊗ X)) (e := (ev ≫ coev : X ⊗ X ⟶ X ⊗ X)) he (fun f => ?_)
-    fun x y hxy => ?_
-  · obtain ⟨p, hp, -⟩ := key f
-    exact ⟨p.1, p.2, hp⟩
-  · have := (key 0).unique (y₁ := (x, y)) (y₂ := (0, 0)) hxy.symm (by simp)
+  have he' : End.of (ev ≫ coev : X ⊗ X ⟶ X ⊗ X) * End.of (ev ≫ coev) =
+      (δ : R) • End.of (ev ≫ coev : X ⊗ X ⟶ X ⊗ X) := by
+    apply End.ext; exact he
+  refine exists_algEquiv_prod_of_span (A := End (X ⊗ X))
+    (e := End.of (ev ≫ coev : X ⊗ X ⟶ X ⊗ X)) he' (fun f => ?_) fun x y hxy => ?_
+  · obtain ⟨p, hp, -⟩ := key f.asHom
+    exact ⟨p.1, p.2, End.ext hp⟩
+  · have := (key 0).unique (y₁ := (x, y)) (y₂ := (0, 0)) (congrArg End.asHom hxy).symm (by simp)
     exact Prod.ext_iff.1 this
 
 end Transcription

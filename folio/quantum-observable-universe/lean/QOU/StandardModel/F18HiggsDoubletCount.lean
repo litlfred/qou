@@ -33,7 +33,7 @@ subsets of the five strands have one weak strand and `6Y = +3` (`lambda5_doublet
 colour singlets: one doublet. This bounds `N_H` only under the premise that the scalar is the `V`
 summand of the single generating object.
 
-## Route 3: axiom 3(b) (conditional)
+## Route 3: axiom N0 (conditional)
 
 `fibre_rank_forces_one`: if all `N` doublets sit in the fundamental fibre, its rank `2N ≤ 2` forces
 `N = 1`. A doublet added as a separate generator is not constrained.
@@ -194,10 +194,10 @@ theorem lambda5_doublet_minus :
     ((Finset.univ : Finset (Finset (Fin 5))).filter
       (fun S => weakCount S = 1 ∧ y6 S = -3)).card = 2 := by decide
 
-/-! ## 3. Axiom 3(b) -/
+/-! ## 3. Axiom N0 -/
 
 /-- **Fibre rank.** If `N ≥ 1` doublets of rank two all sit in the fundamental fibre, and that
-fibre has rank at most two (condition 3(b)), then `N = 1`. -/
+fibre has rank at most two (axiom N0), then `N = 1`. -/
 theorem fibre_rank_forces_one {N : ℕ} (h1 : 1 ≤ N) (h : 2 * N ≤ 2) : N = 1 := by omega
 
 /-! ## 4. Anomalies do not see scalars -/

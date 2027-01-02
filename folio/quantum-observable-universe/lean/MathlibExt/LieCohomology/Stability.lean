@@ -1,6 +1,8 @@
 import MathlibExt.LieCohomology.SemilinearInvolution
 import MathlibExt.LieCohomology.SymmetricInvariants
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # Relative cohomology of `𝔤𝔩(V)` under enlarging `V`
 
@@ -44,9 +46,11 @@ theorem relComplex_d_eq_zero [LieModule R L M] (h : ∀ n, relD K S n = 0) (i k 
     (relComplex K S).d i k = 0 := by
   by_cases hik : i + 1 = k
   · subst hik
-    refine (CochainComplex.of_d _ _ _ i).trans ?_
+    refine (CochainComplex.of_d (fun n => ModuleCat.of R (relCochains K S n))
+      (fun n => ModuleCat.ofHom (relD K S n)) i).trans ?_
     rw [h]; rfl
-  · exact CochainComplex.of_d_ne _ _ _ hik
+  · exact CochainComplex.of_d_ne (fun n => ModuleCat.of R (relCochains K S n))
+      (fun n => ModuleCat.ofHom (relD K S n)) hik
 
 /-- When the relative differentials vanish, the map on cohomology is the map on cochains. -/
 theorem relCohomologyIsoOfRelDEqZero_relMap (h : ∀ n, relD K S n = 0) (h' : ∀ n, relD K' S' n = 0)
@@ -406,7 +410,7 @@ theorem SemilinearInvolution.relCohomologyEndEquiv_relMap {n : ℕ} (e : Fin n �
         fun p => ?_)))
     refine (hf p).symm.trans ?_
     have hP : ∀ i, F.φ (p i) ∈ θ'.antifixed hq := fun i => by
-      rw [mem_antifixed, hF, ← hθ, (θ.mem_antifixed hq).1 (p i).2, LieHom.map_neg]
+      rw [mem_antifixed, hF, ← hθ, (θ.mem_antifixed hq).1 (p i).2, map_neg]
     rw [invForms_relMap F (θ'.isSymmetricPair hq T' hT') (θ.isSymmetricPair hq T hT) n x p
       (fun i => ⟨_, hP i⟩) fun _ => rfl, hf', hψ]
     simp only [hF]

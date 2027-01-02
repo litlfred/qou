@@ -3,6 +3,9 @@ import MathlibExt.Ribbon
 import MathlibExt.RibbonVerlinde
 import Mathlib.CategoryTheory.Monoidal.Mon_
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Connected commutative separable algebras see only trivial twists
 

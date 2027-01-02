@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-19T13:58:39.567060+00:00",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "computedAt": "2027-01-02T10:58:54.022908+00:00",
+  "commitSha": "fecdebf538f00a77114366342a07767199ae55af",
   "assertions": [
     {
       "name": "symbolic χ^(2,1)(proton) matches numerical hecke_characters",
@@ -14,27 +14,29 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 1603,
+  "durationMs": 1493,
   "computation": "ocneanu-cancellation-derivation",
   "scriptFile": "ocneanu_cancellation_derivation.py",
-  "scriptHash": "ac1d8b36ecfc",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "7637dbbbffd2",
+  "scriptCommitSha": "fecdebf538f00a77114366342a07767199ae55af",
   "precisionMetadata": {
     "compute_dps": 15,
-    "output_dps": 60,
-    "guard_digits": -45,
-    "truncation_bound": "1e-60"
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -81,5 +83,7 @@
   },
   "caveats": [
     "Symbolic 2×2 block has a documented convention bug: the computed χ^(2,1)(proton) at q_0 is 2.515 vs numerical 1.808. Treat the symbolic_cross_partition_cancel field as known-incorrect; the empirical_cross_partition_cancel = 1 from numerical verification is the correct value."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

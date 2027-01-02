@@ -30,10 +30,10 @@ namespace QOU.TripleLinking
 lemma pDer_logL {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (h1 : ∀ x, ‖f x‖ = 1) (k i : Fin 3) (x : E3) :
     pDer (logL f i) k x - pDer (logL f k) i x = logL f i x * logL f k x - logL f k x * logL f i x := by
   have hf1 : ContDiff ℝ 1 f := hf.of_le (by norm_num)
-  have hd := hf1.differentiable le_rfl x
+  have hd := hf1.differentiable one_ne_zero x
   have e : ∀ i k, pDer (logL f i) k x = star (f x) * pDer (pDer f i) k x + star (pDer f k x) * pDer f i x := fun i k => by
     rw [← pDer_star hd]
-    exact pDer_mul (differentiableAt_star hd) ((contDiff_pDer hf i).differentiable le_rfl x) k
+    exact pDer_mul (differentiableAt_star hd) ((contDiff_pDer hf i).differentiable one_ne_zero x) k
   have s : ∀ i k, star (pDer f k x) * pDer f i x = -(logL f k x * logL f i x) := fun i k => by
     have h := isIm_logL hf1 h1 k x
     have h' : star (logL f k x) = -logL f k x := by
