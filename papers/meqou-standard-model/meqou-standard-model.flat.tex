@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/f03e974b12dd3e4bd94f5907c9e064ea4a054f0f}{\texttt{f03e974b1}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/48825bc85f6c82e6622a5f81f3d07827c204a659}{\texttt{48825bc85}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/f03e974b12dd3e4bd94f5907c9e064ea4a054f0f}{\texttt{f03e974b1}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/48825bc85f6c82e6622a5f81f3d07827c204a659}{\texttt{48825bc85}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2102,7 +2102,29 @@ Let $V$ be the weak doublet, the fundamental module of $U_q(\mathfrak{sl}_2)$ wh
 
 \textbf{What S1 supplies, and what is chosen.} $F$ is not a fourth strand of the model. \hyperref[def:standard-model]{Axiom S1} supplies the weight $f$ (\hyperref[cor:sm-flavour-weight]{for all sixteen states}, for the quarks). On the left-handed quarks, where $V$ has one filled state, $f = T_3$. The states with $V$ empty or full are the left-handed antiparticles, with $f = -\tfrac12$ and $+\tfrac12$. A right-handed quark is the dual of one of them and has the opposite $f$. What is chosen is to keep the two values of $f$ as a separate label $F$ of rank two next to the colour $W$. This is the named choice N71 (named choices). On the states where $V$ is empty or full, the operators that exchange empty and full satisfy the relations of $U_p(\mathfrak{sl}_2)$ for every unit $p$, so these relations do not give $F$ a value of $p$; the choice below does. They change the charge by $2y$. When $y \neq 0$ and charge is conserved, they are not processes of the model. The weight is not chosen: it is $f = Q - B/2$ with $Q = T_3 + Y$. A left-handed quark has $Y = B/2$, so there $f = T_3$ and $\iota$ keeps the weight. The map $\iota$ is not assumed to respect crossings.
 
-\textbf{How $F$ crosses.} N71 also says that $F$ is coherent with the colour $W$: both crossings have the same ratio $q^2$. By axiom \textbf{S0} of \hyperref[def:standard-model]{the Standard Model} this is also the ratio of $V$, so $F$ has no $q$ of its own. It settles the direction too. The mirror crossing has the ratio $q^{-2}$, which is different unless $q^4 = 1$. The reason for the choice is the one given for \hyperref[rem:sm-axioms-account]{one $q$ in S0}: a pair of quarks $W \otimes F$ that is antisymmetric as a whole picks up one factor in an exchange exactly when the two ratios agree.
+\textbf{How $F$ crosses.} N71 also says that $F$ is coherent with the colour $W$: both crossings have the same ratio $q^2$. By axiom \textbf{S0} of \hyperref[def:standard-model]{the Standard Model} this is also the ratio of $V$, so $F$ has no $q$ of its own. It settles the direction too. The mirror crossing has the ratio $q^{-2}$, which is different unless $q^4 = 1$. The reason for the choice is the one given for \hyperref[rem:sm-axioms-account]{one $q$ in S0}: a pair of quarks $W \otimes F$ that is antisymmetric as a whole picks up one factor in an exchange exactly when the two ratios agree. With a spin label $S$ as a third label, crossing with the inverse ratio $q^{-2}$, this stays true for every pair whose colour or isospin is antisymmetric, so for every pair of quarks in one colour singlet, whose colours are antisymmetric. It fails for pairs symmetric in both colour and isospin, which can only be quarks of different nucleons; there the factor is $q^4$ times the others. At generic $q$ no exchange other than a scalar that keeps the three symmetries separately gives one factor to every pair that is antisymmetric as a whole, and satisfies the braid relation (\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}One\allowbreak{}Factor\allowbreak{}Exchange.\allowbreak{}only\_\allowbreak{}scalar}). One strand of rank twelve, which gives up the separate symmetries, does.
+\end{definition}
+
+\begin{definition}[{The spin of a quark}]
+  \label{def:quark-spin}
+  \blockannot[drafted]{def:quark-spin}{QOU.QuarkSpin}{meqou-standard-model/particles-defined/quark-spin.md}
+  \uses{def:nuclear-isospin, def:labelled-mass-trace, meqou-foundations:def:super-time, meqou-foundations:prop:aether-second-label, meqou-foundations:sec:introduction-named-choices}
+Each matrix coefficient in the aether has two labels, a functional and a state. Take the strand $F$ that carries the \hyperref[def:nuclear-isospin]{isospin} of a quark. Its isospin label is the functional. Call the module of the other label, the state, $F'$. It has rank two as well, and after transcription it has a weight $\pm\tfrac12$ of its own. A quark strand carries the colour $W$, the label $F$ and the label $F'$:
+\[
+  W \boxtimes F \boxtimes F' .
+\]
+
+The \textbf{\defterm{quark-spin}{spin of a quark}} is its weight $\pm\tfrac12$ in $F'$.
+
+\textbf{How it crosses.} $F'$ crosses by the inverse of the crossing of $F$, at the same $q$. This is how the two labels move when two coefficients are exchanged in $\mathcal{O}_q(\mathrm{SU}(2))$ and the product does not change. So where isospin crosses by a braid word, spin crosses by its mirror word: the same crossings in the same order, each one inverted. This is written on vectors of $F$; passing from functionals to vectors uses that the matrix of the crossing is symmetric.
+
+\textbf{What is chosen.} This is the named choice N77. It has three parts: the second label of $F$ is the spin; the second label of the colour $W$ is not a label of the quark; and the two labels of $F$ are exchanged as in $\mathcal{O}_q(\mathrm{SU}(2))$. That the spin has rank two is then a fact about $F$. Its $q$ and its direction follow from the third part and from the crossing of $F$, which N71 fixes. Each strand of a braid word carries its own $F$ and $F'$. The relation that defines the aether gives the direction only and is not imposed on these states.
+
+\textbf{Two quarks.} Let two quarks be symmetric in isospin and spin together, that is, symmetric in both or antisymmetric in both. Then the factor of the isospin crossing and the factor of the spin crossing multiply to $1$, so the exchange acts on the pair through its colour alone. For two quarks with antisymmetric colours this agrees with the exclusion principle. On a pair that is antisymmetric in isospin and spin together the product of the two factors is $-q^{2}$ or $-q^{-2}$, so there the exchange does act.
+
+\textbf{Antiquarks and leptons.} An antiquark carries the duals of all three labels, and duality fixes its crossings with quarks and with antiquarks. Leptons are not covered. The strand of a lepton is $V$, and for a right-handed lepton $V$ is empty or full, so its second label cannot be the spin there.
+
+This definition stands beside the \hyperref[def:labelled-mass-trace]{labelled mass}, which has no spin and does not change. The spin here is not the spin strand of the Dirac clock generator, and no relation between the two is claimed.
 \end{definition}
 
 \begin{definition}[{Up quark}]
@@ -4128,7 +4150,31 @@ Mixed states exist, because both degrees are at least two. If the strands are bo
 Conversely let $s_V s_W = T$. In terms of $M$ this is $v w M^{(d+e)^2} = 1$. Take the power $de$ and use $v^d = w^e = q^{-1}$. This gives $\bigl(M^{de(d+e)}\bigr)^{d+e} =\allowbreak{} q^{d+e}$. A positive number has only one positive root of each degree, so $M^{de(d+e)} = q$. For the same reason $v^d = q^{-1}$ gives $v = M^{-e(d+e)}$, and in the same way $w = M^{-d(d+e)}$. So $s_V = v M^{e^2} = M^{-de}$ and $s_W = w M^{d^2} = M^{-de}$, and $T = M^{-2de}$ is the square of this number.
 \end{proof}
 
-\phantomsection\label{rem:strength-of-the-line-reading}\section{Phase and force}
+\phantomsection\label{rem:strength-of-the-line-reading}\begin{definition}[{The unbroken line and the field of light}]
+  \label{def:field-of-light}
+  \blockannot[drafted]{def:field-of-light}{QOU.FieldOfLight}{meqou-standard-model/sm-pieces/field-of-light.md}
+  \uses{meqou-foundations:def:strand-force, meqou-foundations:prop:phase-or-force, meqou-foundations:def:strand-degree, meqou-foundations:def:categorical-time, def:standard-model, def:photon, prop:strength-of-the-line}
+Let $V$ be a strand of degree $d \ge 2$ with trivial determinant in a braided category $\mathbf{C}$, let $L$ be a line, and let $V_y = V \otimes L^{\otimes y}$ with an integer $y \neq 0$. A \textbf{category after the choice of the vacuum} is a balanced braided category $\mathbf{C}'$ with duals, together with an additive functor $F \colon \mathbf{C} \to \mathbf{C}'$ that keeps tensor products, such that:
+
+\begin{enumerate}
+  \item one letter of $V_y$ becomes the vacuum: $F(V_y) \cong \emptystrand \oplus V'$ for an object $V'$;
+  \item the line $\ell = F(L)$ crosses itself by a unit $\lambda$ that is not a root of unity.
+\end{enumerate}
+
+An object $X$ of $\mathbf{C}'$ has \emph{charge $n$} if $\ell$ meets it by the phase $\lambda^{2n}$, so that $\ell$ has charge $1$. The \textbf{\defterm{unbroken-line}{unbroken line}} is $E = \ell^{\otimes dy}$, and the \emph{electric charge} of $X$ is $Q = n/(dy)$, so that $E$ has $Q = 1$. The \textbf{\defterm{field-of-light}{field of light}} acts on $X$ by the phase operator of $E$. On an object of charge $Q$ this is the number $u^{2Q}$, where $u = \lambda^{(dy)^2}$ is the crossing of $E$ with itself; written without fractions it is $\lambda^{2dy\,n}$.
+
+\textbf{What it says.} Light turns the phase of everything that has a charge, in step with the charge. An object of charge zero is not turned. The phases of light commute with one another, so light does not turn light. The line $E$ itself has charge $1$ and is turned. The functor $F$ keeps objects, tensor products and duals. It is not asked to keep crossings, turns or loop values. So these are \textbf{new data} of $\mathbf{C}'$, and $\lambda$ is not computed from $\mathbf{C}$. This is a definition. It does not say that $\mathbf{C}'$ exists for a given $\mathbf{C}$, and it gives no strength of a force, since a phase has no length in it.
+
+\textbf{In the Standard Model.} Here $d = 2$ and $y = 3m$, and the charged colour strand is $W_x$ with $x = -2m$. The two letters of $V_y$ are to have the charges $0$ and $6m$, so $F(V_y) \cong \emptystrand \oplus E$, and the letters of $W_x$ have the charge $-2m$. In units of $E$ these are $Q = 0$, $1$ and $-\tfrac13$. \emph{Choice (crossing after the vacuum):}
+\[
+  \lambda^{48 m^2} = q .
+\]
+So $u = \lambda^{36m^2} = q^{3/4}$, with the root $q^{1/4} = \lambda^{12m^2}$. The exponent $48m^2$ is the sum of the squared charges of the five letters, $(6m)^2 + 3\,(2m)^2$. Before the choice of the vacuum the same sum over the hypercharges is $2\,(3m)^2 + 3\,(2m)^2 = 30m^2$, and $\mu^{30m^2} = q$ is \hyperref[prop:strength-of-the-line]{what the axioms give}. That the rule holds again after the choice of the vacuum is not derived. The number $\tfrac34$ is the coefficient along electric charge found in \hyperref[rem:strength-of-the-line-reading]{the reading of that proposition}.
+
+\textbf{Not the photon.} \hyperref[def:photon]{The photon} is a class of elements on three strands. How it is related to the field of light is open.
+\end{definition}
+
+\section{Phase and force}
 \label{sec:pieces-phase-force}
 \sectionannot{sec:pieces-phase-force}
 \phantomsection\label{prose:pieces-phase-force}
@@ -4136,7 +4182,7 @@ Conversely let $s_V s_W = T$. In terms of $M$ this is $v w M^{(d+e)^2} = 1$. Tak
 
 \textbf{Here.} $V$ has three carriers, $W$ has eight, and $L$ has none. $V$ and $W$ pass around each other with no effect at all, because their volume forms have degrees two and three. So colour and weak charge do not see each other. The line acts on a state of charge $n$ by $\lambda^{n}$ for each strand $L$ that goes around it, up to the same roots of one as in section 2.
 
-Two facts of physics are not in this section, because they need more than strands. The $W^\pm$, $Z$ and photon are mixtures of the weak carriers with the field of the line. That field exists only if the phase may be chosen at every point of space, which is \hyperref[rem:sm-axioms-account]{a further assumption}. And no axiom gives the strength $\lambda$.
+Two facts of physics are not in this section, because they need more than strands. The $W^\pm$, $Z$ and photon are mixtures of the weak carriers with the field of the line. That field exists only if the phase may be chosen at every point of space, which is \hyperref[rem:sm-axioms-account]{a further assumption}. The axioms make the strength $\lambda$ a root of $q$, \hyperref[prop:strength-of-the-line]{because $V$ and $W$ are bound to $L$}. They do not give $q$.
 
 \section{Several strands together: one generation}
 \label{sec:pieces-generation}
@@ -27431,7 +27477,7 @@ This section uses \emph{Braids and Knots}, \emph{The Mass Endomorphism}, \hyperr
 
 The charged leptons are the first test of the mass tower: their braids are short and the representation theory is that of $H_3(q)$. \hyperref[prop:koide-fibre-generation-weight]{The Koide proposition} proves that the module trace fixes Koide's quotient at $2/3$ exactly when the singlet and doublet blocks are equipartitioned. The \hyperref[ident:lepton-mass-tower-canonical]{canonical lepton-mass-tower formula}, its \hyperref[ident:lepton-bring-surface-h3-3channel]{three-channel Bring-surface representation} and the \hyperref[ident:lepton-tower-h-n-plus-1-branching]{generation factor} $\xi_m = [2m-1]_q[m]_q/[2m]_q$ are identifications, not theorems. What is proved beneath them is the \hyperref[prop:h3-character-sum-of-sigma-power]{$H_3$ character formula for $\sigma_1^n$} and the \hyperref[prop:three-halves-structural-factor]{$q$-bracket identities}, such as $(3+h^2)/(2+h^2) = [3]_q[2]_q/[4]_q$, that produce the tower's structural factors. Two results on nuclear Hecke words, a \hyperref[prop:atom-braid-word-commutative]{proposition on commuting generators} that replaces an exterior-algebra shape, and a proof that \hyperref[prop:psd-trace-orthogonality]{no block of a nuclear braid is both trace-dominant and PSD-dominant}, sit alongside, and two remarks separate the \hyperref[rem:im-q-vs-p-skew]{imaginary part of $q$ from the electromagnetic projection} and list its \hyperref[rem:im-q-physical-role]{candidate roles}.
 
-The second half concerns the constants of the volume-conjecture asymptotics. \hyperref[prop:one-loop-prefactor-provenance]{The one-loop prefactor proposition} proves that the exponent of the prefactor law is normalisation-invariant and, conditional on two saddle-point formulas, that the saddle condition forces its constant. \hyperref[prop:two-bridge-one-loop-torsion]{The two-bridge proposition} proves that the $1$-loop invariant of a $2$-bridge knot is the inverse adjoint torsion, over every commutative ring. For the figure-eight knot the two sides meet: \hyperref[prop:figure-eight-one-loop-asymptotics]{the leading constant of the Kashaev invariant is $(2\vert \tau\vert )^{-1/2}$}, with $\tau$ the $1$-loop invariant of any triangulation that moves reach from the one by two tetrahedra. Conditional on the \hyperref[conj:stokes-dt-bps-bridge]{Stokes–DT–BPS bridge}, the figure-eight Stokes integer \hyperref[thm:aomega-fourone-dt-count]{$A_\omega(4_1) = 3$ is a BPS count}, and the $5_2$ Stokes pair \hyperref[prop:dt-spectrum-bar-eigenspace]{splits as a bar-eigenspace decomposition}.
+The second half concerns the constants of the volume-conjecture asymptotics. \hyperref[prop:one-loop-prefactor-provenance]{The one-loop prefactor proposition} proves that the exponent of the prefactor law is normalisation-invariant and, conditional on two saddle-point formulas, that the saddle condition forces its constant. \hyperref[prop:two-bridge-one-loop-torsion]{The two-bridge proposition} proves that the $1$-loop invariant of a $2$-bridge knot is the inverse adjoint torsion, over every commutative ring. For the figure-eight knot the two sides meet: \hyperref[prop:figure-eight-one-loop-asymptotics]{the leading constant of the Kashaev invariant is $(2\vert \tau\vert )^{-1/2}$}, with $\tau$ the $1$-loop invariant of any triangulation that moves reach from the one by two tetrahedra. The Stokes matrix of a hyperbolic knot is conjectured to be, up to invertible factors on the left and on the right, \hyperref[conj:stokes-dt-bps-bridge]{the matrix of its rotated 3D indices}. For the figure-eight knot the constant $3$ comes from two index coefficients, and the $5_2$ Stokes pair \hyperref[prop:dt-spectrum-bar-eigenspace]{splits as a bar-eigenspace decomposition}.
 
 \begin{proposition}[{The post-transcription module trace fixes the Koide quotient at two thirds}]
   \label{prop:koide-fibre-generation-weight}
@@ -27906,207 +27952,56 @@ up to a factor that tends to $1$. The factor $2\sin\theta^\ast$ is $1$, because 
 and by item 2 the constant $\vert \cot\theta^\ast\vert ^{-1/2} =\allowbreak{} 3^{-1/4}$ is $(2\vert \tau\vert )^{-1/2}$.
 \end{proof}
 
-\begin{conjecture}[{Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV)}]
+\begin{conjecture}[{The Stokes matrix of a hyperbolic knot is, up to invertible factors, the matrix of its rotated 3D indices}]
   \label{conj:stokes-dt-bps-bridge}
-  \blockannot[spec]{conj:stokes-dt-bps-bridge}{QOU.QBeta.StokesDTBPSBridge}{meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.md}
-  \uses{rem:im-q-physical-role}
-For a hyperbolic knot $K \subseteq S^3$, the resurgent Stokes constant of the
-state integral of $S^3 \setminus K$ on its distinguished (geometric Borel) ray
-is a \textbf{Donaldson--Thomas invariant / BPS degeneracy} of the associated
-$3$d $\mathcal{N}=2$ theory $T[K]$:
+  \blockannot[drafted]{conj:stokes-dt-bps-bridge}{}{meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.md}
+  \uses{meqou-geometry-and-mass:prop:figure-eight-index-stokes-entry, meqou-geometry-and-mass:prop:fivetwo-constants-from-index, meqou-geometry-and-mass:prop:triangulation-states-euler}
+Let $K \subseteq S^3$ be a hyperbolic knot and $x$ the holonomy parameter of its state integral. Let $\sigma_1, \dots, \sigma_r$ be the branches of the curve of critical points of the integrand, where $\sigma_1$ belongs to the hyperbolic structure.
+The perturbative series at these branches form a vector $\Phi(x;\tau)$. Let $S^+(x;q)$ be the Stokes matrix that relates the Borel sums of $\Phi$ just below the positive real axis and just above the negative real axis, across the singularities on the positive real axis and in the open upper half plane
+\cite[§1.4, §2.2, eq.~(33)]{garoufalidis-gu-marino2023peacock}. Let
 \[
-  \mathfrak{S}(K) \;=\; \Omega_{\mathrm{DT}}(K) \;=\; \dim \mathcal{H}_{\mathrm{BPS}}(T[K]),
+  \mathrm{Ind}_K(m,\zeta;q) = \sum_{e \in \mathbb{Z}} I_K(m,e)(q)\,\zeta^e
 \]
-where $\mathfrak{S}(K)$ is the Stokes constant, $\Omega_{\mathrm{DT}}(K)$ the
-Donaldson--Thomas / Kontsevich--Soibelman invariant of the $q$-difference
-structure, and $\mathcal{H}_{\mathrm{BPS}}(T[K])$ the space of BPS states whose
-graded dimension categorifies the $3$d index.
+be the rotated $3$d index of the knot complement, where $q = t^2$ and the series are in $t$ \cite{dimofte-gaiotto-gukov2014,garoufalidis-hodgson-rubinstein-segerman2015}.
 
-\textbf{The sign.} Here $\dim$ is the graded dimension $\sum_k (-1)^k \dim \mathcal{H}^k$, an Euler characteristic that can be negative. As an ordinary
-dimension the second equality would be false for some Stokes constants. For the knot $5_2$ the Stokes matrix $S^+$ of Garoufalidis, Gu and Mariño at
-$q \to 0$ and $x = 1$ is a product of three elementary factors, and the Stokes constants in them are $-3$, $3$ and $4$
-\cite{garoufalidis-gu-marino2023peacock}. No space has the dimension $-3$.
+\textbf{Conjecture} \cite[Conjecture~4]{garoufalidis-gu-marino2023peacock}. \emph{There are invertible matrices $L$ and $R$ over $\mathbb{Z}(x, t)$ with}
+\[
+  S^+(x;q) = L \cdot \Bigl( \mathrm{Ind}_K\bigl(j-i,\, t^{i+j}x;\, q\bigr) \Bigr)_{i,j = 0, \dots, r-1} \cdot R ,
+\]
+\emph{and the first entry is an index without any factor:}
+\[
+  S^+_{\sigma_1\sigma_1}(x;q) = \mathrm{Ind}_K(0,x;q) .
+\]
 
-\textbf{What is missing.} Every integer is an Euler characteristic of some graded space. So the two equalities have content only once
-$\Omega_{\mathrm{DT}}(K)$ and $\mathcal{H}_{\mathrm{BPS}}(T[K])$ are defined without the Stokes constant, and for a general hyperbolic knot no such
-definition is given here.
+\textbf{What is assumed.} That $S^+$ exists with entries in $\mathbb{Z}[x^{\pm1}][[q]]$ is part of the conjecture. It needs the Borel transform of $\Phi$ to continue with singularities only at the expected points, which is Conjecture 3(a) and (b) of the source. The
+source prints the ring $\mathbb{Z}(x,q)$ in the conjecture and notes later that $t$ has to be allowed \textbackslash\{\}cite[footnote1, eq.(199)]\{garoufalidis-gu-marino2023peacock\}. For $5_2$ it notes that, with the conventions for the index in \cite{beem-dimofte-pasquetti2014}, the second argument is $t^{-(i+j)}x^{-1}$, up to a diagonal prefactor \textbackslash\{\}cite[footnote2, eq.(314)]\{garoufalidis-gu-marino2023peacock\}. By the symmetry $I_K(m,e) = I_K(-m,-e)$ this
+exchanges $i$ and $j$, so the order of the indices depends on conventions. The statement about the first entry is not affected.
 
-For the general setting of the middle term: a BPS structure $(Z, \Gamma, \Omega)$ carries Donaldson--Thomas invariants $\Omega(\gamma)$, and to it is attached a Riemann--Hilbert problem \cite[§2, §4]{bridgeland2016}. For finite, uncoupled, integral BPS structures that problem has an explicit solution in products of gamma functions \cite[§3.2]{bridgeland2016}. The knot BPS structures in this conjecture are not shown to be uncoupled, so that result is context, not a case of the conjecture. On the state-integral side, one-dimensional state integrals of products of Faddeev quantum dilogarithms, including those of $4_1$ and $5_2$, are finite sums of products of a $q$-series and a $\tilde q$-series, and the generating $q$-series is admissible in the sense of Kontsevich--Soibelman \cite[§1.1, §1.3--1.4]{garoufalidis-kashaev2017}. The theorem there is proved for a family of one-dimensional state integrals; the multi-dimensional statement is described as well known to experts but is not proved in that source, so any use of the factorisation beyond one-dimensional integrals rests on the unproved case \cite[§1.1]{garoufalidis-kashaev2017}. The same one-dimensional state integrals have been evaluated at rational points, that is at $q$ a root of unity, in terms of the Rogers dilogarithm, the cyclic quantum dilogarithm and truncated state sums \cite[§1.3]{garoufalidis-kashaev2015}. The aether value $q_0$ is real and greater than $1$, not a root of unity, so those evaluations bear on the fibre-level state integral and not directly on its archimedean evaluation at $q_0$; a numerical agreement there would be a cross-check, not an input.
+\textbf{What is known}
 
-The first equality is
-\cite[Conj.~3(d)]{garoufalidis-gu-marino2023peacock}, \emph{"the Stokes
-constants are integers corresponding to the Donaldson--Thomas invariants and the
-BPS degeneracies"}, which Garoufalidis--Gu--Mariño state as a \textbf{conjecture and
-do not prove for any knot}, $4_1$ included. What they prove is their
-Conjecture 5 for $4_1$ and $5_2$ (their Theorem 6, via Theorems 17 and 25), and
-they verify Conjecture 4 for both knots by computation (§5.2, §6.2). The second is the \cite{gukov-pei-putrov-vafa2017} (GPPV) realisation of the
-DT/BPS count as the graded dimension of the fivebrane BPS Hilbert space of
-$T[M_3]$ on $M_3 \times D^2$, categorifying the $3$d $\mathcal{N}=2$ indices. The
-$3$d--$3$d dictionary itself, namely the assignment of a $3$d $\mathcal{N}=2$ theory
-$T[M]$ to an ideally triangulated $3$-manifold, with $S^3 \setminus 4_1$ worked
-explicitly, and the assembly of its $S^3_b$ partition function (the state integral
-whose Stokes constants appear above) from tetrahedron factors, is
-\cite[§4.1, §4.6, §6.3]{dimofte-gaiotto2011}. The $3$d index of that theory is
-\cite{dimofte-gaiotto-gukov2013} (DGG).
+\begin{itemize}
+  \item \emph{The knots $4_1$ and $5_2$.} The source gives explicit $q$-series for $S^+$ and proves the relation for them \cite[§5.4, §6.4]{garoufalidis-gu-marino2023peacock}. It uses the formula for the index as a sum of products of two holomorphic blocks \cite{beem-dimofte-pasquetti2014}. That these series are the
+Stokes matrices of $\Phi$ is a further conjecture of the source, with numerical evidence \cite[Conjectures~19, 26]{garoufalidis-gu-marino2023peacock}. For $x = 1$ Fantini and Wheeler proved Borel summability for $4_1$ and $5_2$ and computed the Stokes matrices of $4_1$ \cite{fantini-wheeler2024}.
+For one of the two series of $4_1$ all singularities of the Borel transform are also determined here: the constants are $3$ and the coefficients of $1 - 1/S^+_{11}$ and $-S^+_{21}/S^+_{11}$.
+  \item \emph{The first entry for $4_1$ at $x = 1$.} The sum over the charges of two tetrahedra is equal to the series $S^+_{11}$ in every degree. This is proved without holomorphic blocks.
+  \item \emph{The constants.} The constant $3$ of $4_1$ comes from two coefficients of index series, $3 = 2 \cdot 1 - (-1)$. The constants $4$ and $-3$ of $5_2$ come from index sums as well, in a
+normalisation that is an input there.
+\end{itemize}
 
-Part of the second equality is a theorem on a restricted class: \cite{murakami-y2022}
-proves that for plumbed $3$-manifolds with negative-definite linking matrix the
-Witten--Reshetikhin--Turaev invariant is the radial limit of the homological block
-$\hat{Z}$. That class consists of closed manifolds; $S^3 \setminus K$ for a
-hyperbolic knot is cusped and not plumbed, so the result does not reach the objects
-this conjecture quantifies over, and the identification $\Omega_{\mathrm{DT}}(K) =\allowbreak{} \dim \mathcal{H}_{\mathrm{BPS}}(T[K])$
-stays an assumption rather than a citation.
+\textbf{The matrix and the Stokes constants.} The Stokes constants are not the entries of $S^+$. The matrix is an ordered product with a factor $1 +\allowbreak{} S\,x^{\ell}q^{k}E_{\sigma\sigma'}$ for each singularity, where $E_{\sigma\sigma'}$ is a matrix unit. The Stokes constants are the integers $S$ in these factors, and $\sigma = \sigma'$ occurs. They are determined by $S^+$ \textbackslash\{\}cite[Lemma8]\{garoufalidis-gu-marino2023peacock\}. For $4_1$ the
+constants that belong to the pair $(\sigma_1,\sigma_1)$ are the coefficients of $S^+_{\sigma_1\sigma_1} - 1$, so by the conjecture they are coefficients of the index. For $(\sigma_1,\sigma_2)$ one has to divide by $S^+_{\sigma_1\sigma_1}$ first \textbackslash\{\}cite[eqs.(189)--(192)]\{garoufalidis-gu-marino2023peacock\}.
 
-The integrality of the knot invariants is not settled in the adjacent literature either. Stavros Garoufalidis and Don Zagier construct a matrix of periodic holomorphic $q$-series from the factorisation of the Andersen--Kashaev state integral whose radial asymptotics match the Kashaev invariant and relate to the rotated $3$d index $\mathrm{Ind}_K(q)$ on $4_1$ and $5_2$ \cite[§1, §2.3, §4]{garoufalidis-zagier2023}; that matrix-valued $q$-series supplies holomorphic-block background rather than a proof of Conjecture 3(d). Likewise, for the figure-eight and three-twist knots, Mariño and Rella study the resummed WKB wave function of complex Chern--Simons theory at rational points; conjectured integrality of its holomorphic blocks makes apparent singularities at roots of unity cancel against the anti-holomorphic blocks, and they list the interpretation of that integrality as an enumerative or BPS-counting problem in the dual supersymmetric theory as an open question \cite[§3.2, §6]{mario2023}. Those integers belong to a convergent $q$-series, not to the resurgent Stokes constants $\mathfrak{S}(K)$ above, so this is adjacent context and neither supports nor refutes the first equality. Whether the holomorphic-block integers and the Stokes constants of the same knot are related is not checked here.
+\textbf{Stokes constants and BPS states}
 
-\textbf{The BPS sector: the non-degeneracy result}
+The source also conjectures that the Stokes constants are integers that correspond to Donaldson--Thomas invariants and to BPS degeneracies \cite[Conjecture~3(d)]{garoufalidis-gu-marino2023peacock}. It refers to the invariants of Kontsevich and Soibelman, to the degeneracies of Gaiotto, Moore and Neitzke, and to the BPS states of the three-dimensional theory of the knot complement, but it names no category and no lattice of charges. The conjecture above is the more precise form. Its left side is defined as soon as Conjecture 3(a) and (b) holds, and its
+right side always when the index exists, because the index is a lattice sum over the tetrahedra of a triangulation and is computed without any Stokes constant.
 
-Two published knot-homology/BPS bridges live in the literature, and they identify
-\textbf{different} BPS spaces:
+One may ask for a space whose dimension is the index. As ordinary dimensions this is impossible, since the index can have negative coefficients, as for $4_1$. As an Euler characteristic it is possible whenever the index sum satisfies a finiteness condition, but the space found in this way depends on the
+triangulation. A space of BPS states that depends on the knot alone is not constructed here. For closed three-manifolds such a space is proposed in \cite{gukov-pei-putrov-vafa2017}.
 
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.411\linewidth}>{\raggedright\arraybackslash}p{0.411\linewidth}l}
-\toprule
-Bridge & BPS sector & $4_1$ count \\
-\midrule
-Gukov--Stošić \cite{gukov-stosic2012} & \textbf{open} BPS states (conormal $L_K \subset T^*S^3$; colored HOMFLY-PT homology) & $\det(4_1) = 5$ \\
-GPPV \cite{gukov-pei-putrov-vafa2017} + GGM Conj 3(d) & \textbf{closed} / state-integral ($\hat{Z}$; resurgent Stokes) & $3$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-The closed-sector entry is the $4_1$ Stokes integer of GGM eq. (60) (§3.1, \emph{the
-$4_1$ knot when $u = 0$}). The integer $4$ in GGM eqs. (96)/(98) is
-\textbf{$5_2$ data} (§3.2), not $4_1$ data.
-
-The \textbf{open}-HOMFLY-PT count is fixed by the knots--quivers correspondence
-\cite{kucharski-reineke-stosic-sulkowski2017}: the quiver of a knot has one node per
-HOMFLY-PT homology generator, so the $4_1$ open-BPS count is $\det(4_1) = 5$.
-
-That count is \textbf{read off a published quiver, not inferred from the determinant}.
-Singh et al. \cite{singh-physrevd108106023} give the figure-eight explicitly, as a
-motivic sum over $d_1 + \cdots + d_5 = r$ with a symmetric $5 \times 5$ matrix
-$C_{4_1}$: five nodes, directly. The correspondence's rule, that node count equals
-determinant, is itself confirmed at four knots rather than at one, so the
-identification is not a coincidence of the figure-eight:
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.728\linewidth}l}
-\toprule
-knot & published quiver & $\det$ \\
-\midrule
-$3_1$ & $3 \times 3$ (worked trefoil of \cite{kucharski-reineke-stosic-sulkowski2017}) & $3$ \\
-$4_1$ & $5 \times 5$ & $5$ \\
-$6_1$ & $9 \times 9$ & $9$ \\
-$8_1$ & $13 \times 13$ & $13$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-All four counts equal $1 + 4pm$, the determinant of the double twist knot
-$K(p, -m)$ implied by the Alexander polynomial of \cite{singh-physrevd108106023}.
-Since $5 \neq 3$, the \textbf{open}-HOMFLY-PT Gukov--Stošić bridge does \emph{not} reproduce
-the $4_1$ Stokes integer $3$ of GGM eq. (60) and does \emph{not} license
-$A_\omega = 3$. Only the \textbf{closed}-sector bridge stated above relates to that
-integer; its $q \to 0$ anchor $S^+(0)_{01} = 3$ is proved
-unconditionally.
-
-The \textbf{closed}-sector bridge is therefore adopted. It is \emph{not} the open-HOMFLY-PT bridge.
-
-\textbf{The hypothesis}
-
-The bridge consists of two identifications between integers, for every knot $K$:
-$\mathfrak{S}(K) =\allowbreak{} \Omega_{\mathrm{DT}}(K)$ (GGM Conjecture 3(d)) and
-$\Omega_{\mathrm{DT}}(K) =\allowbreak{} \dim \mathcal{H}_{\mathrm{BPS}}(T[K])$ (GPPV).
-These are the conjecture's \emph{inputs}; neither asserts a value of $A_\omega$.
-Neither is established (the general statement is open for every knot, $4_1$
-included). Downstream results take the bridge as an explicit hypothesis and are
-proved conditionally on it, following the same pattern as the
-\href{kashaev-volume-conjecture.md}{Kashaev–Murakami–Murakami volume conjecture}.
+\textbf{A different count.} The coloured HOMFLY-PT homology of a knot is related to open BPS states \cite{gukov-stosic2012}, and it gives other numbers. By the conjectural correspondence between knots and quivers \cite{kucharski-reineke-stosic-sulkowski2017} each generator of the homology is a node of a quiver. The quiver of $4_1$ has
+five nodes \cite{singh-physrevd108106023}, and $5 = \det(4_1)$. So this count is $5$ and not $3$.
 \end{conjecture}
-
-\begin{theorem}[{The figure-eight Stokes integer $A_\omega(4_1) = 3$ is a BPS/DT count (conditional on the Stokes--DT--BPS bridge)}]
-  \label{thm:aomega-fourone-dt-count}
-  \blockannot[drafted]{thm:aomega-fourone-dt-count}{QOU.MassTheory.Backing.AomegaFouroneDtCount.aomega_fourone_dt_count}{meqou-standard-model/mass-archimedean-realisation/aomega-fourone-dt-count.md}
-  \uses{conj:stokes-dt-bps-bridge}
-\textbf{Conditional on \hyperref[conj:stokes-dt-bps-bridge]{Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies}.}
-Under the closed-sector Stokes--DT--BPS bridge, the G3 Stokes integer of the
-figure-eight $4_1$ is a BPS/DT count:
-\[
-  A_\omega(4_1) \;=\; \dim \mathcal{H}_{\mathrm{BPS}}\big(T[4_1]\big) \;=\; 3 .
-\]
-
-\textbf{Derivation (through the bridge)}
-
-The bridge supplies two identifications, valid for every knot $K$:
-\[
-  \mathfrak{S}(K) \;\overset{\text{GGM 3(d)}}{=}\; \Omega_{\mathrm{DT}}(K)
-  \;\overset{\text{GPPV}}{=}\; \dim \mathcal{H}_{\mathrm{BPS}}(T[K]) .
-\]
-
-Specialise to $K = 4_1$ and supply the bridge-independent certified Stokes datum. In the $q \to 0$ limit of the $4_1$ Stokes matrix (Garoufalidis--Gu--Mariño, eq. (60)), the off-diagonal entry is $\mathfrak{S}(4_1) = S^+(0)_{01} = 3$. This value is proved unconditionally by decidable integer-matrix algebra from the certified GGM/DGG $q$-series $W_{-1}(0)$ (see \hyperref[rem:im-q-physical-role]{the physical role of $\mathrm{Im}\,q$}). Composing,
-\[
-  \dim \mathcal{H}_{\mathrm{BPS}}(T[4_1])
-  \;\overset{\text{GPPV}}{=}\; \Omega_{\mathrm{DT}}(4_1)
-  \;\overset{\text{GGM 3(d)}}{=}\; \mathfrak{S}(4_1)
-  \;=\; 3 .
-\]
-
-The value $3$ enters only from the certified Stokes computation; the bridge
-class asserts no value of $A_\omega$. So the theorem \emph{derives} that the
-figure-eight observable $A_\omega$ \textbf{is} the BPS degeneracy of $T[4_1]$ and
-equals $3$, without assuming the value (satisfying the non-degeneracy requirement of the bridge class).
-
-\textbf{Scope}
-
-The result is \textbf{conditional} on the adopted bridge
-\hyperref[conj:stokes-dt-bps-bridge]{Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies} \textbf{for $4_1$ as well as
-in general}. Garoufalidis--Gu--Mariño state Conjecture 3(d) as a conjecture and do
-not prove it for any knot. What they prove is their Conjecture 5 for $4_1$ and
-$5_2$ (their Theorem 6), and they verify Conjecture 4 by computation. So no
-instance of the bridge is discharged. The result is \textbf{not} carried downstream:
-no mass prediction and no rung of the $Q_\beta$ ladder depends on it. The \emph{internal}
-derivation of the integer $3$ from the QOU categorical drivers (Hecke $H_3$ /
-Bring / Wedderburn), rather than importing it from Garoufalidis--Gu--Mariño,
-remains open.
-
-The bridge here is the \textbf{closed} / state-integral BPS sector. The \textbf{open}-HOMFLY-PT
-Gukov--Stošić bridge gives the $4_1$ count $\det(4_1) = 5$ (five HOMFLY-PT-homology
-generators / five quiver nodes) and does \emph{not} reproduce the $4_1$ Stokes integer
-$3$; see the
-non-degeneracy discussion in
-\hyperref[conj:stokes-dt-bps-bridge]{Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies}.
-\end{theorem}
-
-\begin{proof}[{Proof (cited) that $A_\omega(4_1) = 3$ is a BPS/DT count, conditional on the Stokes--DT--BPS bridge}]
-  \label{prf:aomega-fourone-dt-count}
-  \blockannot[drafted]{prf:aomega-fourone-dt-count}{}{meqou-standard-model/mass-archimedean-realisation/aomega-fourone-dt-count-proof.md}
-  \uses{thm:aomega-fourone-dt-count, conj:stokes-dt-bps-bridge}
-\textbf{Scope.} This proof assumes the \hyperref[conj:stokes-dt-bps-bridge]{Stokes--DT--BPS bridge}, for $4_1$ as for every knot: no instance of it is proved. The $4_1$ $q$-series data $W_{-1}(0)$ and the integer matrices $A, B, C$ of the factorisation are taken from \cite[§3.1, eqs.~(51), (59a), (60)]{garoufalidis-gu-marino2023peacock} and not rederived here; what is checked here is the integer matrix product that turns them into the Stokes constant $3$, and the composition through the bridge.
-
-\textbf{Idea.} The bridge is a chain of two equalities of integer-valued invariants of a knot — Stokes constant equals Donaldson–Thomas invariant, and DT invariant equals BPS degeneracy. A chain of equalities transports a value from one end to the other. So once the Stokes end is pinned to $3$ by a computation that does not use the bridge, the BPS end is $3$ as well. The point of keeping the two inputs separate is that the bridge supplies only identifications, never the number: the number comes from the $4_1$ Stokes data.
-
-\textbf{Step 1 — the Stokes constant of $4_1$ is $3$.} At $q \to 0$ the fundamental-solution matrix of the $4_1$ $q$-difference system is the integer matrix
-\[
-W_{-1}(0) = \begin{pmatrix} 0 & -2 \\ 1 & 1 \end{pmatrix}, \qquad \det W_{-1}(0) = 2,
-\]
-built from the constant terms $G^0_{-1}(0) = 0$, $G^1_{-1}(0) = -2$, $G^0_0(0) = G^1_0(0) = 1$ of the two $q$-series. The Stokes matrix is extracted by the sandwich $A\,W_{-1}\,B\,W_{-1}^{\mathsf T}\,C$ with $A =\allowbreak{} \begin{pmatrix} 0 & 1 \\ 1 & 1\end{pmatrix}$, $B =\allowbreak{} \begin{pmatrix} 0 & 1 \\ 1 & 0\end{pmatrix}$, $C =\allowbreak{} \begin{pmatrix} 0 & 1 \\ -1 & -2\end{pmatrix}$. Multiplying out in order,
-\[
-A W_{-1}(0) = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},\quad
-\cdot B = \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix},\quad
-\cdot W_{-1}(0)^{\mathsf T} = \begin{pmatrix} -2 & 2 \\ -2 & 0 \end{pmatrix},\quad
-\cdot C = \begin{pmatrix} -2 & -6 \\ 0 & -2 \end{pmatrix}.
-\]
-The result is $-2\,S^+(0)$ with $S^+\allowbreak{}(0) =\allowbreak{} \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}$, the overall factor $-2$ being the normalisation of the extraction in eq.\textasciitilde{}(59a). The off-diagonal entry, the Stokes constant $\mathfrak{S}(4_1)$ attached to the geometric Borel singularity, is $3$. This is an exact integer computation of four $2\times 2$ products and can be checked by hand.
-
-\textbf{Step 2 — transport through the bridge.} The bridge asserts, for every knot $K$, $\mathfrak{S}(K) =\allowbreak{} \Omega_{\mathrm{DT}}(K)$ (Conjecture 3(d) of \cite{garoufalidis-gu-marino2023peacock}) and $\Omega_{\mathrm{DT}}(K) =\allowbreak{} \dim \mathcal{H}_{\mathrm{BPS}}(T[K])$, the graded dimension of the BPS Hilbert space of the 3d theory $T[K]$ \cite{dimofte-gaiotto-gukov2013} (see \cite[§1.4]{garoufalidis-gu-marino2023peacock}). Taking $K = 4_1$ and reading the chain from right to left,
-\[
-\dim \mathcal{H}_{\mathrm{BPS}}(T[4_1]) = \Omega_{\mathrm{DT}}(4_1) = \mathfrak{S}(4_1) = 3 .
-\]
-Since $A_\omega(4_1)$ is by definition the figure-eight Stokes integer $\mathfrak{S}(4_1)$, this is the displayed identity.
-
-\textbf{Why the result is not circular.} The bridge states no value for any knot; if it did, the conclusion would be an assumption in disguise. Here the only source of the integer $3$ is Step 1, which uses no part of the bridge. Conversely, Step 1 alone says nothing about BPS states: it is the bridge that gives the integer its meaning as a count of states.
-\end{proof}
 
 \begin{proposition}[{The DT-spectrum split is the bar-eigenspace decomposition of the $q\to0$ Stokes constants}]
   \label{prop:dt-spectrum-bar-eigenspace}
@@ -28129,38 +28024,17 @@ part,}
 the ordered datum; for the amphichiral $4_1$ the bar-odd part vanishes and the
 spectrum degenerates to a single constant.}
 
-This provides the algebraic base step of the categorical bar-eigenspace programme for the
-figure-eight monodromy datum $A_\omega$. The
-\hyperref[conj:stokes-dt-bps-bridge]{scalar exclusion} (that no single-valued Wedderburn
-Euler characteristic, recursion order, block count, or A-polynomial $L$-degree
-equals the $5_2$ DT datum) is a \emph{negative} statement. The bar-eigenspace
-decomposition converts it into a \emph{positive} one: the DT count is not a number but
-a $\mathbb{Z}/2$-graded (bar-even $\oplus$ bar-odd) object, of which a scalar is
-the $\tau$-trivial shadow. "No scalar serves the datum" is equivalent to "the bar-odd
-part is nonzero", which holds for the chiral $5_2$ ($=1$) and fails for the amphichiral
-$4_1$ ($=0$).
+\textbf{Reading.} No number that is symmetric in the two constants, such as their sum, determines the ordered pair. A symmetric number takes the same value on $(4,3)$ and on $(3,4)$, so it does not see the sign of the odd part. The odd part is $1$ for the pair of $5_2$. For $4_1$ both members of the pair are the same constant $3$, and the odd part is $0$.
 
-The grading is the $q\mapsto q^{-1}$ bar-involution that runs through the
-even/odd programme; the chirality-refined, set-valued count forced by the exclusion is
-therefore the categorification of that involution's eigenspaces, rather than a generic
-cohomological-Hall computation.
-
-This proposition gives a \emph{structural characterization} of the putative closed-sector BPS spectrum, not a construction of it. Conditional on the \hyperref[conj:stokes-dt-bps-bridge]{DT/BPS bridge}, reading the certified eq.-(98) constants as Donaldson--Thomas invariants places every active charge on a distinct Borel ray. The Davison--Meinhardt plethystic logarithm is therefore trivial, giving $\dim \mathrm{BPS}_d =\allowbreak{} \vert \Omega_d\vert $ with no superpotential and no motivic $q$-correction; the resulting spectrum is \emph{abelian}, which explains why $A_\omega$ and the Stokes tower are integers rather than Poincaré polynomials.
-
-This does \textbf{not} build the closed-sector quiver-with-potential $(Q,W)$ (which remains open), does not compute a cohomology from a category, and does not
-derive $A_\omega$: the count is \emph{imported} (conditional on the bridge above), and
-what this characterization adds is only that its BPS realization would carry no hidden motivic
-multiplicity. The Hecke-to-BPS bridge (M3) that would \emph{derive} rather than \emph{import}
-the count stays open; this proposition fixes only the structural target. The onward identification of $A_\omega$ with the
-bar-odd decay leak $S$ has no literature support and is not derivable; it is not
-carried here.
+\textbf{What this does not say.} The constants $4$ and $3$ are taken from the source and not derived here. That they are Donaldson--Thomas invariants is \hyperref[conj:stokes-dt-bps-bridge]{a conjecture of the source}, and the proposition does not use it. No space of BPS states and no
+quiver with potential is constructed, and no statement about dimensions of such spaces is made.
 \end{proposition}
 
 \begin{proof}[{Proof (cited) that the $5_2$ DT-spectrum split is a bar-eigenspace decomposition}]
   \label{prf:dt-spectrum-bar-eigenspace}
   \blockannot[drafted]{prf:dt-spectrum-bar-eigenspace}{}{meqou-standard-model/mass-archimedean-realisation/dt-spectrum-bar-eigenspace-proof.md}
   \uses{prop:dt-spectrum-bar-eigenspace, meqou-foundations:def:bar-involution}
-\textbf{Scope.} The proof establishes the italicised statement: the $\mathbb{Z}/2$ grading of the ordered pair, its values $(7, 1)$, the faithful reconstruction, the failure of every $\tau$-symmetric scalar, and the degeneration at $4_1$. The input values $(\mathfrak{d}^+\allowbreak{}, \mathfrak{d}^-\allowbreak{}) =\allowbreak{} (4, 3)$ are the $(0,1)$ entry of $S^+(0)$ and the $(0,2)$ entry of $S^-(0)$ in the $q \to 0$ factorisations of \cite[§3.2, eqs.~(96)--(98)]{garoufalidis-gu-marino2023peacock}; they are taken from there and not recomputed here. The reading of these constants as Donaldson–Thomas invariants, and the consequences for a BPS spectrum discussed after the statement, are \textbf{conditional on the \hyperref[conj:stokes-dt-bps-bridge]{DT/BPS bridge}} and are not part of what is proved.
+\textbf{Scope.} The proof establishes the italicised statement: the $\mathbb{Z}/2$ grading of the ordered pair, its values $(7, 1)$, the faithful reconstruction, the failure of every $\tau$-symmetric scalar, and the degeneration at $4_1$. The input values $(\mathfrak{d}^+\allowbreak{}, \mathfrak{d}^-\allowbreak{}) =\allowbreak{} (4, 3)$ are the $(0,1)$ entry of $S^+(0)$ and the $(0,2)$ entry of $S^-(0)$ in the $q \to 0$ factorisations of \cite[§3.2, eqs.~(96)--(98)]{garoufalidis-gu-marino2023peacock}; they are taken from there and not recomputed here. That these constants are Donaldson–Thomas invariants is \hyperref[conj:stokes-dt-bps-bridge]{a conjecture of the source} and is not used.
 
 \textbf{Idea.} Any involution on a module over a ring where $2$ is not a zero divisor splits it into a $(+1)$- and a $(-1)$-eigenpart, and the splitting loses nothing once one multiplies by $2$. Here the module is $\mathbb{Z}^2$, the involution is the swap of the two chirality constants, and the eigenparts are the sum and the difference. Chirality of $5_2$ is then exactly the statement that the difference is nonzero.
 
@@ -28174,7 +28048,7 @@ so, since $\mathbb{Z}$ has no $2$-torsion, $(a, b)$ is recovered from $(\mathrm{
 
 \textbf{Step 3 — the values for $5_2$.} For $(\mathfrak{d}^+\allowbreak{}, \mathfrak{d}^-\allowbreak{}) =\allowbreak{} (4, 3)$: $\mathrm{even} = 7$ and $\mathrm{odd} = 1$, and indeed $7 + 1 = 8 = 2 \cdot 4$, $7 - 1 = 6 = 2 \cdot 3$. Since $\mathrm{odd} \neq 0$, $\tau(4, 3) = (3, 4) \neq (4, 3)$: the datum is moved by the involution, i.e. it is chiral. The four integers $7, 4, 3, 1$ — sum, the two members, difference — are pairwise distinct, so no single one of them is a stand-in for the others.
 
-\textbf{Step 4 — scalars are blind to the odd part.} Let $g : \mathbb{Z} \times \mathbb{Z} \to\allowbreak{} \mathbb{Z}$ be any $\tau$-symmetric reading, $g(a, b) = g(b, a)$. Then $g(4, 3) = g(3, 4)$, so $g$ takes the same value on the datum and on its mirror; but these are different ordered pairs because their odd parts are $1$ and $-1$. Hence no $\tau$-symmetric scalar determines the ordered datum. Conversely, any reading that separates $(4,3)$ from $(3,4)$ must depend on the odd part. "No scalar serves the datum" is therefore equivalent to "the odd part is nonzero".
+\textbf{Step 4 — symmetric scalars are blind to the sign of the odd part.} Let $g : \mathbb{Z} \times \mathbb{Z} \to\allowbreak{} \mathbb{Z}$ be any $\tau$-symmetric reading, $g(a, b) = g(b, a)$. Then $g(4, 3) = g(3, 4)$, so $g$ takes the same value on the datum and on its mirror; but these are different ordered pairs because their odd parts are $1$ and $-1$. Hence no $\tau$-symmetric scalar determines the ordered datum. Conversely, any reading that separates $(4,3)$ from $(3,4)$ must depend on the odd part. "No scalar serves the datum" is therefore equivalent to "the odd part is nonzero".
 
 \textbf{Step 5 — the amphichiral case.} For $4_1$ the $q \to 0$ Stokes matrix carries a single off-diagonal constant, $3$, and amphichirality identifies the $S^+$ and $S^-$ constants, so the pair is $(3, 3)$. Then $\mathrm{odd} = 3 - 3 = 0$, the pair is $\tau$-fixed, and the whole datum is the single constant $\mathrm{even}/2 = 3$: the spectrum degenerates to one number, and a symmetric scalar does recover it.
 \end{proof}
@@ -28394,7 +28268,7 @@ The residue spectral sum controls the poles of one trace at one level. Resumming
 
 The section also proves two statements made earlier in the chapter, the \hyperref[prop:full-pole-structure-mass-trace]{cyclotomic expansion of the cleared mass trace} and the \hyperref[cor:habiro-expansion-atomic]{integrality and termination of the atomic Habiro expansion}, because both rest on the observation that the Markov trace produces no denominators beyond powers of $q^2 + 1$. The first of them gives the \hyperref[prop:topological-mass-formula-algebraic]{algebraic topological mass formula}: the algebraic quantum volume of a Hecke normal form lies in $\mathbb{Z}[q^{\pm 1}][(q^2+1)^{-1}]$, and the categorical mass is $\Phi_1(\beta)/\hbar_q^2$ wherever $\hbar_q^2$ is a unit. The closing \hyperref[prop:graded-trace-residue-split]{graded-trace residue split} proves, for any finite filtration of the Hecke algebra, that the trace splits into a leading symbol part and filtration corrections; it is the algebraic form of separating a smooth part from a residue sum.
 
-\hyperref[conj:homological-shell-condensation]{The shell-condensation conjecture}, with its motivation and interpretation, proposes that the Białynicki-Birula filtration of the jet algebras of the brane tower has vanishing higher pages only at the magic levels. It is separate from the proved collapse of the length spectral sequence in Volume I.
+\hyperref[conj:homological-shell-condensation]{The shell-condensation conjecture}, with its motivation and interpretation, proposes that the Białynicki-Birula filtration of the jet algebras of the brane tower has vanishing higher pages at the magic levels. It is separate from the proved collapse of the length spectral sequence in Volume I. Next to it stands an elementary fact that is proved: \hyperref[prop:lowest-filling-unique-at-closures]{the lowest filling of a list of shells is unique exactly when the shells are full}. It takes the sizes of the shells as given and does not involve the jet algebras, so it does not settle the conjecture.
 
 \begin{lemma}[{Pair-contribution equality at a fixed jet level: $-z^2 \sum_{(i,j) \in \mathcal{P}_n} \mathrm{Li}_2^q(-|\hat V_i^{(n)} \hat V_j^{(n)}|)$ is an exact identity}]
   \label{lem:tower-pair-equality-fixed-level}
@@ -28734,7 +28608,60 @@ is supported entirely on the diagonal at saturated $n$, and the
 brane-tower descent residues vanish for $\ell \geq 2$.}
 \end{conjecture}
 
-\phantomsection\label{rem:homological-shell-condensation-motivation}\phantomsection\label{rem:homological-shell-condensation-interpretation}\begin{proof}[{Proof of the graded-trace residue split for a filtered algebra}]
+\phantomsection\label{rem:homological-shell-condensation-motivation}\phantomsection\label{rem:homological-shell-condensation-interpretation}\begin{definition}[{Fillings of shells with the least energy}]
+  \label{def:lowest-shell-filling}
+  \blockannot[drafted]{def:lowest-shell-filling}{QOU.LowestShellFilling}{meqou-standard-model/mass-archimedean-realisation/lowest-shell-filling.md}
+Let there be $N$ shells. Shell $k$ has $d_k$ states, and each of them has the energy $E_k$. The energies lie in a linearly ordered abelian group, and $E_1 < E_2 < \cdots < E_N$.
+
+A \emph{filling} by $n$ particles is a set of $n$ different states. Its energy is the sum of the energies of its states. It is a \emph{lowest filling} if no other set of $n$ states has less energy.
+
+The numbers $d_1 + \cdots + d_K$ for $0 \le K \le N$ are the \emph{closures}. For $K = 0$ this is $0$.
+\end{definition}
+
+\begin{proposition}[{The lowest filling is unique exactly when the shells are full}]
+  \label{prop:lowest-filling-unique-at-closures}
+  \blockannot[drafted]{prop:lowest-filling-unique-at-closures}{QOU.Nuclear.LowestFilling.lowest_filling}{meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures.md}
+  \uses{def:lowest-shell-filling, prop:shell-transition-knot}
+\emph{Let shells with $d_1, \dots, d_N$ states and energies $E_1 < \cdots < E_N$ be given, as in \hyperref[def:lowest-shell-filling]{the definition}.}
+
+\emph{(a) A filling is a lowest filling if and only if no empty state has less energy than an occupied one.}
+
+\emph{(b) There is exactly one lowest filling by $n$ particles if and only if $n$ is a closure $d_1 + \cdots + d_K$.}
+
+\emph{(c) For the seven capacities $2, 6, 12, 8, 22, 32, 44$ the closures are $0$ and $2, 8, 20, 28, 50, 82, 126$.}
+
+\textbf{The geometric form.} Let $V = V_1 \oplus \cdots \oplus V_N$ with $\dim V_k = d_k$, and take the energies to be integers. The multiplicative group acts on $V_k$ with weight $E_k$, and so on the Grassmannian of $n$-dimensional subspaces of $V$, for
+$0 \le n \le \dim V$. The fixed components are products of Grassmannians of the $V_k$ \cite{bialynicki1973}. The component of least weight is the Grassmannian $\mathrm{Gr}(r, V_K)$, where $V_K$ is the shell that is being filled and $r$ is the number of particles in it. Its Schubert cells correspond to the lowest
+fillings. This is classical. If every $d_k > 0$, the component is a point exactly for $r = 0$ and $r = d_K$, and otherwise it has cohomology in positive degree. So in this form (b) says that \emph{the lowest component has no cohomology above degree $0$ exactly when the shells are full}.
+
+\textbf{What the proposition does not explain.} The sizes of the shells are inputs, and so is the grouping of states into shells. Every finite increasing list of positive integers is the list of non-zero closures of some capacities. If a shell is split into subshells with different energies, the closures of the subshells are
+added: with the capacities $2, 4, 2, \dots$ the number $6$ is a closure. \hyperref[prop:shell-transition-knot]{An arithmetic rule with one parameter} gives these seven closures exactly when the parameter is $3$. Why nuclei have these shells is not answered here.
+
+In particular \hyperref[conj:homological-shell-condensation]{the shell-condensation conjecture} stays open. It concerns the jet algebras of the brane tower and their own torus action, and neither appears in this proposition. What the two have in common is the form of the statement: a stratification by a torus action, and a vanishing
+of cohomology in positive degree at the closures. The statement here is about the lowest component only. The whole Grassmannian has cohomology in positive degree whenever $0 < n < \dim V$.
+\end{proposition}
+
+\begin{proof}[{Proof: The lowest filling is unique exactly when the shells are full}]
+  \label{prf:lowest-filling-unique-at-closures}
+  \blockannot[drafted]{prf:lowest-filling-unique-at-closures}{QOU.Nuclear.LowestFilling.lowest_filling}{meqou-standard-model/mass-archimedean-realisation/lowest-filling-unique-at-closures-proof.md}
+  \uses{prop:lowest-filling-unique-at-closures}
+\textbf{Idea.} Moving one particle from a higher state to a lower empty one saves energy. Moving it inside a shell costs nothing. So a lowest filling has no gaps below, and it can be changed exactly when its top shell is partly empty.
+
+\textbf{(a)} Let $S$ be a lowest filling, $x \in S$ and $y \notin S$. Replacing $x$ by $y$ gives a filling with the same number of particles, so its energy is not less than that of $S$. Hence $E(x) \le E(y)$.
+
+Conversely, suppose that $E(x) \le E(y)$ for all $x \in S$ and $y \notin S$, and let $T$ be a filling with the same number of particles. The states in both $S$ and $T$ contribute equally to both energies. The sets $S \smallsetminus T$ and $T \smallsetminus S$ have the same number of elements. If they are not
+empty, let $x$ be a state of highest energy in $S \smallsetminus T$. Every state of $S \smallsetminus T$ has energy at most $E(x)$, and every state of $T \smallsetminus S$ is not in $S$, so it has energy at least $E(x)$. So the energy of $S$ is at most that of $T$.
+
+\textbf{(b)} \emph{Full shells give uniqueness.} Let $n = d_1 + \cdots + d_K$. There are finitely many fillings by $n$ particles, and the first $K$ shells are one of them, so a lowest filling exists. Let $T$ be any lowest filling. If $T$ had a state $x$ outside the first $K$ shells, then some state $y$ of these shells would be empty, since the
+number of particles is the same. But $y$ lies in a lower shell than $x$, which contradicts (a). So $T$ is the set of states of the first $K$ shells.
+
+\emph{Uniqueness gives full shells.} Let $S$ be the only lowest filling by $n$ particles. If $n = 0$, take $K = 0$. Otherwise let $x \in S$ be a state in the highest occupied shell, and let $K$ be the number of this shell. All states of $S$ lie in the first $K$ shells. Suppose that a state $y$ of these shells is empty. By (a), $E(x) \le E(y)$, so $y$ also lies in
+shell $K$ and has the same energy as $x$. Then replacing $x$ by $y$ gives a second lowest filling, which is a contradiction. So $S$ consists of all states of the first $K$ shells.
+
+\textbf{(c)} The partial sums of $2, 6, 12, 8, 22, 32, 44$ are $2, 8, 20, 28, 50, 82, 126$.
+\end{proof}
+
+\begin{proof}[{Proof of the graded-trace residue split for a filtered algebra}]
   \label{prf:graded-trace-residue-split}
   \blockannot[drafted]{prf:graded-trace-residue-split}{}{meqou-standard-model/mass-archimedean-realisation/graded-trace-residue-split-proof.md}
   \uses{prop:graded-trace-residue-split}
@@ -38461,6 +38388,133 @@ Here $k < \ell$, because $T$ does not contain all of $Z$. Put $m = \ell - k \ge 
 \emph{Item 3.} Take the edge $e$ of item 2. The value of $S_F$ for the swaps is at least that of the loop, which is positive, so $L$ of it is at least as large, and multiplying by $-\kappa \le 0$ turns the inequality round.
 
 \emph{The smallest case.} On three nucleons with nothing else in the network, the loop has three spanning trees of weight $c^2$, together $3c^2$. Two swaps make one tree of weight $(2c)^2 = 4c^2$. Each costs two crossings.
+\end{proof}
+
+\begin{proposition}[{For $q > 0$, only $q = 1$ lets a bond rule ignore the nucleons in between}]
+  \label{prop:no-spectator-free-bond}
+  \blockannot[drafted]{prop:no-spectator-free-bond}{QOU.Nuclear.SpectatorFreeBond.no_rule}{meqou-standard-model/nuclear-interactions/no-spectator-free-bond.md}
+  \uses{meqou-annexes:prop:sm-isospin-from-strands}
+A nucleus is more than a row of neighbours, so a bond has to be defined for two nucleons with others between them. One would like the bond of two nucleons to be the same whatever stands between them. At $q = 1$ this is possible. The proposition says that it is not possible at any other $q > 0$, if the energies are real, the symmetry of the spins is the one at $q$, and neighbours have their usual bond. Four neutrons are enough to see it.
+
+Let $R$ be a linearly ordered commutative ring, let $q, p, \beta \in R$ with $qp = 1$, $q > 0$ and $\beta \neq 0$, and write $[2] = q + p$. A \emph{self-adjoint operator on a plane} with complex coordinates is $t +\allowbreak{} x\sigma_1 +\allowbreak{} y\sigma_2 +\allowbreak{} z\sigma_3$ with $t, x, y, z \in R$ and the three Pauli matrices. It has two values. Their sum is $2t$ and their product is $t^2 - x^2 - y^2 - z^2$. Say that two such operators have \emph{the same values} if both numbers agree.
+
+A \emph{bond rule without spectators} gives a self-adjoint operator $B_{ij}$ on one plane for every pair $1 \le i < j \le 4$, such that:
+
+\begin{itemize}
+  \item \emph{(one bond)} every $B_{ij}$ has the values $\beta[2]$ and $0$;
+  \item \emph{(two bonds)} for $i < j < k$ the values of $B_{ij} + B_{jk}$ do not depend on the three numbers, and the same holds for $B_{ij} + B_{ik}$ and for $B_{ik} + B_{jk}$;
+  \item \emph{(ends)} $B_{12} = B_{34}$;
+  \item \emph{(neighbours)} the values of $B_{12} + B_{23}$ have the product $\beta^2([2]^2 - 1)$.
+\end{itemize}
+
+\begin{enumerate}
+  \item \emph{If there is a bond rule without spectators, then $q = 1$.}
+  \item \emph{If $3$ is a square in $R$, then for $q = 1$ and $\beta = 2$ there is one.}
+  \item \emph{Let $U_1, U_2$ act on a plane with basis $a, b$ by $U_1 a = [2]\,a$, $U_1 b = a$, $U_2 a = b$ and $U_2 b = [2]\,b$. Then $U_1U_2U_1 = U_1$ and $U_2U_1U_2 = U_2$, and $S = U_1 + U_2$ satisfies $S^2 - 2[2]\,S + ([2]^2 - 1) = 0$.}
+\end{enumerate}
+
+\textbf{Where the conditions come from.} Take four neutrons in a row. Their isospin is fixed, so a bond acts on the spins. Suppose the spins are doublets of $U_q(\mathfrak{sl}_2)$ and every bond commutes with it. Then every bond acts on the states of total spin zero. These form a plane, with a basis given by the two ways to join four strands in pairs: $a$ joins $12$ and $34$, and $b$ joins $14$ and $23$. The usual bond of neighbours is $\beta$ times a cap followed by a cup. This is the operator $e$ that isospin has for two nucleons, here for two spins and without a constant term. On the plane it is $\beta U_1$ for $12$ and $\beta U_2$ for $23$. For $34$ it is again $\beta U_1$, because with total spin zero one pair has spin zero exactly when the other has. This is \emph{(ends)}, and item 3 gives \emph{(neighbours)}. For real energies we ask that all bonds are self-adjoint for one positive inner product. Then every sum of bonds has real values, and orthonormal coordinates turn the bonds into the operators above.
+
+\textbf{What a spectator is.} The conditions on one and on two bonds say that the other nucleons do not matter. In the states of total spin zero, three nucleons with two bonds placed in the same way have the same energies, whichever three they are. Since the sum of the two values is fixed by the first condition, it is enough to ask this of the largest value.
+
+\textbf{What it means for a nuclear bond.} At a real $q > 0$ other than $1$ a bond rule that keeps the usual bond of neighbours must give up something. It can hold between neighbours only. It can have bonds that are not self-adjoint. If the other conditions hold, the three bonds $12$, $23$ and $13$ together then have energies that are not real, because the formula in the proof makes the square of their vector negative. It can let the nucleons in between change the bond, which is a force between three nucleons. Or the nucleons can be exchanged with the symmetry at $q = 1$, while $q$ acts elsewhere.
+
+What is not claimed:
+
+\begin{itemize}
+  \item That one of these ways is the right one, or that a bond forms.
+  \item Anything for $q$ that is not real. On the unit circle $[2]^2 \le 4$, and the argument does not apply. For negative $q$ it gives $q = -1$.
+  \item That bonds must connect every pair. The proposition is about rules that do.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}[{Proof: Three directions in space cannot all be far apart}]
+  \label{prf:no-spectator-free-bond}
+  \blockannot[drafted]{prf:no-spectator-free-bond}{QOU.Nuclear.SpectatorFreeBond.sum_sq}{meqou-standard-model/nuclear-interactions/no-spectator-free-bond-proof.md}
+  \uses{prop:no-spectator-free-bond}
+A bond with the values $\beta[2]$ and $0$ is a direction in space. Two bonds have a sum whose values tell the angle between the directions. So the conditions put three directions at equal angles, and the neighbours say what the angle is. Three directions in space cannot be at equal angles wider than $120$ degrees. For $q \neq 1$ the neighbours ask for more.
+
+\emph{Item 1.} Write $B_{ij} =\allowbreak{} t +\allowbreak{} x\sigma_1 +\allowbreak{} y\sigma_2 +\allowbreak{} z\sigma_3$ and $v_{ij} = (x, y, z)$. By \emph{(one bond)} every $B_{ij}$ has $2t = \beta[2]$ and $\vert v_{ij}\vert ^2 = t^2$.
+
+\emph{Two bonds.} The product of the values of $B + B'$ is $4t^2 -\allowbreak{} \vert v +\allowbreak{} v'\vert ^2 =\allowbreak{} 2t^2 -\allowbreak{} 2\,v\cdot v'$. So two sums have the same values exactly when the products $v \cdot v'$ agree. Call $c = v_{12} \cdot v_{23}$.
+
+\emph{The third bond.} The condition on two bonds is used three times. The first and the third time we also use $v_{34} = v_{12}$, from \emph{(ends)}. The condition on $ij$ and $ik$ is not needed.
+
+\begin{itemize}
+  \item Bonds $13$ and $34$ compare with bonds $12$ and $23$, so $v_{13} \cdot v_{12} = c$.
+  \item Bonds $12$ and $24$ compare with bonds $12$ and $23$, so $v_{12} \cdot v_{24} = c$.
+  \item Bonds $13$ and $23$ compare with bonds $24$ and $34$, so $v_{13} \cdot v_{23} =\allowbreak{} v_{24} \cdot v_{12} =\allowbreak{} c$.
+\end{itemize}
+
+So $v_{12}$, $v_{23}$ and $v_{13}$ have the same length, and the same product $c$ in pairs. The fourth nucleon was needed to compare, and is gone from the result.
+
+\emph{The angle.} By \emph{(neighbours)}, $2t^2 - 2c = \beta^2([2]^2 - 1)$. With $4t^2 = \beta^2[2]^2$ this gives
+\[
+  4\,|v_{12} + v_{23} + v_{13}|^2 = 12t^2 + 24c = 3\beta^2\,(4 - [2]^2) .
+\]
+The left side is a sum of squares, so it is not negative, and $\beta^2 > 0$. Hence $[2]^2 \le 4$. But $[2]^2 -\allowbreak{} 4 =\allowbreak{} (q +\allowbreak{} p)^2 -\allowbreak{} 4qp =\allowbreak{} (q -\allowbreak{} p)^2 \ge\allowbreak{} 0$. So $q = p$, and then $q^2 = 1$. As $q > 0$, $q = 1$.
+
+\emph{Item 2.} At $q = 1$ the three directions are in one plane at $120$ degrees. Let $r^2 = 3$ and take $t = 2$ for every bond, with the vectors $(2, 0, 0)$ for $12$ and $34$, $(-1, r, 0)$ for $23$ and $14$, and $(-1, -r, 0)$ for $13$ and $24$. Each has length squared $4 = t^2$. Two bonds that share a strand have different vectors of the three, and any two different ones have the product $-2$. So the sum of two such bonds always has the product of values $2 \cdot 4 + 2 \cdot 2 = 12$, which is $\beta^2([2]^2 - 1) = 4 \cdot 3$.
+
+\emph{Item 3.} On the basis, $U_1U_2U_1 a =\allowbreak{} [2]\,U_1 b =\allowbreak{} [2]\,a =\allowbreak{} U_1 a$ and $U_1U_2U_1 b = U_1 U_2 a = U_1 b$. Exchanging $a$ and $b$ gives the other relation. The sum $S$ sends $a$ to $[2]\,a + b$ and $b$ to $a + [2]\,b$. So $(S - [2])^2 = 1$, which is the last formula.
+\end{proof}
+
+\begin{proposition}[{On states that exclusion allows, a braid is seen only through its signed number of crossings}]
+  \label{prop:braid-on-allowed-states}
+  \blockannot[drafted]{prop:braid-on-allowed-states}{QOU.Nuclear.AllowedExchange.allowed_word}{meqou-standard-model/nuclear-interactions/braid-on-allowed-states.md}
+  \uses{def:nuclear-isospin}
+Can a braid hold two nucleons together? It can only if its value depends on how the strands pass each other, and not just on how often. On states that exclusion allows, this dependence is lost, under the conditions named below. If every two neighbouring strands are antisymmetric as a whole and the exchanges keep these states, then all exchanges are the same operator there. A braid is then seen only through its number of crossings, counted with sign.
+
+Let $R$ be a ring with $1$ and an additive map $x \mapsto x^*$ with $(x^*)^* = x$ and $(xy)^* = y^*x^*$. Let $S$ be an abelian group in which $2s = 0$ only for $s = 0$, and let $\tau : R \to S$ be additive with $\tau(xy) = \tau(yx)$. Call $B \in R$ \emph{self-adjoint} if $B^* = B$, and \emph{positive} if $\tau(x^*Bx) = 0$ only for $x = 0$.
+
+\begin{enumerate}
+  \item \emph{Let $A, B \in R$ be self-adjoint with $ABA = BAB$. If $A$ is invertible and $B$ is positive, then $A = B$.}
+  \item \emph{Let $g_0, \dots, g_{m-1} \in R$ be self-adjoint, positive and invertible, with $g_ig_{i+1}g_i = g_{i+1}g_ig_{i+1}$ for $0 \le i < m-1$. Then for all indices $i_1, \dots, i_k$ and all integers $e_1, \dots, e_k$}
+\end{enumerate}
+\[
+  g_{i_1}^{e_1} g_{i_2}^{e_2} \cdots g_{i_k}^{e_k} = g_0^{\,e_1 + e_2 + \cdots + e_k} .
+\]
+
+\begin{enumerate}
+  \item \emph{If moreover every $e_j$ is $1$ or $-1$, the word has the value of $\vert e_1 + \cdots + e_k\vert $ crossings of one sign at the first place, and this number is at most $k$.}
+\end{enumerate}
+
+\textbf{Operators on a space.} The case to keep in mind is the ring of operators on a finite-dimensional complex space with an inner product, with the adjoint as $*$ and the trace as $\tau$. A self-adjoint operator whose eigenvalues are all positive is positive in the sense above. Indeed $\tau(x^*Bx)$ is then the sum of the squared lengths of the columns of $B^{1/2}x$. If all eigenvalues of all $g_i$ are negative, apply the proposition to $-g_i$. This changes both sides of item 2 by the same factor $(-1)^{e_1 + \cdots + e_k}$, so items 2 and 3 hold for the $g_i$ as well.
+
+\textbf{Why it applies to exclusion.} Let each strand carry colour, isospin and spin, and let an exchange of two neighbours be the product of one exchange for each label. That isospin is a label with its own exchange is a named choice (\hyperref[def:nuclear-isospin]{nuclear isospin}). That spin is one too is an assumption made here. Take a real $q > 0$ and the standard exchange of each label, in an orthonormal basis and up to a non-zero real factor. Each of these exchanges has two eigenvalues, one on symmetric pairs and one of the other sign on antisymmetric pairs. Each is self-adjoint and satisfies the braid relation, so their product is self-adjoint and satisfies it too. A pair is \emph{allowed} if it is antisymmetric as a whole, that is, a sum of parts in each of which an odd number of the three labels is antisymmetric. So all eigenvalues of the product on allowed pairs have one sign, the same for every pair of neighbours. Now take a space of states that every exchange maps to itself and in which all neighbouring pairs are allowed. On it the exchanges are self-adjoint and invertible, satisfy the braid relation and have eigenvalues of one sign, so the proposition applies. Spin may cross in the same direction as isospin or in the inverse one.
+
+\textbf{What it means for a nuclear bond.} A braid tells one way of passing from another only if an exchange has eigenvalues of both signs. Exclusion removes one of the two signs. By item 3, a braid that joins two nucleons acts on such states like crossings at one place, and the braid needs at least as many crossings as that. Let a nucleon be three strands. Suppose that there are allowed states both for a single nucleon and for the joined strands, that the value of a braid is its mean over the allowed states, that separate pieces multiply, that crossings may also be placed inside a nucleon, and that the exchange is one number, the same for a single nucleon and for the joined strands. Then joining the nucleons gains nothing over keeping them apart.
+
+\textbf{Positivity is needed.} Let the exchanges $(12)$ and $(23)$ of three places act by permuting three basis vectors. They are self-adjoint and invertible and satisfy the braid relation, but they are not equal. Each has the eigenvalues $1$ and $-1$, so neither is positive. Item 2 fails for them: the product $(12)(23)$ has two crossings and is not $(12)^2 = 1$.
+
+What is not claimed:
+
+\begin{itemize}
+  \item That exclusion between quarks of different nucleons holds at $q \neq 1$. With the three separate labels above, a count outside this page finds no allowed state of two nucleons for real $q > 0$ other than $1$. The paragraph on the nuclear bond then says nothing about them.
+  \item Anything for states that an exchange leads out of.
+  \item That no nuclear bond exists. An energy for each bond, or an energy of motion, is not the value of a braid.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}[{Proof: Two positive exchanges with the braid relation are equal}]
+  \label{prf:braid-on-allowed-states}
+  \blockannot[drafted]{prf:braid-on-allowed-states}{QOU.Nuclear.AllowedExchange.positive_exchange_eq}{meqou-standard-model/nuclear-interactions/braid-on-allowed-states-proof.md}
+  \uses{prop:braid-on-allowed-states}
+The braid relation says that the half twist $P = ABA = BAB$ turns $A$ into $B$ and $B$ into $A$. So it changes the sign of the difference $A - B$. But $B$ is positive and $A$ is invertible, so $P = A^*BA$ is positive too, and then such a change of sign is possible only if the difference is zero.
+
+\emph{Item 1.} Put $P = ABA = BAB$ and $D = A - B$. Then
+\[
+  PA = (BAB)A = B(ABA) = BP, \qquad PB = (ABA)B = A(BAB) = AP .
+\]
+Subtract: $PD = -DP$. Now look at $x = AD$. As $A$ and $B$ are self-adjoint, $x^* = DA$, and
+\[
+  x^*Bx = D\,(ABA)\,D = DPD .
+\]
+On one side $\tau(D \cdot PD) =\allowbreak{} -\tau(D \cdot DP)$, because $PD = -DP$. On the other side $\tau(D \cdot DP) = \tau(DP \cdot D)$, because $\tau$ does not see the order of two factors. Hence $\tau(DPD) = -\tau(DPD)$, so $2\,\tau(DPD) = 0$ and $\tau(x^*Bx) = 0$. Since $B$ is positive, $x = AD = 0$. Since $A$ is invertible, $D = 0$.
+
+\emph{Item 2.} By item 1, $g_i = g_{i+1}$ for all neighbours, so every $g_i$ is $g_0$. The word is then a product of powers of one element, and the exponents add up.
+
+\emph{Item 3.} Let $e = e_1 + \cdots + e_k$. With $\varepsilon = 1$ for $e \ge 0$ and $\varepsilon = -1$ for $e < 0$, item 2 gives the value $(g_0^{\varepsilon})^{\vert e\vert }$. Each of the $k$ terms changes the sum by one, so $\vert e\vert  \le k$.
 \end{proof}
 
 \begin{definition}[{Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing}]
@@ -48923,6 +48977,11 @@ St{\'{e}}phane Baseilhac and Fathi Ben~Aribi.
   eight knot complement}.
 \newblock 2026.
 
+\bibitem{beem-dimofte-pasquetti2014}
+Christopher Beem, Tudor Dimofte, and Sara Pasquetti.
+\newblock {Holomorphic Blocks in Three Dimensions}.
+\newblock {\em Journal of High Energy Physics}, 2014(12):177, 2014.
+
 \bibitem{behrens-buhring1971}
 Heinrich Behrens and Wolfgang B{\"u}hring.
 \newblock {Nuclear beta decay}.
@@ -49080,11 +49139,6 @@ Marek Bożejko and Roland Speicher.
 Harry~W. Braden and Linden Disney-Hogg.
 \newblock {Bring's curve: old and new}.
 \newblock {\em European Journal of Mathematics}, 10(1):3, 2024.
-
-\bibitem{bridgeland2016}
-Tom Bridgeland.
-\newblock {Riemann-Hilbert problems from Donaldson-Thomas theory}.
-\newblock {\em Inventiones Mathematicae}, 216(1):69--124, 2019.
 
 \bibitem{broadhurst-kataev-tarasov1993}
 D.~J. Broadhurst, A.~L. Kataev, and O.~V. Tarasov.
@@ -49303,16 +49357,16 @@ Christiane~O. Dietrich-Buchecker and Jean-Pierre Sauvage.
 \newblock {\em Angewandte Chemie International Edition in English},
   28(2):189--192, 1989.
 
-\bibitem{dimofte-gaiotto2011}
-Tudor Dimofte and Davide Gaiotto.
-\newblock {Gauge theories labelled by three-manifolds}.
-\newblock 2011.
-
 \bibitem{dimofte-gaiotto-gukov2013}
 Tudor Dimofte, Davide Gaiotto, and Sergei Gukov.
 \newblock {3-Manifolds and 3d Indices}.
 \newblock {\em Advances in Theoretical and Mathematical Physics},
   17(5):975--1076, 2013.
+
+\bibitem{dimofte-gaiotto-gukov2014}
+Tudor Dimofte, Davide Gaiotto, and Sergei Gukov.
+\newblock {Gauge Theories Labelled by Three-Manifolds}.
+\newblock {\em Communications in Mathematical Physics}, 325(2):367--419, 2014.
 
 \bibitem{dimofte-garoufalidis-2013}
 Tudor Dimofte and Stavros Garoufalidis.
@@ -49430,6 +49484,11 @@ Ludwig~D. Faddeev and Rinat~M. Kashaev.
 \newblock {Quantum dilogarithm}.
 \newblock {\em Modern Physics Letters A}, 9(5):427--434, 1994.
 
+\bibitem{fantini-wheeler2024}
+Veronica Fantini and Campbell Wheeler.
+\newblock {Summability for State Integrals of hyperbolic knots}.
+\newblock {\em arXiv preprint}, 2024.
+
 \bibitem{feshbach1958}
 Herman Feshbach.
 \newblock {Unified theory of nuclear reactions}.
@@ -49542,21 +49601,16 @@ Stavros Garoufalidis, Jie Gu, and Marcos Mariño.
 \newblock {Peacock Patterns and Resurgence in Complex Chern–Simons Theory}.
 \newblock {\em Research in the Mathematical Sciences}, 10(3):29, 2023.
 
+\bibitem{garoufalidis-hodgson-rubinstein-segerman2015}
+Stavros Garoufalidis, Craig~D. Hodgson, J.~Hyam Rubinstein, and Henry Segerman.
+\newblock {1-Efficient Triangulations and the Index of a Cusped Hyperbolic
+  3-Manifold}.
+\newblock {\em Geometry \& Topology}, 19(5):2619--2689, 2015.
+
 \bibitem{garoufalidis-kashaev-descendants2023}
 Stavros Garoufalidis and Rinat Kashaev.
 \newblock {The descendant colored Jones polynomials}.
 \newblock {\em Pure and Applied Mathematics Quarterly}, 19(5):2307--2334, 2023.
-
-\bibitem{garoufalidis-kashaev2015}
-Stavros Garoufalidis and Rinat~M. Kashaev.
-\newblock {Evaluation of State Integrals at Rational Points}.
-\newblock {\em Communications in Number Theory and Physics}, 9(3):549--582,
-  2015.
-
-\bibitem{garoufalidis-kashaev2017}
-Stavros Garoufalidis and Rinat~M. Kashaev.
-\newblock {From State Integrals to q-Series}.
-\newblock {\em Mathematical Research Letters}, 24(3):781--801, 2017.
 
 \bibitem{garoufalidis-le-2005}
 Stavros Garoufalidis and Thang T.~Q. L{\^{e}}.
@@ -49577,12 +49631,6 @@ Stavros Garoufalidis and Campbell Wheeler.
 Stavros Garoufalidis and Seokbeom Yoon.
 \newblock {1-loop equals torsion for two-bridge knots}.
 \newblock 2024.
-
-\bibitem{garoufalidis-zagier2023}
-Stavros Garoufalidis and Don Zagier.
-\newblock {Knots and Their Related $q$-Series}.
-\newblock {\em Symmetry, Integrability and Geometry: Methods and Applications
-  (SIGMA)}, 19:082, 2023.
 
 \bibitem{garsia-procesi1992}
 A.~M. Garsia and C.~Procesi.
@@ -50337,13 +50385,6 @@ W.~J. Marciano and A.~Sirlin.
   value of $V_{ud}$}.
 \newblock {\em Physical Review Letters}, 96(3):032002, 2006.
 
-\bibitem{mario2023}
-Marcos Mariño and Claudia Rella.
-\newblock {On the structure of wave functions in complex Chern–Simons
-  theory}.
-\newblock {\em Symmetry, Integrability and Geometry: Methods and Applications},
-  22:002, 2026.
-
 \bibitem{martin-saleur1994}
 Paul Martin and Hubert Saleur.
 \newblock {The blob algebra and the periodic Temperley–Lieb algebra}.
@@ -50462,12 +50503,6 @@ Hitoshi Murakami, Jun Murakami, Miyuki Okamoto, Toshie Takata, and Yoshiyuki
 \newblock {Kashaev's Conjecture and the Chern-Simons Invariants of Knots and
   Links}.
 \newblock {\em Experimental Mathematics}, 11(3):427--435, 2002.
-
-\bibitem{murakami-y2022}
-Yuya Murakami.
-\newblock {Witten-Reshetikhin-Turaev invariants and homological blocks for
-  plumbed homology spheres}.
-\newblock 2022.
 
 \bibitem{murasugi1987}
 Kunio Murasugi.
@@ -51244,7 +51279,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (210 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (213 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:aeon]{Aeon}\dotfill\ref{def:aeon}, p.\,\pageref{def:aeon}\,\folioleanhref{QOU.AeonInheritance.Aeon}{$\forall$}\par
@@ -51306,6 +51341,7 @@ Every definition in the text, alphabetically (210 entries). Each term links to i
 \hangindent=1em\hyperref[def:equivariant-polarised-hodge-datum]{Equivariant polarised weight-one Hodge datum on two copies of the standard representation}\dotfill\ref{def:equivariant-polarised-hodge-datum}, p.\,\pageref{def:equivariant-polarised-hodge-datum}\,\folioleanhref{HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum}{$\forall$}\par
 \par\medskip{\bfseries F}\par\nopagebreak
 \hangindent=1em\hyperref[def:hadron-fibre-embedding]{Fibre-compatible hadron embedding}\dotfill\ref{def:hadron-fibre-embedding}, p.\,\pageref{def:hadron-fibre-embedding}\,\folioleanhref{QOU.HadronFibreEmbedding}{$\forall$}\par
+\hangindent=1em\hyperref[def:lowest-shell-filling]{Fillings of shells with the least energy}\dotfill\ref{def:lowest-shell-filling}, p.\,\pageref{def:lowest-shell-filling}\par
 \hangindent=1em\hyperref[def:lp-duality-hypothesis-class]{Finite LP strong-duality and complementary-slackness hypothesis class}\dotfill\ref{def:lp-duality-hypothesis-class}, p.\,\pageref{def:lp-duality-hypothesis-class}\,\folioleanhref{QOU.BraidKnot.HasFiniteLPDuality}{$\forall$}\par
 \hangindent=1em\hyperref[def:flavor-dressing-functor]{Flavor dressing functor}\dotfill\ref{def:flavor-dressing-functor}, p.\,\pageref{def:flavor-dressing-functor}\,\folioleanhref{QOU.FlavorDressing.FlavorDressingFunctor}{$\forall$}\par
 \hangindent=1em\hyperref[def:nuclear-isospin]{Flavour weight and nuclear isospin}\dotfill\ref{def:nuclear-isospin}, p.\,\pageref{def:nuclear-isospin}\,\folioleanhref{QOU.StandardModel.Particles.NuclearIsospin.LightQuark}{$\forall$}\par
@@ -51452,9 +51488,11 @@ Every definition in the text, alphabetically (210 entries). Each term links to i
 \hangindent=1em\hyperref[def:shell-space-is-self-square]{The orbital object of a shell: the self-square of the angular object}\dotfill\ref{def:shell-space-is-self-square}, p.\,\pageref{def:shell-space-is-self-square}\,\folioleanhref{QOU.Molecular.ShellSpaceIsSelfSquare}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-normal]{The q-normal of the photon vertex}\dotfill\ref{def:q-normal}, p.\,\pageref{def:q-normal}\,\folioleanhref{QOU.Confinement.PhotonPairPolygon.qNormal}{$\forall$}\par
 \hangindent=1em\hyperref[def:six-term-per-derivation-weights]{The six-term assembly of the binding energy}\dotfill\ref{def:six-term-per-derivation-weights}, p.\,\pageref{def:six-term-per-derivation-weights}\,\folioleanhref{QOU.BraidKnot.SixTermPerDerivationWeights.binding_assembly}{$\forall$}\par
+\hangindent=1em\hyperref[def:quark-spin]{The spin of a quark}\dotfill\ref{def:quark-spin}, p.\,\pageref{def:quark-spin}\par
 \hangindent=1em\hyperref[def:standard-model]{The Standard Model}\dotfill\ref{def:standard-model}, p.\,\pageref{def:standard-model}\,\folioleanhref{QOU.StandardModel.BoundAxioms}{$\forall$}\par
 \hangindent=1em\hyperref[def:strong-charge-symmetric]{The strong part of the binding is charge symmetric}\dotfill\ref{def:strong-charge-symmetric}, p.\,\pageref{def:strong-charge-symmetric}\,\folioleanhref{QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric}{$\forall$}\par
 \hangindent=1em\hyperref[def:linking-operations]{The two geometric linking operations}\dotfill\ref{def:linking-operations}, p.\,\pageref{def:linking-operations}\,\folioleanhref{QOU.Torsion.LinkingOperation}{$\forall$}\par
+\hangindent=1em\hyperref[def:field-of-light]{The unbroken line and the field of light}\dotfill\ref{def:field-of-light}, p.\,\pageref{def:field-of-light}\par
 \hangindent=1em\hyperref[def:nuclear-length-unit]{The unit of nuclear length}\dotfill\ref{def:nuclear-length-unit}, p.\,\pageref{def:nuclear-length-unit}\par
 \hangindent=1em\hyperref[def:threading-link]{Threading link $T(2,N)$}\dotfill\ref{def:threading-link}, p.\,\pageref{def:threading-link}\,\folioleanhref{QOU.Organic.ThreadingLink}{$\forall$}\par
 \hangindent=1em\hyperref[def:three-calibration-discipline]{Three-calibration discipline ($m_e$, $m_p/m_e$, $m_\pi$) and the calibrated aether deformation parameter $q_0$}\dotfill\ref{def:three-calibration-discipline}, p.\,\pageref{def:three-calibration-discipline}\,\folioleanhref{QOU.Observations.CalibrationTriple}{$\forall$}\par
