@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-22T15:35:20Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-02T12:21:25Z
 parent: qou-avg1
 targets:
     - 'prop:q-beta-cos-resummation'
@@ -3577,3 +3577,6 @@ Owner card 2026-12-23 ('Prove the no-go in Lean'): no element of H_3(q) with coe
 
 ## 2027-01-01 18:15Z claimed (thread "Drain the open-conjectures milestones")
 Sorting this conjecture under the owner's 2027-01-01 rule (choice or programme -> definition; reading -> remark; proved fact plus reading -> proposition plus remark; real open question stays). Content change goes to the owner on a card before any PR.
+
+## 2027-01-02 existence settled, angle still open (PR 22842, merged 12:21Z)
+K = s0 s1 - s1 s0 has K^2 = -[3] on V_(2,1), so it supplies the imaginary unit at real q: for every real angle theta there is an element with eigenvalues e^{+-i theta}, with coefficients that are real functions of q (prop:three-strands-turn-by-every-angle, Lean exists_turn_trace_eq). Existence therefore says nothing about alpha. The conjecture is now def:q-beta-transfer-eigenphase, and the angle alpha = (z-1)h/2 is a choice. This bean stays open for a derivation of that angle.
