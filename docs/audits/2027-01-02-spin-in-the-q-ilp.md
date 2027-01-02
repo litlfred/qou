@@ -10,6 +10,8 @@ values of q named; **by hand** = a short argument here; **premise** = assumed.
 The *crossing ratio* t of a label is as in `def:coherent-strands`: a label crosses itself by a on antisymmetric pairs and by −t·a on
 symmetric pairs. Colour W has t = q². N71 chooses t = q² for isospin F.
 
+**Later the same day:** the direction follows from the aether alone once spin is read as its second label; see [spin from the action](2027-01-02-spin-from-the-action.md).
+
 ## Answer
 
 1. **The axioms do not fix the sign.** They have no spin label for a quark. Reversing the orientation inverts every crossing at once, so it
