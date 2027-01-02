@@ -209,7 +209,7 @@ def main() -> int:
         computed=rows[0]["f_AME_extracted"], expected=mpf("1"),
         tolerance=mpf("0.01"),
         source="B(D) = m_e·8G·Δtr → f(D)=1 (Borromean volume, +0.19%)")
-    wb.save()
+    wb.save(extra={"q0Anchor": "proton"})
     print("\n  Witness: binding-factor-f-decomposition.witness.json")
     return 0
 

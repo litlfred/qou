@@ -788,9 +788,10 @@ def main() -> int:
     for sh in shapes:
         chi_lambda_path_sum(sh, 6, re_word, q, re_shifts)
     t_re = time.monotonic() - t0
+    _timing_floor = mp.mpf("1e-9")
     print(f"   all {len(shapes)} partitions of 6:  fixed-H_k (1 segment) "
           f"{t_fixed:.3f} s   3A (3 segments) {t_re:.3f} s   "
-          f"speedup {t_fixed/max(t_re,1e-9):.2f}x")
+          f"speedup {mp.nstr(mp.mpf(str(t_fixed)) / max(mp.mpf(str(t_re)), _timing_floor), 4)}x")
 
     # A = 3 at n = 9: the level-local mass word against the conjugated binding
     # word, same algebra, same partition set — what the collapse actually costs.
@@ -819,16 +820,19 @@ def main() -> int:
     print(f"   mass word (max segment 2):            {t_mass9:8.3f} s")
     if t_bind9 is None:
         print(f"   conjugated binding (max segment {seg_bind9}):   did not complete")
+        _ratio9_str = None
     else:
+        _ratio9 = int(mp.nint(mp.mpf(str(t_bind9)) / max(mp.mpf(str(t_mass9)), _timing_floor)))
+        _ratio9_str = f"{t_bind9:.3f} s ({_ratio9}x)"
         print(f"   conjugated binding (max segment {seg_bind9}):  {t_bind9:8.3f} s"
-              f"   {t_bind9/max(t_mass9,1e-9):.0f}x slower")
+              f"   {_ratio9}x slower")
     check("the collapse has a measured price at A = 3: the level-local mass "
           "word costs %.3f s over all 30 partitions of 9 while the conjugated "
           "binding word, in the SAME algebra over the SAME partitions, costs "
           "%s -- the path sum has degenerated to the dense seminormal trace "
           "the route was meant to avoid"
-          % (t_mass9, "more than the budget" if t_bind9 is None
-             else "%.3f s (%.0fx)" % (t_bind9, t_bind9 / max(t_mass9, 1e-9))),
+          % (t_mass9, "more than the budget" if _ratio9_str is None
+             else _ratio9_str),
           t_bind9 is None or t_bind9 > t_mass9)
 
     # ── witness ─────────────────────────────────────────────────────────

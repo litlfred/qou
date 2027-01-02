@@ -281,7 +281,7 @@ def main():
         "sl2_q_schur_centralizer_identity",
         computed=sl2_total - sl2_expected,
         expected=0.0,
-        tolerance=1e-30,
+        tolerance=mp.mpf("1e-30"),
         source=(
             "sl_2 q-Schur centralizer: [2]_q^n = "
             "Σ_{λ 2-row} dim_q(V_λ^{sl_2}) · dim(S^λ) where dim(S^λ) "
@@ -295,7 +295,7 @@ def main():
         "V_2_absent_from_sl2_at_n_equals_5",
         computed=fmt(mp.mpf(classical["V_2_multiplicity"])),
         expected=0.0,
-        tolerance=1e-30,
+        tolerance=mp.mpf("1e-30"),
         source=(
             "Classical SU(2) Clebsch-Gordan on V_{1/2}^⊗5 yields "
             "V_{5/2} ⊕ 4·V_{3/2} ⊕ 5·V_{1/2}; V_2 has multiplicity 0. "

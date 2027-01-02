@@ -21,8 +21,6 @@ import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, be
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 
-import math
-import cmath
 import sys
 from pathlib import Path
 
@@ -51,12 +49,11 @@ from codata_constants import (  # noqa: E402
     M_N_MEV_VALIDATION as _M_N_MEV,
 )
 
-# Display-only float conversions from canonical CODATA-2022 registry mpf values
-# (replacing the prior CODATA-2018 inline literals):
-m_e = float(_M_E_MEV)
-m_mu = float(_M_MU_MEV)
-m_p = float(_M_P_MEV)
-m_n = float(_M_N_MEV)
+# Canonical CODATA-2022 registry mpf values:
+m_e = _M_E_MEV
+m_mu = _M_MU_MEV
+m_p = _M_P_MEV
+m_n = _M_N_MEV
 
 # Substrate — READ from the canonical constant, never typed (bean qou-vbw1).
 # The former literal `1.10997859` was an 8-digit truncation; the substrate
@@ -84,7 +81,7 @@ print("─" * 70)
 # Cusp shape τ₄₁ = -i√3 (i.e. purely imaginary, modulus √3)
 # In the conventions: Im V₄₁(u) = (√3/4)(Re²u - Im²u)
 # cusp modulus κ₄₁ = √3/4
-tau_41 = complex(0, -math.sqrt(3))
+tau_41 = mp.mpc(0, -mp.sqrt(3))
 kappa_41 = mp.sqrt(3) / 4
 Vol_41 = _NI.VOL_4_1_10DP
 
@@ -163,13 +160,13 @@ print("─" * 70)
 # J_N(3₁; q=e^{2πi/N}) ~ exp(N · 0) × poly(N) — NO exponential growth
 # because Vol = 0. The Stokes constant concept doesn't apply directly.
 
-tau_31 = complex(0, 6)
-kappa_31 = 6.0 / 4  # = 3/2
-Vol_31 = 0.0
+tau_31 = mp.mpc(0, 6)
+kappa_31 = mp.mpf(3) / 2  # = 3/2
+Vol_31 = mp.mpf(0)
 
 print(f"  τ₃₁ = {tau_31}")
-print(f"  κ₃₁ = 6/4 = {kappa_31:.4f}")
-print(f"  Vol(3₁) = {Vol_31}")
+print(f"  κ₃₁ = 6/4 = {mp.nstr(kappa_31, 5)}")
+print(f"  Vol(3₁) = {mp.nstr(Vol_31, 4)}")
 print()
 print("  WARNING: Trefoil is a torus knot (non-hyperbolic).")
 print("  The cusp deformation / Borel resurgence framework assumes")
@@ -207,12 +204,12 @@ print("─" * 70)
 # κ_per_cusp = Im(τ)/4 = (√3/2)/4 = √3/8
 
 Vol_borr = _NI.VOL_BORROMEAN_9DP
-tau_borr = cmath.exp(1j * math.pi / 3)  # e^{iπ/3}
+tau_borr = mp.exp(mp.mpc(0, 1) * mp.pi / 3)  # e^{iπ/3}
 kappa_borr_per_cusp = tau_borr.imag / 4
 
 print(f"  Vol(𝔹₃) = {Vol_borr:.9f} = 6 × Catalan")
-print(f"  τ_cusp = e^(iπ/3) = {tau_borr:.6f}")
-print(f"  κ_per_cusp = √3/8 = {kappa_borr_per_cusp:.8f}")
+print(f"  τ_cusp = e^(iπ/3) = {mp.nstr(tau_borr, 7)}")
+print(f"  κ_per_cusp = √3/8 = {mp.nstr(kappa_borr_per_cusp, 9)}")
 print()
 
 # For a 3-component link, the deformation has 3 meridians (u₁, u₂, u₃).
@@ -229,7 +226,7 @@ A_omega_borr = 3  # placeholder — NOT derived
 kappa_borr_total = 3 * kappa_borr_per_cusp  # 3√3/8
 
 print(f"  Simple symmetric model (3 cusps, each contributing independently):")
-print(f"  κ_total = 3 × √3/8 = 3√3/8 = {kappa_borr_total:.8f}")
+print(f"  κ_total = 3 × √3/8 = 3√3/8 = {mp.nstr(kappa_borr_total, 9)}")
 print(f"  A_ω(𝔹₃) = ? (not derived; using placeholder {A_omega_borr})")
 print()
 
@@ -253,11 +250,11 @@ print("=" * 70)
 print("MASS RATIOS AND KNOT DATA")
 print("=" * 70)
 print()
-print(f"  m_μ/m_e = {m_mu/m_e:.6f}")
-print(f"  m_p/m_e = {m_p/m_e:.6f}")
-print(f"  m_n/m_e = {m_n/m_e:.6f}")
-print(f"  m_n/m_p = {m_n/m_p:.10f}")
-print(f"  Δm(n-p) = {(m_n - m_p):.6f} MeV")
+print(f"  m_μ/m_e = {mp.nstr(m_mu/m_e, 10)}")
+print(f"  m_p/m_e = {mp.nstr(m_p/m_e, 10)}")
+print(f"  m_n/m_e = {mp.nstr(m_n/m_e, 10)}")
+print(f"  m_n/m_p = {mp.nstr(m_n/m_p, 11)}")
+print(f"  Δm(n-p) = {mp.nstr(m_n - m_p, 8)} MeV")
 print()
 
 # Volume ratios

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T23:20:47.275356+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T20:01:57.401818+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "chebyshev_load_bearing_identity_verified_count",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 535,
+  "durationMs": 498,
   "computation": "binomial-pattern-chebyshev-derivation",
   "scriptFile": "binomial_pattern_chebyshev_derivation.py",
   "scriptHash": "c352d747e41e",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

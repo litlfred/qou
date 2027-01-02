@@ -85,7 +85,6 @@ not a production number.  Nothing here is wired; the canonical absolute-mass
 route (computations/canonical_mass.py) does not use xi at all.
 """
 import itertools
-import math
 
 from mpmath import mp, mpf, mpc, polylog, arg, log, sqrt
 # Path bridge: keeps flat-namespace imports working from this cluster

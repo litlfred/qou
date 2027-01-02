@@ -16,6 +16,7 @@ a_1 = -c_3, and whether the f-map (heat-time t ↔ ladder u) is constrained:
 STRUCTURAL only — no c_3 value claimed/wired; flip-flop guard respected.
 """
 from __future__ import annotations
+import mpmath as mp
 import sympy as sp
 
 from qbeta_symbolic_utils import (  # shared sympy helpers (single source of truth)
@@ -53,13 +54,13 @@ def main():
     print(f"  κ_(2,1) = {k21}  [parity {parity(k21)}, pure-q, fibre-level]")
     # numeric: S = a_1_target / κ_(2,1)(q0) at both anchors
     q0 = sp.Rational(110997858275, 100000000000)  # proton-pin 11-decimal rational matching #2240 reconciliation
-    k21_q0 = float(k21.subs(q, q0))
-    a1_p = float(sp.sqrt(2) * sp.Rational(146324616887618, 100000000000000))
-    a1_mu = float(sp.sqrt(2) * sp.Rational(142849728553818, 100000000000000))
-    print(f"  κ_(2,1)(q_0) = {k21_q0:.8e}")
-    print(f"  S_proton = a_1(p)/κ_(2,1) = {a1_p / k21_q0:.4f}")
-    print(f"  S_muon   = a_1(μ)/κ_(2,1) = {a1_mu / k21_q0:.4f}")
-    print(f"  S_p / S_μ = {(a1_p/k21_q0)/(a1_mu/k21_q0):.6f}  (≠1 ⇒ S is ANCHOR-dependent,")
+    k21_q0 = mp.mpf(str(sp.N(k21.subs(q, q0), 30)))
+    a1_p = mp.mpf(str(sp.N(sp.sqrt(2) * sp.Rational(146324616887618, 100000000000000), 30)))
+    a1_mu = mp.mpf(str(sp.N(sp.sqrt(2) * sp.Rational(142849728553818, 100000000000000), 30)))
+    print(f"  κ_(2,1)(q_0) = {mp.nstr(k21_q0, 9)}")
+    print(f"  S_proton = a_1(p)/κ_(2,1) = {mp.nstr(a1_p / k21_q0, 7)}")
+    print(f"  S_muon   = a_1(μ)/κ_(2,1) = {mp.nstr(a1_mu / k21_q0, 7)}")
+    print(f"  S_p / S_μ = {mp.nstr((a1_p/k21_q0)/(a1_mu/k21_q0), 7)}  (≠1 ⇒ S is ANCHOR-dependent,")
     print("    i.e. NOT a pure-q function — it is the single archimedean scalar S=Q_β/E₀")
     print("    of the synthesis; the fibre part κ_(2,1) is pure-q & bar-odd.)")
     return 0

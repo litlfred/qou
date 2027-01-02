@@ -11,12 +11,11 @@ polynomial and the $\mathbb{Z}/7$ double branched cover, and the field it
 generates is $\mathbb{Q}(\sqrt{-7})$, the imaginary quadratic subfield of
 $\mathbb{Q}(\zeta_7)$.
 
-**The $\tau$-even Stokes sum.** The leading Stokes constants of the two
-chirality blocks satisfy $\mathrm{dt}^{+} + \mathrm{dt}^{-} = 4 + 3 = 7$
-([The $5_2$ DT spectrum $\{3,4\}$ splits across chirality](#prop:fivetwo-dt-spectrum-split)). This
+**The sum of two Stokes constants.** At $q = 0$ the Stokes constants of $5_2$ have the
+absolute values $4$ and $3$, and $4 + 3 = 7$. The two belong to different pairs of
+branches ([The mirror image of $5_2$](#prop:fivetwo-mirror-stokes)), and the mirror image does not exchange them. This
 seven is a **sum of two integers**, not a field invariant, and no arithmetic
-meaning is attached to it; it appears only as one of four distinct
-readings used to show that no single scalar reproduces the leading Stokes data.
+meaning is attached to it.
 
 **The cyclotomic level.** The level-seven ladder
 ([The level-seven ladder](#prop:fivetwo-level-seven-ladder)) lives in

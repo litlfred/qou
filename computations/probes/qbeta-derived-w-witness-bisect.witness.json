@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-24T11:49:31.379769+00:00",
-  "commitSha": "bd22481cd279b02fc66f01d2f3dc617e4e8b15f2",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T21:47:38.162431+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "h3_factorisation_matches_full_h6_seminormal_2h",
@@ -54,15 +54,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 14,
   "computation": "qbeta-derived-w-witness-bisect",
   "scriptFile": "qbeta_derived_w_witness_bisect_probe.py",
   "scriptHash": "ece089d41ad6",
-  "scriptCommitSha": "bd22481cd279b02fc66f01d2f3dc617e4e8b15f2",
+  "scriptCommitSha": "ab86e25a2e79452ef9a812f60a455f6d0ad79f21",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 80,
-    "guard_digits": 10,
+    "guard_digits": 15,
     "truncation_bound": "1e-80"
   },
   "environment": {
@@ -70,10 +70,11 @@
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -144,11 +145,11 @@
     "upstream_witness_hashes": [
       {
         "path": "qbeta-derived-w-overdetermined-test.witness.json",
-        "sha256": "7c876091448a25197fcde5bb0e6e895436ef843f0495257fd6ee6882df186167",
-        "size_bytes": 7659,
-        "commitSha": "3583ca6b8097380ad2092231188092f48b702686",
-        "scriptCommitSha": "77dc728c01ff35361dac103bf463d253973adb07",
-        "computedAt": "2026-11-22T16:28:43.728118+00:00"
+        "sha256": "5658b2d962c1f95297019792435b16407c9b891b62bae2f4fc6b0a036294f44d",
+        "size_bytes": 7660,
+        "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
+        "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
+        "computedAt": "2027-01-02T21:45:48.826514+00:00"
       }
     ]
   },

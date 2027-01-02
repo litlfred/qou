@@ -52,7 +52,12 @@ unforced (7th ansatz; DO NOT wire).
 from __future__ import annotations
 
 import json
-import math
+
+def _int_factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 import pathlib
 
 from mpmath import mp, mpf, qp, fabs, fsum, acos, acosh, sin, sinh, sqrt
@@ -113,7 +118,7 @@ def dim_sn(lam):
             arm = lam[i] - j - 1
             leg = sum(1 for r in range(i + 1, len(lam)) if lam[r] > j)
             den *= arm + leg + 1
-    return math.factorial(n) // den
+    return _int_factorial(n) // den
 
 
 def load_blocks():
@@ -168,7 +173,7 @@ def main():
     free, atom = load_blocks()
     print("Deuteron quadratic-propagator binding correction — wiring gate")
     print("=" * 66)
-    print(f"n=6, {len(free)} blocks; q_0={float(Q0)}\n")
+    print(f"n=6, {len(free)} blocks; q_0={mp.nstr(Q0, 15)}\n")
 
     # (2) map / nu stability of the correction sum
     print("(2) correction sum S = Sum_lambda [G(w_atom)-G(w_free)]  (uniform weights)")

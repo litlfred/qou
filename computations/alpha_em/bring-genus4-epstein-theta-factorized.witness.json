@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T18:16:25.907118+00:00",
-  "commitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "computedAt": "2027-01-02T20:20:12.041887+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "genus1_exact",
@@ -22,7 +22,7 @@
   "computation": "bring-genus4-epstein-theta-factorized",
   "scriptFile": "bring_genus4_epstein_theta_factorized_probe.py",
   "scriptHash": "bdf2ce257036",
-  "scriptCommitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "scriptCommitSha": "6967e6f9b7a0a140e73b553b051ee1042742217c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

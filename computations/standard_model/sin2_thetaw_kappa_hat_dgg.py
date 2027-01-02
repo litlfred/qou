@@ -24,7 +24,7 @@ Inputs and their status (recorded in the witness):
     "Yes, use the tree value", the same reading as the Higgs row.
   * alpha_s(M_Z): QOU 2L-4L bracket midpoint (strong-coupling-upward-rg-audit witness); its row is
     Selected because measured charm and bottom masses enter as thresholds.
-  * m_b: QOU MS-bar m_b(m_b), Pati-Salam k = 7 threshold arm (heavy-quark-unification-rg witness).
+  * m_b: QOU MS-bar m_b(m_b), P2 rung y_b = y_tau at M_U = Lambda_EWB (heavy-quark-unification-rg witness).
   * EXTERNAL (not QOU): Delta alpha_had^(5)(M_Z^2) = 0.02783 +- 0.00006 (PDG 2024), entering only the
     alpha-hat prefactor of Y1 through the DGG eq. (43) fit; the DGG fit constants and CODATA alpha(0)
     used to rescale that fit to QOU's alpha(0).
@@ -82,7 +82,7 @@ DA5_HAD_EXTERNAL_UNC = "0.00006"
 INV_ALPHA0_CODATA = "137.035999177"  # only rescales the DGG eq. (43) alpha-hat fit to QOU alpha(0)
 MT_POLE_PATH = "top_sector_arms/type_b_alpha_s_mid__NH2/arms/yt_MR_eq_gU/mt_pole_1loop_yuk_gbgs2_gev"
 MB_MSBAR_PATH = ("bottom_charm_georgi_jarlskog_arms/type_b_alpha_s_mid__type_b_leptons__NH2/thresholds/"
-                 "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR/mb_msbar_mb_gev")
+                 "MU_Lambda_EWB_cubic/mb_msbar_mb_gev")  # P2 rung (owner tap 2027-01-02; F19 window retired)
 ALPHA_S_PATH = ("side_by_side_ir_anchor_arms/arm_type_b_gluon_reflection_dressed/"
                 "perturbative_2loop_4loop_bracket_midpoint_at_MZ/alpha_s_MZ")
 
@@ -346,7 +346,7 @@ def main() -> int:
                         "source": W_HIGGS},
         "alpha_s_MZ": {"value": f(als), "status": "QOU 2L-4L bracket midpoint; its row is Selected (measured "
                        "charm and bottom masses enter as thresholds)", "source": W_ALPHA_S},
-        "mb_msbar_GeV": {"value": f(mb), "status": "QOU m_b(m_b), Pati-Salam k = 7 threshold arm", "source": W_HEAVY},
+        "mb_msbar_GeV": {"value": f(mb), "status": "QOU m_b(m_b), P2 rung (b-tau at M_U = Lambda_EWB)", "source": W_HEAVY},
         "delta_alpha_had5_MZ": {"value": f(da5), "unc": f(da5_err),
                                 "status": "EXTERNAL (PDG 2024), not a QOU value; enters only the alpha-hat prefactor of Y1"},
         "inv_alpha_0_codata": {"value": f(inv_a0_codata),

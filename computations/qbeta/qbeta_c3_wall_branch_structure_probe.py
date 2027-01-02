@@ -121,16 +121,16 @@ def main() -> int:
             # |sin|>1: |u|=HA slightly small (or higher NZ); clamp, report
             arg_u = mp.pi / 4 * mp.sign(s)
             arg_alt = 3 * mp.pi / 4 if s < 0 else mp.pi / 4
-        args_deg[a] = float(mp.degrees(arg_alt))
+        args_deg[a] = mp.degrees(arg_alt)
         print(f"    {a:7s}: HA={mp.nstr(HA,6)}  (√3/2)HA²={mp.nstr(amp,5)}  "
-              f"sin(2argu)={mp.nstr(s,4)}  ⇒ arg u ≈ {mp.nstr(mp.degrees(arg_alt),5)}° "
+              f"sin(2argu)={mp.nstr(s,4)}  ⇒ arg u ≈ {mp.nstr(args_deg[a],5)}° "
               f"({mp.nstr(mp.degrees(arg_u),4)}° principal)")
         rows.append({"anchor": a, "HA": mp.nstr(HA, 10), "amp": mp.nstr(amp, 10),
-                     "sin_2arg": mp.nstr(s, 8), "arg_u_deg": mp.nstr(mp.degrees(arg_alt), 8),
+                     "sin_2arg": mp.nstr(s, 8), "arg_u_deg": mp.nstr(args_deg[a], 8),
                      "sin_gt_1": bool(mp.fabs(s) > 1)})
 
-    straddle = (args_deg["muon"] - 90) * (args_deg["proton"] - 90) < 0
-    print(f"\n    arg u: muon ≈ {args_deg['muon']:.1f}°, proton ≈ {args_deg['proton']:.1f}°  "
+    straddle = bool((args_deg["muon"] - 90) * (args_deg["proton"] - 90) < 0)
+    print(f"\n    arg u: muon ≈ {mp.nstr(args_deg['muon'], 4)}°, proton ≈ {mp.nstr(args_deg['proton'], 4)}°  "
           f"⇒ straddle 90° (π/2)? {straddle}")
     print("    ⇒ the S sign-flip = arg(u(q₀)) crossing the π/2 quadrant boundary of the")
     print("      u=0 quadratic branch. The wall = this single phase arg(u(q₀)) + the q*")
@@ -152,13 +152,24 @@ def main() -> int:
     wb.add_data("golden_ratio", {"phi": mp.nstr(phi, 12), "u_golden": mp.nstr(u_golden, 12)})
     wb.add_data("phase_inversion", rows)
     wb.add_data("wall_reduced", {
-        "arg_u_muon_deg": args_deg["muon"], "arg_u_proton_deg": args_deg["proton"],
+        "arg_u_muon_deg": mp.nstr(args_deg["muon"], 15),
+        "arg_u_proton_deg": mp.nstr(args_deg["proton"], 15),
         "straddle_pi_over_2": straddle,
         "residue": "single phase function arg(u(q0)) + q* where arg u = pi/2 (S zero-crossing)"})
     wb.add_assertion("sign_flip_is_pi_over_2_crossing",
                      computed=1.0 if straddle else 0.0, expected=1.0, tolerance=0.5,
                      source="required arg u at the two anchors straddle pi/2 (u=0 quadratic branch quadrant boundary)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "muon": Q_MUON_LIVE_STR,
+            "proton": "1.1099785827513808075916690956107688798744991218736",
+        },
+        "q0AnchorReason": (
+            "Deliberate two-anchor comparison between live CODATA-2022 muon pin "
+            "and canonical proton pin for the c_3 bar-odd S wall phase inversion."
+        ),
+    })
 
     print(f"\n  RESULT: wall reduced to one phase arg(u(q₀)); branch structure + magnitude derived.")
     return 0

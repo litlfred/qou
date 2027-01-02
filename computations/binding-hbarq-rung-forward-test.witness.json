@@ -1,8 +1,8 @@
 {
   "engine": "python (mpf 50 dps)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T20:04:32.390314+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T19:53:24.540762+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "rho_over_hbarsq_is_M_need_and_binding_is_M_hbarsq_not_universal_hbarsq",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 8,
   "computation": "binding-hbarq-rung-forward-test",
   "scriptFile": "binding_hbarq_rung_forward_test.py",
   "scriptHash": "a3e0137baa9a",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,

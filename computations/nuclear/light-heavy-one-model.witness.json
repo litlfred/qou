@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T00:11:06.872033+00:00",
-  "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+  "computedAt": "2027-01-02T21:46:44.591139+00:00",
+  "commitSha": "08d1d5ce49504a6d32cd27a87ed6d97925e8a03f",
   "assertions": [
     {
       "name": "P0_L0_reproduces_arm_2",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 9,
   "computation": "light-heavy-one-model",
   "scriptFile": "light_heavy_one_model_probe.py",
   "scriptHash": "29fac8aa9c98",
-  "scriptCommitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+  "scriptCommitSha": "165bdff6e5286bb604ee388a004f9d1ab9d78458",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -46,7 +46,7 @@
   "contentBlock": "prop:tetrahedral-simplicial-network-saturation",
   "parameters": {
     "work_dps": 95,
-    "duration_ms": 54995
+    "duration_ms": 27455
   },
   "data": {
     "anti_fit_protocol": {
@@ -56,7 +56,7 @@
       "preregistration": "computations/nuclear/PREREGISTRATION_light_heavy_one_model.md",
       "audit_doc": "docs/audits/2026-12-29-light-heavy-one-binding-model.md",
       "source_producer": "wave2_cm_recoil_bohr_wheeler_2548_probe.py",
-      "source_producer_sha256_12": "6ec71e0f9897"
+      "source_producer_sha256_12": "1ba7371c45d0"
     },
     "closures": {
       "all_A_ge_4": [

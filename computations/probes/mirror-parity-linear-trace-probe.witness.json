@@ -1,34 +1,34 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-13T14:34:12.030905+00:00",
-  "commitSha": "1660c49f2ffe48802c11fb6d79993b6b460c27ab",
+  "computedAt": "2027-01-02T21:44:27.098332+00:00",
+  "commitSha": "5fa13ace27733556c37598b440cf0fa4a48465dc",
   "assertions": [
     {
       "name": "all_isotopes_computed_finite_parity",
-      "computed": 7.0,
-      "expected": 7.0,
+      "computed": 7,
+      "expected": 7,
       "passed": true,
-      "tolerance": 0.0,
+      "tolerance": 0,
       "unit": "isotopes with finite parity ratios (compute validity)",
       "source": "transfer-engine evaluation at q0 and 1/q0, 50 dps."
     },
     {
       "name": "a3_mirror_magnitude_asymmetry_present",
-      "computed": 1.0,
-      "expected": 0.0,
+      "computed": 1,
+      "expected": 0,
       "passed": false,
-      "tolerance": 0.0,
+      "tolerance": 0,
       "unit": "boolean (0 = |Δ(3H)| > 5×|Δ(3He)| at equal n)",
       "source": "the surviving (magnitude-level) mirror asymmetry at A=3."
     }
   ],
   "allPassed": false,
-  "durationMs": 15,
+  "durationMs": 53,
   "computation": "mirror-parity-linear-trace-probe",
   "scriptFile": "mirror_parity_linear_trace_probe.py",
-  "scriptHash": "83dca906718e",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptHash": "22e0e7b4b822",
+  "scriptCommitSha": "5fa13ace27733556c37598b440cf0fa4a48465dc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,14 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -66,14 +67,14 @@
         "N": 1,
         "n": 6,
         "class": "N=Z",
-        "parity_atom": 0.09995786355563369,
-        "parity_free": 0.099974114021908,
-        "delta_parity": -1.625046627431531e-05,
+        "parity_atom": "0.099957863555633691",
+        "parity_free": "0.099974114021908006",
+        "delta_parity": "-1.6250466274315311e-5",
         "tr_atom_q0": "0.15196833920423160759",
         "tr_atom_qi": "0.12434831662291290176",
         "tr_free_q0": "0.2990150171846400767",
         "tr_free_qi": "0.24466144460286821206",
-        "wall_sec": 0.03
+        "wall_sec": 0.01
       },
       {
         "iso": "3H",
@@ -81,14 +82,14 @@
         "N": 2,
         "n": 9,
         "class": "mirror A=3",
-        "parity_atom": -0.18158836356000557,
-        "parity_free": 0.025067877250176125,
-        "delta_parity": -0.20665624081018172,
+        "parity_atom": "-0.18158836356000559",
+        "parity_free": "0.025067877250176124",
+        "delta_parity": "-0.20665624081018171",
         "tr_atom_q0": "0.029144042360972065357",
         "tr_atom_qi": "0.042076944886339376995",
         "tr_free_q0": "0.14207205679730479747",
         "tr_free_qi": "0.13512335620973251217",
-        "wall_sec": 0.2
+        "wall_sec": 0.08
       },
       {
         "iso": "3He",
@@ -96,14 +97,14 @@
         "N": 1,
         "n": 9,
         "class": "mirror A=3",
-        "parity_atom": 0.44985581501212146,
-        "parity_free": 0.26906397525056747,
-        "delta_parity": 0.18079183976155397,
+        "parity_atom": "0.44985581501212145",
+        "parity_free": "0.26906397525056749",
+        "delta_parity": "0.18079183976155396",
         "tr_atom_q0": "0.058596253654436380219",
         "tr_atom_qi": "0.02223420279194686093",
         "tr_free_q0": "0.18817864299948877926",
         "tr_free_qi": "0.10838425165258621886",
-        "wall_sec": 0.17
+        "wall_sec": 0.06
       },
       {
         "iso": "4He",
@@ -111,14 +112,14 @@
         "N": 2,
         "n": 12,
         "class": "N=Z",
-        "parity_atom": 0.1979537860309218,
-        "parity_free": 0.19796955726562798,
-        "delta_parity": -1.5771234706160057e-05,
+        "parity_atom": "0.19795378603092182",
+        "parity_free": "0.19796955726562798",
+        "delta_parity": "-1.5771234706160058e-5",
         "tr_atom_q0": "0.011237417659767421564",
         "tr_atom_qi": "0.0075236026580520158032",
         "tr_free_q0": "0.089409980501930600382",
         "tr_free_qi": "0.059859222475162350971",
-        "wall_sec": 1.15
+        "wall_sec": 0.13
       },
       {
         "iso": "6Li",
@@ -126,14 +127,14 @@
         "N": 3,
         "n": 18,
         "class": "N=Z",
-        "parity_atom": 0.29214625142226897,
-        "parity_free": 0.2921612648816822,
-        "delta_parity": -1.501345941322021e-05,
+        "parity_atom": "0.29214625142226897",
+        "parity_free": "0.29216126488168219",
+        "delta_parity": "-1.5013459413220209e-5",
         "tr_atom_q0": "0.00083095963489042603458",
         "tr_atom_qi": "0.00045520999796001400369",
         "tr_free_q0": "0.026734926856263112664",
         "tr_free_qi": "0.014645243843577697352",
-        "wall_sec": 16.56
+        "wall_sec": 0.3
       },
       {
         "iso": "7Li",
@@ -141,14 +142,14 @@
         "N": 4,
         "n": 21,
         "class": "mirror A=7",
-        "parity_atom": 0.01699204000704651,
-        "parity_free": 0.22193603774329718,
-        "delta_parity": -0.20494399773625066,
+        "parity_atom": "0.016992040007046508",
+        "parity_free": "0.22193603774329718",
+        "delta_parity": "-0.20494399773625067",
         "tr_atom_q0": "0.00015935900152832697815",
         "tr_atom_qi": "0.00015403381819762252996",
         "tr_free_q0": "0.012702659828116198762",
         "tr_free_qi": "0.0080883790409489886145",
-        "wall_sec": 48.04
+        "wall_sec": 0.34
       },
       {
         "iso": "7Be",
@@ -156,14 +157,14 @@
         "N": 3,
         "n": 21,
         "class": "mirror A=7",
-        "parity_atom": 0.5948494176664174,
-        "parity_free": 0.4434144094899963,
-        "delta_parity": 0.1514350081764211,
+        "parity_atom": "0.59484941766641738",
+        "parity_free": "0.44341440948999627",
+        "delta_parity": "0.15143500817642112",
         "tr_atom_q0": "0.00032040306420142431041",
         "tr_atom_qi": "0.000081394197223090440975",
         "tr_free_q0": "0.016825048801464051024",
         "tr_free_qi": "0.0064877970324761411726",
-        "wall_sec": 50.31
+        "wall_sec": 0.38
       }
     ],
     "prediction_checks": {
@@ -173,9 +174,9 @@
       },
       "nz_controls_more_neutral_than_mirrors": true,
       "verdict": "REFUTED at the linear-trace level (scope (a): this observable, alone; the Gram-level observation stands)",
-      "max_abs_delta_nz": 1.625046627431531e-05,
-      "min_abs_delta_mirror": 0.1514350081764211,
-      "a3_magnitude_asymmetry": 1.1430617724933838
+      "max_abs_delta_nz": "1.6250466274315311e-5",
+      "min_abs_delta_mirror": "0.15143500817642112",
+      "a3_magnitude_asymmetry": "1.1430617724933839"
     }
   },
   "q0Anchor": "proton",

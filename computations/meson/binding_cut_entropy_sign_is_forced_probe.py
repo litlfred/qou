@@ -90,7 +90,6 @@ import json
 import pathlib
 import sys
 from fractions import Fraction
-from math import factorial
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -107,6 +106,13 @@ BRANCH = HERE.parent / "sublemma-2-1-deuteron-branching.witness.json"
 VN = HERE.parent / "probes" / "binding-von-neumann-entropy-test.witness.json"
 
 
+def _factorial(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
+
+
 def hook_dim(lam):
     lam = tuple(lam)
     n = sum(lam)
@@ -115,7 +121,7 @@ def hook_dim(lam):
     for i, row in enumerate(lam):
         for j in range(row):
             prod *= (row - j) + (conj[j] - i) - 1
-    return factorial(n) // prod
+    return _factorial(n) // prod
 
 
 def conjugate(lam):
@@ -167,7 +173,7 @@ def main() -> int:
     print(f"{'lambda':<20}{'f^lam':>6}{'terms':>7}{'S_cut (nats)':>15}")
     for k, v in rows.items():
         print(f"{k:<20}{v['f_lambda']:>6}{v['n_cut_terms']:>7}"
-              f"{float(mp.mpf(v['S_cut'])):>15.6f}")
+              f"{mp.mpf(v['S_cut']):>15.6f}")
     print(f"\nnon-negative: {nonneg}/11   exactly zero: {exact_zero}")
     print(f"conjugation-symmetric: {conj_ok}/11   max S_cut = "
           f"{mp.nstr(s_max, 10)}")
@@ -250,7 +256,13 @@ def main() -> int:
         "Entanglement cost is NOT excluded as an ingredient. The earlier probe "
         "refutes one prescription; this one refutes that prescription's label. "
         "Neither bears on whether a correctly-defined cut entropy plays a role.")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "Exact integer Littlewood-Richardson dimension and cut-entropy sign "
+            "theorem on H_3 x H_3 < H_6; no q_0 enters the computation."
+        ),
+    })
     print("\nwitness written")
     return 0
 

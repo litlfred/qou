@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2027-01-02T17:25:45.594270+00:00",
-  "commitSha": "dc68d5eb3d07d17cade6ad6d2f5b28fceb937ffe",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T20:00:49.251640+00:00",
+  "commitSha": "55ad2454d94ec51e54273fdd94faaa36ac170f95",
   "assertions": [
     {
       "name": "every_quark_matrix_unitary",
@@ -166,7 +166,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 467,
+  "durationMs": 390,
   "computation": "every-version-quark-seesaw-kaon",
   "scriptFile": "every_version_quark_seesaw_kaon.py",
   "scriptHash": "b4e6571bde69",
@@ -181,10 +181,10 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
@@ -1235,7 +1235,7 @@
         "M_4C_GeV": "91.05654180178665846861197",
         "m3_eV_no_running": "38491366.56535616759691835",
         "m3_eV_with_running": "38491366.56535616759691835",
-        "sin2_theta_W_btest": "0.2719373340988950359151716"
+        "sin2_theta_W_btest": "0.2720784679803591649764344"
       },
       "k2": {
         "k_R": 2,
@@ -1243,7 +1243,7 @@
         "M_4C_GeV": "392.3963749004313325391336",
         "m3_eV_no_running": "2072696.251028607941836079",
         "m3_eV_with_running": "1997923.652873537390742147",
-        "sin2_theta_W_btest": "0.2659066498063512567092676"
+        "sin2_theta_W_btest": "0.2660477836878153857705305"
       },
       "k4": {
         "k_R": 4,
@@ -1251,7 +1251,7 @@
         "M_4C_GeV": "1690.981361560764330384085",
         "m3_eV_no_running": "111611.2555196906877062514",
         "m3_eV_with_running": "104036.1184690280167540164",
-        "sin2_theta_W_btest": "0.2598759655138074775033636"
+        "sin2_theta_W_btest": "0.2600170993952716065646265"
       },
       "k6": {
         "k_R": 6,
@@ -1259,7 +1259,7 @@
         "M_4C_GeV": "7287.065192361829931289899",
         "m3_eV_no_running": "6010.081000773590416357511",
         "m3_eV_with_running": "5428.714620233094291856837",
-        "sin2_theta_W_btest": "0.2538452812212636982974597"
+        "sin2_theta_W_btest": "0.2539864151027278273587225"
       },
       "k8": {
         "k_R": 8,
@@ -1267,7 +1267,7 @@
         "M_4C_GeV": "31402.66375775969286108942",
         "m3_eV_no_running": "323.6328940810734619685594",
         "m3_eV_with_running": "283.6645843222904617087455",
-        "sin2_theta_W_btest": "0.2478145969287199190915557"
+        "sin2_theta_W_btest": "0.2479557308101840481528185"
       },
       "k10": {
         "k_R": 10,
@@ -1275,7 +1275,7 @@
         "M_4C_GeV": "135325.7127597204595793246",
         "m3_eV_no_running": "17.42709459619760214362607",
         "m3_eV_with_running": "14.83476631727120799841655",
-        "sin2_theta_W_btest": "0.2417839126361761398856517"
+        "sin2_theta_W_btest": "0.2419250465176402689469146"
       },
       "k12": {
         "k_R": 12,
@@ -1283,7 +1283,7 @@
         "M_4C_GeV": "583168.6342022867189610015",
         "m3_eV_no_running": "0.9384201409042762387144547",
         "m3_eV_with_running": "0.7761501578542022028363940",
-        "sin2_theta_W_btest": "0.2357532283436323606797477"
+        "sin2_theta_W_btest": "0.2358943622250964897410106"
       },
       "k14": {
         "k_R": 14,
@@ -1291,7 +1291,7 @@
         "M_4C_GeV": "2513089.707653744526567167",
         "m3_eV_no_running": "0.05053236820364456152197256",
         "m3_eV_with_running": "0.04061199993300954899022336",
-        "sin2_theta_W_btest": "0.2297225440510885814738438"
+        "sin2_theta_W_btest": "0.2298636779325527105351066"
       }
     },
     "kaon_pion_pair": {
@@ -1556,11 +1556,11 @@
       },
       {
         "path": "strong-coupling-upward-rg-audit.witness.json",
-        "sha256": "5cd9437e7c4f962e41809e69f3292c968efc3defc3c2257510838c79198b0ab3",
-        "size_bytes": 31184,
-        "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
-        "scriptCommitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
-        "computedAt": "2026-12-29T08:22:54.517963+00:00"
+        "sha256": "3c05b9cfe423fd46e516e28fb76f4cb54f49770825704b656815cc9b8299aa74",
+        "size_bytes": 30792,
+        "commitSha": "515a11ca532bd6e70d093ab1fc5130d732e7db18",
+        "scriptCommitSha": "07fa12fb2cbc3455e5281752b15d7f665dcfe490",
+        "computedAt": "2027-01-02T19:50:09.734853+00:00"
       },
       {
         "path": "kaon-pion-selection-and-completeness.witness.json",

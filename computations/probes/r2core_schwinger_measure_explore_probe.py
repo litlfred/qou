@@ -151,8 +151,8 @@ def block2_bar_fold(wb: WitnessBuilder):
     err_even = abs(I_full - 2 * I_half)
     assert err_even < TOL_NUM, f"bar-even fold: |I_full − 2·I_half| = {err_even}"
     wb.add_assertion(
-        "bar_even_fold_half", computed=err_even, expected=0.0,
-        tolerance=float(TOL_NUM),
+        "bar_even_fold_half", computed=err_even, expected=0,
+        tolerance=TOL_NUM,
         source="∫₀^∞ f dt/t − 2·∫₁^∞ f dt/t for bar-even f(t)=exp(−(t+1/t)) "
                "(exact by t↦1/t substitution; verified 30 dps): the bar "
                "quotient carries EXACTLY ½ of the bar-doubled Haar measure — "
@@ -162,8 +162,8 @@ def block2_bar_fold(wb: WitnessBuilder):
     I_odd = quad(lambda t: g(t) / t, [0, 1, mp.inf])
     assert abs(I_odd) < TOL_NUM, f"bar-odd control not zero: {I_odd}"
     wb.add_assertion(
-        "bar_odd_channel_zero", computed=abs(I_odd), expected=0.0,
-        tolerance=float(TOL_NUM),
+        "bar_odd_channel_zero", computed=abs(I_odd), expected=0,
+        tolerance=TOL_NUM,
         source="∫₀^∞ (t−1/t)e^{−(t+1/t)} dt/t = 0 (bar-odd): the "
                "falsifier — bar-symmetrization gives ½ ONLY in bar-even "
                "channels; a bar-odd channel gets 0, never ½")
@@ -190,7 +190,7 @@ def block3_theta_not_bar_even(wb: WitnessBuilder):
         f"trace unexpectedly bar-even: {min_uneven}"
     wb.add_assertion(
         "theta8_weight4_reflection", computed=worst_refl,
-        expected=0.0, tolerance=float(TOL_NUM),
+        expected=0, tolerance=TOL_NUM,
         source="Θ_{Z⁸}(1/s) − s⁴·Θ_{Z⁸}(s) at s ∈ {0.7, 1.37} (Jacobi "
                "θ³-type Poisson, b₁ = 8 unimodular lattice): the raw heat "
                "trace reflects with WEIGHT 4, it is NOT bar-even "
