@@ -870,3 +870,8 @@ OWNER: "keep pushing on the screening from V and W pairs.  check V+W*". Exact, N
 ## 2027-01-03, about 01:15Z, swarm manager #2
 
 OWNER: "and check whats on diaganoal/LCM for V W characacters... back to the gears....need something in mutliples of that". Exact, NOT read: with V and W bound to L, T is q^(9/5) on V, q^(14/5) on W, and q^0, 6/5, 9/5, 16/5, 14/5, 21/5 on the six multiplets of one generation: whole powers of q after 5 = 2 + 3 ticks. The electric part is q^(3/4 Q^2), whole after 12 ticks: q^9, q^4, q^1 for electron, up, down. T^12 - T^-12 on the electron's electric part is h [9]. No 10. Grouping ticks and edges alike leaves alpha unchanged. Question: can a vacuum loop answer only after a common number of ticks? With session_01EucfRm6QEdDzqJjxFoTDu5; Lean with session_01EucfRpmx5vQ5s5BZrP4uTV.
+
+## 2027-01-03, about 01:25Z, swarm manager #2
+
+VACUUM LOOP, #22955 at 3a1a5248ee, NOT yet read by the checker. As a cost of light refuted: a loop with weights >= 0 and a positive full turn always favours the charge (Lean); the cells give framing 0, not -1; a three-sphere of N tetrahedra has N + 1 independent loops for 2N faces. What survives: a loop round a face that measures the field, weight U^(-m^2), gives alpha = c ln q/(2 pi), with three choices named: (i) a phase in an outer field, (ii) one self-crossing per face, (iii) equal faces in space and time. By T = twist (ii) shrinks to one turn per face; in the network (i) may be only the Fourier form of Kirchhoff's law. Second part asked. 
+Reader: conj:confinement-phase-boundaries names a program that is strictly feasible at every q, so it has one phase and no boundary; card with the complete draft later (withdraw or restate).
