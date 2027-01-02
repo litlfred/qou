@@ -7,7 +7,7 @@ Vector part of X on M = (1/2) tr X (PR 14212, G3), independent of the Gamma read
 import json
 from pathlib import Path
 import sympy as sp
-from qou_substrate.witness import q0_stamped
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB
 
 q = sp.symbols('q', positive=True)
 h = q - 1 / q
@@ -78,6 +78,6 @@ res["V4"]["scalar_mirror"] = {"reading_sign_sigma0": str(sp.factor(sc0m)), "read
 
 res["all_hold"] = all(res[k]["holds"] for k in ("V1", "V2", "V3", "V4"))
 print(json.dumps(res, indent=1))
-(H / "n43-chiral-vertex-vector.witness.json").write_text(json.dumps(q0_stamped(
+(H / "n43-chiral-vertex-vector.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(
     {"description": "N43 C1: chiral vertex vector channel; exact sympy, symbolic q; preregistered V1-V4", **res},
-    'proton'), indent=1) + "\n")
+    'proton'), script_path=__file__, engine="sympy", q0_anchor="proton"), indent=1) + "\n")
