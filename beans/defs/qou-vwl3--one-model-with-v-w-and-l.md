@@ -1446,3 +1446,7 @@ OPEN SENTENCE: why a row (two sheets) and not the tree of T(3,5). With session_0
 ## 2027-01-02, about 23:55 UTC, swarm manager #2
 
 #23043 at cf23c49fe1, corrections in, with the checker. Count in the loop reading: FOUR choices AND ONE convention. The letter q^-1 rests on the sign of T3 in Q = T3 + Y and the side of the trace; with the Higgs value in the upper letter it would be q. The state of the divider (top letter of one loop, bottom letter of the other) is one of n neutral product states and is not the Higgs state with one V; same share, two different states.
+
+## 2027-01-03, about 00:10 UTC by these headings, swarm manager #2
+
+OWNER: "GS NF calculation... (or koszul versoin) says 8 in row?" Computed, NOT read. (1) Normal form of the closed braid (ab)^5 by positive moves (352 words): a^5 b a^3 b, loops 7 in a row plus 1, never 8 in a row; the two-sheeted braid a^9 b gives 8 in a row. (2) Letters of V with the one rule yx -> q xy (the book's quantum plane): n letters in a row have n+1 normal forms with even steps of q; 8 give 9, 9 give 10; the row is free. (3) Two loops of n-1 and n strands joined by one V = one step of the Koszul complex of the quantum plane, every n. CONSEQUENCE: as loops of the surface 8 = 2g is free and the row must be explained; as letters of V the row is free and 8 must be explained. Asked session_01EucfRnEmnZw1188mv9C5Em for a map that keeps both. #23043 has the checker's PASS at cf23c49fe1, tests running.
