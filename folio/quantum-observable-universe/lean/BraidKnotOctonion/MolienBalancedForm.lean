@@ -30,8 +30,8 @@ with `κ(μ) = Σ_x c(x)` the content sum.
 
 ## Base ring (§7c)
 
-Generic `[Field F]`; the only hypotheses are `q ≠ 0` and `q² ≠ 1` (so that `[h]_q` is defined by
-the usual quotient).  Nothing archimedean.
+Generic `[CommRing F]`; the only hypotheses are `IsUnit q` and `IsUnit (q² - 1)` (so that `[h]_q`
+is defined via `Ring.inverse`).  Nothing archimedean.
 
 LaTeX label: `thm:molien-balanced-form`
 -/
@@ -40,7 +40,7 @@ namespace QOU.SchurWeyl
 
 open YoungDiagram Finset QOU.QBeta.WenzlWeight QOU.QInteger
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- The **content sum** `κ(μ) = Σ_{x ∈ μ} c(x)`. -/
 def molienContentSum (μ : YoungDiagram) : ℤ := ∑ x ∈ μ.cells, content x
@@ -62,64 +62,80 @@ theorem sum_hook_eq (μ : YoungDiagram) :
   simp only [content, Finset.sum_sub_distrib, Nat.cast_sum]
   ring
 
-/-- A product of integer powers of `q ≠ 0` is the power of the sum. -/
-theorem prod_zpow_eq_zpow_sum' {α : Type*} (q : F) (hq : q ≠ 0) (s : Finset α) (f : α → ℤ) :
-    ∏ x ∈ s, q ^ f x = q ^ (∑ x ∈ s, f x) := by
+private theorem ringZpow_eq_units_zpow_bal (u : Fˣ) (k : ℤ) :
+    ringZpow (u : F) k = ((u ^ k : Fˣ) : F) := by
+  unfold ringZpow
+  split_ifs with h
+  · rw [← Units.val_pow_eq_pow_val, ← zpow_natCast, Int.toNat_of_nonneg h]
+  · rw [Ring.inverse_unit, ← Units.val_pow_eq_pow_val, ← zpow_natCast,
+      Int.toNat_of_nonneg (by omega), inv_zpow', neg_neg]
+
+private theorem ringZpow_add_of_isUnit {q : F} (hq : IsUnit q) (a b : ℤ) :
+    ringZpow q (a + b) = ringZpow q a * ringZpow q b := by
+  obtain ⟨u, rfl⟩ := hq
+  rw [ringZpow_eq_units_zpow_bal, ringZpow_eq_units_zpow_bal, ringZpow_eq_units_zpow_bal,
+    ← Units.val_mul, zpow_add]
+
+/-- A product of integer powers of a unit `q` is the power of the sum. -/
+theorem prod_zpow_eq_zpow_sum' {α : Type*} (q : F) (hq : IsUnit q) (s : Finset α) (f : α → ℤ) :
+    ∏ x ∈ s, ringZpow q (f x) = ringZpow q (∑ x ∈ s, f x) := by
   induction s using Finset.cons_induction with
   | empty => simp
-  | cons a s ha ih => rw [Finset.prod_cons, Finset.sum_cons, ih, zpow_add₀ hq]
+  | cons a s ha ih => rw [Finset.prod_cons, Finset.sum_cons, ih, ringZpow_add_of_isUnit hq]
 
-/-- **One cell**: `(1 − q²)/(1 − q^{2h}) = q^{1−h} / [h]_q`. -/
-theorem molien_cell (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (h : ℕ) :
-    (1 - q ^ 2) / (1 - (q ^ 2) ^ h) = q ^ (1 - (h : ℤ)) / qIntBal q h := by
-  have hd : q - q⁻¹ ≠ 0 := by
-    intro h0
-    apply hq2
-    have : q * (q - q⁻¹) = 0 := by rw [h0, mul_zero]
-    rw [mul_sub, mul_inv_cancel₀ hq, sub_eq_zero] at this
-    rw [sq]; exact this
-  have hz : q ^ (1 - (h : ℤ)) = q / q ^ h := by
-    rw [zpow_sub₀ hq, zpow_one, zpow_natCast]
-  rw [hz, qIntBal_def]
-  have hqh : q ^ h ≠ 0 := pow_ne_zero _ hq
-  by_cases h0 : (q ^ 2) ^ h = 1
-  · have hnum : q ^ h - q⁻¹ ^ h = 0 := by
-      rw [inv_pow, sub_eq_zero]
-      rw [← pow_mul, mul_comm, pow_mul, sq] at h0
-      exact (eq_inv_of_mul_eq_one_left h0)
-    rw [h0, sub_self, div_zero, hnum, zero_div, div_zero]
-  · rw [← pow_mul, mul_comm, pow_mul, inv_pow]
-    rw [← pow_mul, mul_comm, pow_mul] at h0
-    have hA : (q ^ h) ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr h0
-    have h1 : 1 - (q ^ h) ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm h0)
-    have hQ : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hq2
-    have ea : q ^ h - (q ^ h)⁻¹ = ((q ^ h) ^ 2 - 1) / q ^ h := by
-      rw [div_eq_mul_inv]; linear_combination (-(q ^ h)) * mul_inv_cancel₀ (pow_ne_zero h hq)
-    have eq' : q - q⁻¹ = (q ^ 2 - 1) / q := by
-      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-      · linear_combination (-q) * (mul_inv_cancel₀ hq)
-    rw [ea, eq']
-    have eC : (1 - (q ^ h) ^ 2) * (1 - (q ^ h) ^ 2)⁻¹ = 1 := mul_inv_cancel₀ h1
-    have eA : ((q ^ h) ^ 2 - 1) * ((q ^ h) ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ hA
-    have ex : q ^ h * (q ^ h)⁻¹ = 1 := mul_inv_cancel₀ hqh
-    have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-    simp only [div_eq_mul_inv, mul_inv, inv_inv]
-    generalize (1 - (q ^ h) ^ 2)⁻¹ = C at eC ⊢
-    generalize ((q ^ h) ^ 2 - 1)⁻¹ = A at eA ⊢
-    generalize (q ^ h)⁻¹ = x at ex ⊢
-    generalize q ^ h = X at eC eA ex ⊢
-    generalize q⁻¹ = v at ev ⊢
-    linear_combination (A*X*q^3*v*x - A*X*q*v*x) * eC + (C*q^2 - C) * eA + (A*C*X^2*q^2 - A*C*X^2 - A*C*q^2 + A*C) * ex + (A*C*X^3*q^2*x - A*C*X^3*x - A*C*X*q^2*x + A*C*X*x) * ev
+/-- **One cell**: `(1 − q²)·(1 − q^{2h})⁻¹ = q^{1−h} · ([h]_q)⁻¹`. -/
+theorem molien_cell (q : F) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (h : ℕ) :
+    (1 - q ^ 2) * Ring.inverse (1 - (q ^ 2) ^ h)
+      = ringZpow q (1 - (h : ℤ)) * Ring.inverse (qIntBal q h) := by
+  have hqq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have hq2i : (q ^ 2 - 1) * Ring.inverse (q ^ 2 - 1) = 1 := Ring.mul_inverse_cancel _ hq2
+  have hqh : q ^ h * Ring.inverse q ^ h = 1 := by
+    rw [← mul_pow, hqq, one_pow]
+  have hz : ringZpow q (1 - (h : ℤ)) = q * Ring.inverse q ^ h := by
+    obtain ⟨u, rfl⟩ := hq
+    rw [ringZpow_eq_units_zpow_bal, sub_eq_add_neg, zpow_add, zpow_one, zpow_neg, zpow_natCast,
+      Units.val_mul, ← inv_pow, Units.val_pow_eq_pow_val, Ring.inverse_unit]
+  have hqbal : qIntBal q h
+      = (1 - (q ^ 2) ^ h) * (-(Ring.inverse q ^ h) * Ring.inverse (q ^ 2 - 1) * q) := by
+    change (q ^ h - Ring.inverse q ^ h) * Ring.inverse (q - Ring.inverse q) = _
+    have hden : q - Ring.inverse q = (q ^ 2 - 1) * Ring.inverse q := by
+      linear_combination -q * hqq
+    have hinv_inv : Ring.inverse (Ring.inverse q) = q := by
+      obtain ⟨u, rfl⟩ := hq
+      simp
+    have hnum : q ^ h - Ring.inverse q ^ h = -(1 - (q ^ 2) ^ h) * Ring.inverse q ^ h := by
+      rw [← pow_mul, mul_comm 2 h, pow_mul]
+      linear_combination -(q ^ h) * hqh
+    rw [hden, Ring.mul_inverse_rev, hinv_inv, hnum]
+    ring
+  have hv_unit : IsUnit (-(Ring.inverse q ^ h) * Ring.inverse (q ^ 2 - 1) * q) :=
+    ((hq.ringInverse.pow h).neg.mul hq2.ringInverse).mul hq
+  have hv_inv : Ring.inverse (-(Ring.inverse q ^ h) * Ring.inverse (q ^ 2 - 1) * q)
+      = -(q ^ h) * (q ^ 2 - 1) * Ring.inverse q := by
+    refine hv_unit.mul_left_cancel ?_
+    rw [Ring.mul_inverse_cancel _ hv_unit]
+    calc (1 : F)
+        = (q ^ h * Ring.inverse q ^ h) * ((q ^ 2 - 1) * Ring.inverse (q ^ 2 - 1)) * (q * Ring.inverse q) := by
+            rw [hqh, hq2i, hqq]; ring
+      _ = _ := by ring
+  rw [hz, hqbal, Ring.mul_inverse_rev, hv_inv]
+  calc (1 - q ^ 2) * Ring.inverse (1 - (q ^ 2) ^ h)
+      = (1 - q ^ 2) * (q ^ h * Ring.inverse q ^ h) * (q * Ring.inverse q)
+          * Ring.inverse (1 - (q ^ 2) ^ h) := by
+          rw [hqh, hqq]; ring
+    _ = _ := by ring
 
 /-- **The balanced form of the Molien weight**:
-`M_μ(q²) = q^{−κ(μ)} / ∏_{x ∈ μ} [h(x)]_q`. -/
-theorem molienWeight_eq_balanced (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (μ : YoungDiagram) :
-    molienWeight (q ^ 2) μ = q ^ (-molienContentSum μ) / ∏ x ∈ μ.cells, qIntBal q (hook μ x) := by
+`M_μ(q²) = q^{−κ(μ)} · (∏_{x ∈ μ} [h(x)]_q)⁻¹`. -/
+theorem molienWeight_eq_balanced (q : F) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1))
+    (μ : YoungDiagram) :
+    molienWeight (q ^ 2) μ
+      = ringZpow q (-molienContentSum μ) * Ring.inverse (∏ x ∈ μ.cells, qIntBal q (hook μ x)) := by
   unfold molienWeight
-  rw [Finset.prod_congr rfl fun x _ => molien_cell q hq hq2 (hook μ x), Finset.prod_div_distrib,
-    ← mul_div_assoc]
+  rw [Finset.prod_congr rfl fun x _ => molien_cell q hq hq2 (hook μ x), Finset.prod_mul_distrib,
+    ← mul_assoc, QOU.QInteger.inverse_prod]
   congr 1
-  rw [prod_zpow_eq_zpow_sum' q hq, ← pow_mul, ← zpow_natCast, ← zpow_add₀ hq]
+  rw [prod_zpow_eq_zpow_sum' q hq, ← pow_mul, ← ringZpow_natCast, ← ringZpow_add_of_isUnit hq]
   congr 1
   have hs := sum_hook_eq μ
   push_cast at hs ⊢

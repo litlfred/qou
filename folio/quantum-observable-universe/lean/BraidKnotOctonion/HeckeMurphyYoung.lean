@@ -6,7 +6,7 @@ import HeckeTemperleyLieb.HeckeTypeAPresentationEquiv
 import BraidKnotOctonion.SchenstedRSKBurnside
 import BraidKnotOctonion.NumSYTBridge
 import HeckeTemperleyLieb.SpechtStandardBasisCore
-import Mathlib.LinearAlgebra.Dimension.DivisionRing
+import Mathlib.RingTheory.OrzechProperty
 
 /-!
 # QOU.BraidKnot.HeckeMurphyYoung — Murphy's `x_λ` over the *actual* Young subgroup
@@ -49,7 +49,7 @@ open QOU.BraidKnot.HeckeMurphy
 open QOU.Hecke.TwBasis
 open QOU.Hecke.IwahoriHecke (σ)
 
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
 /-- **The Young subgroup of a tableau, at the Hecke algebra's index.**
 
@@ -182,7 +182,7 @@ real reduction of the remaining work, obtained entirely from results the corpus 
 The left side counts pairs of standard tableaux of a common shape — the `(s,t)` indexing
 `murphyM` — via the RSK/Burnside identity; the right is the Hecke algebra's dimension. Their
 agreement is what makes (C1) a one-sided question. -/
-theorem murphyIndex_card_eq_finrank :
+theorem murphyIndex_card_eq_finrank [Nontrivial K] :
     ∑ p : Nat.Partition (n + 1), (QOU.Mathlib.dimSYT p) ^ 2
       = Module.finrank K (QOU.Hecke.IwahoriHecke K q n) := by
   rw [QOU.Hecke.TwBasis.finrank_eq_factorial K q n]
@@ -455,21 +455,43 @@ theorem murphyIndex_fintypeCard (n : ℕ) : Fintype.card (MurphyIndex n) = n.fac
 /-- **(C1) modulo spanning** — Murphy's basis theorem, reduced to its one open input.
 
 A family indexed by `MurphyIndex (n + 1)` that spans `H_n(q)` **is** a basis, because the
-index set has exactly `finrank` elements. Stated for an arbitrary family `m` so that the
-reduction is visibly independent of what `m` is; `murphyBasisOfSpanning` specialises it to
-`murphyFamily`. Nothing here assumes the conclusion: spanning goes in, a `Basis` comes out,
-and the bridge between them is `murphyIndex_fintypeCard` + `finrank_eq_factorial`. -/
+index set has the same finite cardinality as the `T_w` basis (`murphyIndexEquivPerm`) and any
+commutative ring has the Orzech / Vasconcelos property (surjective endomorphism of a finitely
+generated module is injective). Stated for an arbitrary family `m` so that the reduction is
+visibly independent of what `m` is; `murphyBasisOfSpanning` specialises it to `murphyFamily`. -/
+theorem linearIndependent_of_spanning (m : MurphyIndex (n + 1) → QOU.Hecke.IwahoriHecke K q n)
+    (hspan : ⊤ ≤ Submodule.span K (Set.range m)) :
+    LinearIndependent K m := by
+  classical
+  let b := QOU.Hecke.TwBasis.basisTwOfField K q n
+  let e := murphyIndexEquivPerm (n + 1)
+  let hlin := Finsupp.linearCombination K m
+  let he : (Equiv.Perm (Fin (n + 1)) →₀ K) ≃ₗ[K] (MurphyIndex (n + 1) →₀ K) :=
+    Finsupp.domLCongr e.symm
+  let f : (Equiv.Perm (Fin (n + 1)) →₀ K) →ₗ[K] (Equiv.Perm (Fin (n + 1)) →₀ K) :=
+    b.repr.toLinearMap.comp (hlin.comp he.toLinearMap)
+  have hlin_surj : Function.Surjective hlin := by
+    rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination]
+    exact top_le_iff.mp hspan
+  have hf_surj : Function.Surjective f :=
+    b.repr.surjective.comp (hlin_surj.comp he.surjective)
+  have hf_inj : Function.Injective f :=
+    OrzechProperty.injective_of_surjective_endomorphism f hf_surj
+  show Function.Injective hlin
+  intro x y hxy
+  have h1 : f (he.symm x) = f (he.symm y) := by
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, hxy]
+  exact he.symm.injective (hf_inj h1)
+
 noncomputable def basisOfSpanning (m : MurphyIndex (n + 1) → QOU.Hecke.IwahoriHecke K q n)
     (hspan : ⊤ ≤ Submodule.span K (Set.range m)) :
-    Module.Basis (MurphyIndex (n + 1)) K (QOU.Hecke.IwahoriHecke K q n) := by
-  classical
-  refine basisOfTopLeSpanOfCardEqFinrank m hspan ?_
-  rw [murphyIndex_fintypeCard, QOU.Hecke.TwBasis.finrank_eq_factorial]
+    Module.Basis (MurphyIndex (n + 1)) K (QOU.Hecke.IwahoriHecke K q n) :=
+  Module.Basis.mk (linearIndependent_of_spanning K q n m hspan) hspan
 
 /-- **The Murphy basis, given Mathas' spanning lemma (Thm 3.20).**
 
 Spanning goes in as an explicit hypothesis and the `Module.Basis` comes out, derived from it
-together with `murphyIndex_fintypeCard` and `finrank_eq_factorial`. The conclusion is not
+together with `murphyIndexEquivPerm` and `basisTwOfField`. The conclusion is not
 among the hypotheses, so this is a derivation, not an assumption dressed as infrastructure.
 
 What it does **not** claim: that anything spans. `murphyFamily` is now measured full rank at
@@ -487,10 +509,8 @@ supply. Same standing caveat as `murphyBasisOfSpanning`: it proves `spans → in
 says nothing about whether the family spans. -/
 theorem murphyFamily_linearIndependent
     (hspan : ⊤ ≤ Submodule.span K (Set.range (murphyFamily K q n))) :
-    LinearIndependent K (murphyFamily K q n) := by
-  classical
-  refine linearIndependent_of_top_le_span_of_card_eq_finrank hspan ?_
-  rw [murphyIndex_fintypeCard, QOU.Hecke.TwBasis.finrank_eq_factorial]
+    LinearIndependent K (murphyFamily K q n) :=
+  linearIndependent_of_spanning K q n (murphyFamily K q n) hspan
 
 
 /-! ## 9. Step 2 of spanning: the one-column shape already gives every `T_w`
