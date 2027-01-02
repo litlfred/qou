@@ -25,13 +25,15 @@ The rules were committed in dc98084b9d.
 
 ## 2. Answer
 
-**Selected, not derived. But the missing step exists.** E1, E2 and E3 hold for every d. E4 and E5 fail.
+**Selected, not derived. But the two ladders of values exist.** E2 and E3 hold for every d. E1 holds only for the values, not as an operation that steps. E4 and E5 fail.
+(The independent checker corrected E1; a first version said that it holds.)
 
-The gear is the 1/d turn of d strands of degree d, and the second gear is the set of channels on which that turn has a nonzero trace. There are exactly d of them, and one full turn steps between them by q^(2d).
-So [d] and [d]_(q^d) both come from one braid, without a new number. For colour, d = 3, this gives [3][3]_(q^3) = [9].
+The gear is the 1/d turn of d strands of degree d, and the second gear is the set of channels on which that turn has a nonzero trace. There are exactly d of them, and the values of the full turn on them differ by q^(2d) from one to the next.
+Nothing moves a state from one channel to the next: the braid commutes with its full turn and keeps every channel.
+So [d] and [d]_(q^d) both come from the values of one braid, without a new number. For colour, d = 3, this gives [3][3]_(q^3) = [9], up to a power of q that depends on the normalisation.
 What the axioms do not say is that the three channels are the three generations.
 
-## 3. The gear (E1, E2, E3 hold)
+## 3. The gear (E2 and E3 hold, E1 only for the values)
 
 Let c = s_1 s_2 ... s_(d-1) be the braid of d equal strands that moves each strand one place, so c^d is the full turn. Each crossing has the values q and -1/q. The channels of d strands are the partitions of d.
 
@@ -42,7 +44,7 @@ Let c = s_1 s_2 ... s_(d-1) be the braid of d equal strands that moves each stra
 
 Checked exactly for d = 2 to 6 on all channels, at q = 2 and q = 5/3. For all d: item 1 is the standard character of the Coxeter element. Item 2 is the content formula, since the contents of the hook k add up to d(d-1-2k)/2. Item 3 is an identity of polynomials.
 
-*Independent of the normalisation.* Another scale of the crossing multiplies all d full turns by the same factor. The step q^(2d) stays. So this is not the agreement q^(d(d-1)) = q^(2d), which holds for d = 3 only.
+*Independent of the normalisation.* Another scale of the crossing multiplies all d full turns by the same factor. The step q^(2d) stays. The product does not: if each crossing is multiplied by r, item 3 gets the factor r^((d-1)(d+1)). With the trivial determinant of S1 (section 6) this is a unit times [d^2], not [d^2] itself. So this is not the agreement q^(d(d-1)) = q^(2d), which holds for d = 3 only.
 
 *For d = 2* the step is q^4. This is exactly the step of the lepton twist (the values q^2 and q^-2). So the lepton twist is the same gear, for the weak strand, with two channels and not three.
 
@@ -52,7 +54,7 @@ Checked exactly for d = 2 to 6 on all channels, at q = 2 and q = 5/3. For all d:
 
 - For d = 3 the three channels of three colour strands are the symmetric one, the mixed one and the determinant: 10, 8 and 1 colours. Generations have equal colour (S2 takes three equal copies).
 - A state without colour keeps only the determinant channel, so it sees one of the three values.
-- Leptons have colour level 0 or 3. They have no colour strands to turn, or a full set in the determinant. In both cases the gear gives one value, so electron, muon and tau are not told apart.
+- Leptons have colour level 0 or 3. They have no colour strands to turn, or a full set in the determinant. At level 0 there is no gear at all, at level 3 it gives one value. So electron, muon and tau are not told apart.
 
 *The product needs one more premise.* Item 3 multiplies two separate sums. To be one object, every charge type has to occur once in every channel. In the braid the teeth and the turns are tied to the same channel. The signs in item 1 also need a reason.
 
@@ -64,7 +66,7 @@ Checked exactly for d = 2 to 6 on all channels, at q = 2 and q = 5/3. For all d:
 
 - **A cyclic shift S of the d states, G = qS.** G^d = q^d, and the trace of G^n vanishes unless d divides n (found by the swarm manager; correct). But S is not an operation of the axioms: a simple strand has only numbers as endomorphisms. The shift is possible for strands, as in section 3, not for the states of one strand.
 - **The Reeb and Wick steps of the book.** The loop step multiplies weight n by a root of 1 to the power n (right weight). The thermal step multiplies it by q^(-2n) (half the sum of left and right weight). They commute. On elements where both weights agree, with a root of order d, d combined steps give q^(-2dn): the phase is back and the weight stays. On weight 1 this is the wanted step, up to direction.
-  Three things are missing. The book says that the length of the loop is not derived. Both steps act on the algebra of the weak strand, not of colour. And nothing stops after d turns. Here the gear of section 3 is better, because it stops by itself.
+  Three things are missing. The book says that the length of the loop is not derived. Both steps act on the algebra of the weak strand, not of colour. And nothing stops after d turns. Here section 3 is better, because it has exactly d values.
 - **Steinberg and Lusztig.** At a root of 1 with [d] = 0, the simple object with d^2 states is the product of the one with d states and a twisted copy of it. There [9] = 0 for d = 3. So it cannot be used as a factor in a denominator, and the book's q is not a root of 1. Only the identity of characters carries over.
 - **T(2,9) on main.** `thm:bring-genus-adams-cabling-three-generations`, item 4, already has the same factorisation, as the Alexander polynomial of T(2,9): that of T(2,3) times that of T(2,3) at the third power. It gives no generations: the page itself calls that reading superseded.
 

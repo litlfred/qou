@@ -64,7 +64,7 @@ The levels 0, ..., r give r + 1 values. Leaving out 0 is done by hand.
 *A2, a step q^(2r) for each generation: fails.* S2 takes three equal copies. That is a multiplicity: a factor N, not [N]. The words of the leptons do differ, by one full twist of two strands for each generation (named choice N5).
 The two values of that twist have ratio q^4, for every r. The string needs q^(2r), which is q^6 for r = 3.
 The step q^(2r) itself does exist, in two places. The full turn of W round its dual W* has two values, on the singlet and on the adjoint, with ratio q^(2r) up to direction, for every r (found by the independent checker; exact for r = 2, 3, 4).
-The full turn of r colour strands steps by q^(2r) between r channels (`2027-01-02-nine-as-a-gear-with-carry.md`, added later). Both tell colour channels apart. No operation of the axioms gives this step to a generation.
+The full turn of r colour strands takes values on r channels that differ by q^(2r) (`2027-01-02-nine-as-a-gear-with-carry.md`, added later). Both tell colour channels apart. No operation of the axioms gives this step to a generation.
 
 *A3: fails.* A colour triplet is counted once, and the three neutrinos not at all. For the second factor 10 the neutral type comes back, once and not three times. Other consistent counts give 12 (a neutral type in each generation) or 21 (with colours).
 
