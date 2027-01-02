@@ -19314,3 +19314,8 @@ import QOU.StandardModel.FscClebschGordanNineStepObstruction
 import QOU.StandardModel.FscSymEightWUniquenessAndCoendNoGo
 import QOU.StandardModel.FscAdeSeifertChebyshevSeparation
 import QOU.StandardModel.FscMonopoleAsymmetryScaleIdentity
+import HeckeTemperleyLieb.TLRectStrandSummand
+import MathlibExt.Electrical.ResistanceReading
+import MathlibExt.LinearTensorPairs
+import QOU.Confinement.WordStability
+import QOU.Core.StrandModel
