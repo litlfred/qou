@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T10:11:58Z
+updated_at: 2027-01-02T10:16:15Z
 parent: qou-x2v3
 ---
 
@@ -262,3 +262,5 @@ Not done: the sliding derivation u^2 = ±q in `rem:two-strand-singlet-unit-trace
 2027-01-02 part 4 revised after the checker's independent read: #22791 head 5346c84. Two new free numbers, not one (the volume-form-stationary argument is withdrawn, here and in #22776 §6); the present D^2 sign would have to flip; categorical-hamiltonian loses its closed form; the flat direction is a rotation (anticomm_is_commutator), not photon evidence; the spectral match is an analogy. Option 2 (leave the action, correct the Yang-Mills pages, point to completeness item 5) is recommended. instanton-on-shell flagged (it treats D^2 as ||F||^2). Card held by the coordinator until the checker passes.
 
 _2027-01-02T10:11:58Z_ — 2027-01-02, all strands (branch claude/all-strands-fsc-2027-01-02, note docs/audits/2027-01-02-all-strands-one-photon-loop.md; not checked by a second session). Step 1 proved in Lean: over a field, for q = s^6 and every unit u that is not a root of unity there is a Standard Model in which L crosses itself by u (exists_standardModel_line); the condition is necessary; no function of q gives u. Step 2: rules and test committed before the results. The curl of an object fails: neutrino and left electron are one object, so no rule from morphisms alone separates them. Two rules pass the whole table: a vertex that is additive and zero on the neutrino, and the exchange of T and Y with the Higgs direction removed, factor ab/(a+b). In both the common factor is free, so no value was computed. The photon of def:photon does not see the charge of a line. Sum of Q^2 = 8 follows from S1, S2 with three generations; nothing found that links it to 2/(3 pi). Stays open.
+
+_2027-01-02T10:16:15Z_ — 2027-01-02, all strands, general form (same branch and note): a vertex additive over composites and zero on the charge h of the vacuum is a vertex on the charges modulo h; for one weight and one line it is det(h, x) times one constant; any symmetric exchange minus its part along h is (ab - m^2) det(h,x) det(h,y). A state with its antimatter partner has total charge 0; the loops on the two members add to 2 f^2 and the exchange between them is -2 f^2. Sum over exterior states: 4 sum Q^2 = 2^n (sum c^2 + (sum c)^2), so three generations give 16 for matter and 32 with antimatter. Correction: the 8 noted above counts each particle once, left and right together. Lean: GenericChargeVertex. Not read by a second session.
