@@ -7111,6 +7111,7 @@ import QOU.Electromagnetism.DurationOfMeeting
 import QOU.Electromagnetism.StrengthAtALength
 import QOU.Electromagnetism.BohrOrbitAndClock
 import QOU.Electromagnetism.VacuumResponse
+import QOU.Electromagnetism.LastTick
 import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
