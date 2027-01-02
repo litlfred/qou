@@ -1755,6 +1755,7 @@ import MathlibExt.PairTerms
 import MathlibExt.StrandsSplit
 import MathlibExt.StrandsMeet
 import MathlibExt.StrandsMeetExample
+import MathlibExt.CrossingOfAPair
 import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
 import MathlibExt.ChargeOfADual
@@ -2931,6 +2932,7 @@ import QOU.Algebra.TwoTermTorsion
 import QOU.AppendixSurreals
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.Audit.NineStrandChoices
+import QOU.Audit.NucleonColourCentre
 import QOU.Audit.SelectedChoiceCuts
 import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.AJTorusAnnihilation
@@ -5748,6 +5750,7 @@ import QOU.MathlibInfra.ConfinementLayerTower
 import QOU.Molecular.AtomicBraidTraceFactorization
 import QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge
 import QOU.Molecular.HundSecondRule
+import QOU.Molecular.HydrogenBondFactorFree
 import QOU.Molecular.OrganicConfinementAndToolbox
 import QOU.Molecular.SigmaPiMixing
 import QOU.Molecular.SigmaPiMixingBraid
@@ -5816,6 +5819,7 @@ import QOU.Nuclear.BondMovesProton
 import QOU.Nuclear.BondNetworkCellTrace
 import QOU.Nuclear.BondNetworkFeedbackBound
 import QOU.Nuclear.BondNetworkReadout
+import QOU.Nuclear.BondLargestGroup
 import QOU.Nuclear.BondNetworkTrace
 import QOU.Nuclear.BondChoicesClosedReading
 import QOU.Nuclear.BondShareClosedStrands

@@ -21,6 +21,9 @@ res = {'y11': f(y11), 'y2': f(y2),
        'M3': {'v': f(M3), 'vs_y11': f(rel(M3, y11))}}
 res['match_le_2pct'] = {'M1': bool(min(rel(M1, y2), rel(M1, y11)) <= mpf('0.02')), 'M2': bool(rel(M2, y2) <= mpf('0.02')),
                         'M3': bool(rel(M3, y11) <= mpf('0.02'))}
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({'scriptFile': Path(__file__).name, **res}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
 with (_HERE / 'count.witness.json').open('w', encoding='utf-8') as _wf:
-    json.dump(q0_stamped({'scriptFile': Path(__file__).name, **res}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)
+    json.dump(_payload, _wf, indent=1, default=_mpf_strict_json_default)
 print(res)
