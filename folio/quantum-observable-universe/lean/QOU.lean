@@ -4784,6 +4784,7 @@ import QOU.Electromagnetism.CoherentCrossings
 import QOU.Electromagnetism.ChargeOnStrands
 import QOU.Electromagnetism.MasslessRow
 import QOU.Electromagnetism.StepsBetweenLetters
+import QOU.Electromagnetism.CommonTick
 import QOU.Electromagnetism.StatesOnCurves
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
