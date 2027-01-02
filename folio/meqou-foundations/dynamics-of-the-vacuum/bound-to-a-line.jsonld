@@ -17,7 +17,8 @@
     "papers/meqou-foundations/blocks/def-coherent-strands",
     "papers/meqou-foundations/blocks/def-hecke-strand",
     "papers/meqou-foundations/blocks/def-strand-degree",
-    "papers/meqou-foundations/blocks/def-strand-force"
+    "papers/meqou-foundations/blocks/def-strand-force",
+    "papers/meqou-foundations/blocks/thm-volume-form-root-of-q"
   ],
   "tags": [
     "hecke",

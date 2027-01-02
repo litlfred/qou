@@ -9,7 +9,7 @@ import QOU.StandardModel.MatterWithoutRoots
 
 * `bound_scales`: two strands of degrees `d`, `e` with trivial volumes and the charges `e m`, `-d m`. If they are bound to a line that crosses itself
   by `u`, then `(s ^ (d + e) * q) ^ 2 = 1` and `u ^ (2 d e (d + e) m²) = q ^ 2`. For `d + e` odd the squares can be left out.
-* `three_bound`: three strands with trivial volumes and total charge zero are never bound, if `u` and `q` have infinite order.
+* `three_bound`: three strands with trivial volumes and total charge zero are never bound, if `u` has infinite order and `q ^ 2 ≠ 1`.
 * `bound_of_one_scale`: in the Standard Model, one scale for the two self-crossings is enough.
 * `BoundAxioms`: the axioms of the Standard Model with the clause that `V` and `W` are bound to `L`.
 * `exists_bound_model`: the clause can be met, for every unit `u` of a field that is not a root of unity, with `q = u ^ (30 k²)`. The other
