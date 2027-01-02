@@ -5,16 +5,19 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-geometry-and-mass/blocks/conj-q-bkm",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-q-bkm",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:q-bkm",
-  "kind": "conjecture",
-  "title": "$q$-deformed Beale--Kato--Majda criterion",
+  "label": "prop:q-bkm",
+  "kind": "proposition",
+  "title": "The Beale--Kato--Majda criterion at finite rank",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-q-ns-nonlinear-uniqueness"
+    "papers/meqou-geometry-and-mass/blocks/def-q-navier-stokes"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-q-bkm"
   ],
   "tags": [
     "BKM",
@@ -22,7 +25,7 @@
     "vorticity",
     "regularity"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.q_bkm_criterion",
+  "leanRef": "qou:QOU.FluidDynamics.FiniteRankFlow.bkm_criterion",
   "text": "q-bkm-criterion.md",
   "provenance": "authored"
 }

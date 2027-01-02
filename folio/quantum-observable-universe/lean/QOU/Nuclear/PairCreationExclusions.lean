@@ -164,11 +164,10 @@ theorem mirrorW_not_gammaGamma (i : ℕ) : ¬ GammaGammaWord (mirrorW i) := by
 theorem writhe_mirrorW (i : ℕ) : writhe (mirrorW i) = 0 := by
   simp [writhe, mirrorW, sign]
 
-theorem altChar_mirrorW {R : Type*} [Field R] {q : R} (hq : q ≠ 0) (i : ℕ) :
+theorem altChar_mirrorW {R : Type*} [CommRing R] {q : R} (hq : IsUnit q) (i : ℕ) :
     altChar q (mirrorW i) = 1 := by
   simp [altChar, mirrorW]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (1) * (mul_inv_cancel₀ hq)
+  linear_combination Ring.mul_inverse_cancel q hq
 
 /-- The ruled grammar is not closed under the bar involution. -/
 theorem gammaGamma_not_bar_closed : ¬ ∀ w, GammaGammaWord w → GammaGammaWord (barW w) := by
@@ -323,18 +322,24 @@ survives any non-zero scalar (both flip) and any conjugation (characters are cla
 
 section Ordered
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 theorem passage_chi31_numerator_pos (q : F) : 0 < q ^ 6 - q ^ 4 + 1 := by
   nlinarith [sq_nonneg (q ^ 3 - q), sq_nonneg (q ^ 2 - 1), sq_nonneg q, sq_nonneg (q ^ 2),
     sq_nonneg (q ^ 3)]
 
-theorem passage_readingThree_mixed {q : F} (hq : 0 < q) (c : F) (hc : c ≠ 0) :
-    (0 < c * q ^ 3 ∧ c * (-(q ^ 6 - q ^ 4 + 1) / q) < 0) ∨
-      (c * q ^ 3 < 0 ∧ 0 < c * (-(q ^ 6 - q ^ 4 + 1) / q)) := by
+theorem passage_readingThree_mixed {q : F} (hq : 0 < q) (hqu : IsUnit q) (c : F) (hc : c ≠ 0) :
+    (0 < c * q ^ 3 ∧ c * (-(q ^ 6 - q ^ 4 + 1) * Ring.inverse q) < 0) ∨
+      (c * q ^ 3 < 0 ∧ 0 < c * (-(q ^ 6 - q ^ 4 + 1) * Ring.inverse q)) := by
   have hp := passage_chi31_numerator_pos q
   have h3 : 0 < q ^ 3 := pow_pos hq 3
-  have hneg : -(q ^ 6 - q ^ 4 + 1) / q < 0 := div_neg_of_neg_of_pos (by linarith) hq
+  have hinv : 0 < Ring.inverse q := by
+    by_contra hle
+    have h1 : q * Ring.inverse q ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq.le (not_lt.mp hle)
+    rw [Ring.mul_inverse_cancel q hqu] at h1
+    exact absurd h1 (not_le.mpr zero_lt_one)
+  have hneg : -(q ^ 6 - q ^ 4 + 1) * Ring.inverse q < 0 :=
+    mul_neg_of_neg_of_pos (by linarith) hinv
   rcases lt_or_gt_of_ne hc with h | h
   · exact Or.inr ⟨mul_neg_of_neg_of_pos h h3, mul_pos_of_neg_of_neg h hneg⟩
   · exact Or.inl ⟨mul_pos h h3, mul_neg_of_pos_of_neg h hneg⟩

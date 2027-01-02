@@ -334,7 +334,7 @@ def main() -> int:
     wb.add_data("open_residue", "one universal constant π²/3 (T_w Frobenius "
                 "normalization) + the x→1⁻ edge; block stays kind:conjecture")
     wb.add_data("verdict", verdict)
-    out = wb.save()
+    out = wb.save(extra={"q0Anchor": "independent", "q0AnchorReason": "analytic dilogarithm asymptotics at synthetic toy parameter Q0=1.11; never reads substrate q0 pin"})
     print(f"\n witness → {out.name}")
     return 0
 

@@ -76,8 +76,7 @@ The single-gen binding correction $\tfrac{\alpha}{2} \sum_i \ln\bigl(\hat V_i^{\
 at the archimedean specialization with real $q_0$ and real $\hat V_i$,
 this equals $\alpha \sum_i \ln|\hat V_i^{\mathrm{full}}|$)
 with the chosen scale $\alpha = m_e \cdot 8G$ ([Borromean energy scale](#def:binding-scale-catalan))
-takes $\rho_K$ to ${{ qou.computations.rho-k-graded-atomic-mass.data.mean_abs_err_pct | precision: 2 }}\%$ mean error across $Z = 1..10$
-([atomic braid mass](#sec:atomic-braid-mass-foundations)). The pair-gen and
+takes $\rho_K$ to ${{ qou.computations.rho-k-graded-atomic-mass.data.mean_abs_err_pct | precision: 2 }}\%$ mean error across $Z = 1..10$. The pair-gen and
 higher pieces require the proper Wedderburn-coupling structure
 (open work; see [graded ρ_K expansion](#rem:rho-k-graded-expansion)).
 

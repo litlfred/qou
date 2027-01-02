@@ -434,7 +434,7 @@ def main() -> int:
         ],
     )
 
-    out = wb.save()
+    out = wb.save(extra={"q0Anchor": "independent", "q0AnchorReason": "exact symbolic rational Hecke character bridge-factor check over indeterminate q; never reads q0"})
     print()
     print(f"  ✓ Witness: {out.name}")
     return 0 if all_validated else 1

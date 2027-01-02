@@ -1,5 +1,4 @@
 {
- "scriptFile": "bring_map_hodge_probe.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "finite combinatorics; never reads q0",
  "S": [
@@ -27,5 +26,12 @@
  "b1_from_ranks": 8,
  "harmonic_have_zero_vorticity": true,
  "harmonic_are_coclosed": true,
- "nonzero_eigen_gap_note": "kernel = harmonic 1-cochains; every other eigenvalue of Delta_1 is > 0"
+ "nonzero_eigen_gap_note": "kernel = harmonic 1-cochains; every other eigenvalue of Delta_1 is > 0",
+ "scriptFile": "bring_map_hodge_probe.py",
+ "scriptHash": "014b489e7ba1",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "python",
+ "computedAt": "2027-01-02T10:58:29.360776+00:00",
+ "durationMs": 0
 }

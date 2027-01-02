@@ -12,7 +12,7 @@
   ],
   "label": "rem:instanton-on-shell",
   "kind": "remark",
-  "title": "On-shell simplification: instanton backgrounds",
+  "title": "The Yang--Mills functional on an instanton background",
   "uses": [
     "papers/meqou-foundations/blocks/def-categorical-lagrangian",
     "papers/meqou-foundations/blocks/prop-categorical-self-duality"

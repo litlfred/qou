@@ -1236,7 +1236,7 @@
         "computations/gram-h3-symbolic-regression.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts"
       ],
       "scriptExists": true
     },
@@ -1246,8 +1246,8 @@
         "computations/gram-matrix-dual.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts",
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts"
       ],
       "scriptExists": true
     },
@@ -2708,7 +2708,7 @@
         "computations/probes/gram-h3-convention-frame-probe.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix-spectra.ts"
       ],
       "scriptExists": true
     },
