@@ -14,3 +14,5 @@ Library modules in topic `HeckeTemperleyLieb` with no block in the paper: 520 ne
 - 2027-01-01: claimed by the thread "Write paper blocks for the physics clusters" (after qou-1j0b). Same process: sort, search the paper first, write only real results, label helpers internal.
 
 - 2027-01-02, group 1: branch claude/hecke-kg-backfill-1-2027-01-01, four results on the Jones and Alexander polynomials of closed braids, 16 internal labels. Checks pass. The PR waits for the owner. The unit circle bound is Stoimenow math/0606435v2, Theorem 7.4, and the page credits it. He also published the correction of Jones 1985, Corollary 24 (math/0110016); the page does not mention that corollary, because the printed page could not be read. Left for group 2: JonesClosedBraidDegree (Theorem 5), JonesSixthRoot, JonesFourthRootLinks, JonesFourBraid (Theorem 22), ClosedBraidLinearInvariant.
+
+Group 2 (2027-01-02, PR 22737, on top of PR 22730): jones-value-of-a-link-at-i, jones-test-against-the-mirror-image, jones-relation-for-closed-four-braids, loop-value-at-a-level-is-rigid. 204 supporting files labelled internal, about 200 of them in bulk by title and imports.
