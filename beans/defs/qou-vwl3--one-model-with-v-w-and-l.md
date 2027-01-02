@@ -763,3 +763,8 @@ _2027-01-02T15:40:07Z_ — Option T (surface of the strands), draft #22926: p_1 
 ## 2027-01-02, about 20:30Z, swarm manager #2
 
 OWNER: "9 from the tertrahedera symmetries that we need to rotate through?" and "during a folding computaiton for example / non-abelan stokes computaiton". Counts (exact): two joined tetrahedra have 9 edges (5 folds and 4 glued edges in a net), 10 after the 2-3 move; a third-turn gives orbits 3,3,3 and 1,3,3,3, a five-turn on five corners 5,5. A fold supplies an order of the edges, which the earlier note lacked. Against: gauge removes a spanning tree of 4 edges, leaving 5 and 6 independent loops; no page gives the cost q^2 per step; no reason for the product. Reading NOT independently checked. Test given to session_01EucfRpmx5vQ5s5BZrP4uTV, after the pressure note.
+
+## 2027-01-02, about 20:35Z, swarm manager #2
+
+OPTION T (surface), #22926 at 6a86f2ca01, NOT yet read: the datum (V_i, L_i) does not require the Bring curve. p_1 = 0 follows from S1; the vanishing of p_2 and p_3, the wish for a curve and the symmetry S_N are chosen. Strands 3 and 2 allow a family with two free parameters; Bring is the member with the most symmetry. A closed surface gives no overall strength (determinant 1). A bridge to 3+1 dimensions needs a self-dual two-form as a new axiom; then 1/alpha = Im tau = 1.339 or 0.933, excluded. [9][10] is not in the conductance of the closed surface. Second reader asked.
+Texts A and B: page request #22925 at febf888403; owner already said yes to both; checker reads the page version.
