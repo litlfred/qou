@@ -396,3 +396,8 @@ Derivation attempt, NOT CHECKED, sent to two sessions: one generation is the ext
 q-integers: prop koszul-dirac item 2, (d + partial)^2 = r^(N-1)[N]_q on N Hecke strands.
 Gaps: legs as Hecke strands (gl or so type); why alpha is the share of one pair; factor q; the value was known beforehand.
 Dropped: charge as the "+1": charge Q gives [k][k+Q], against Q^2 (Lean ChargedSphereLevels, #22803 head 555b849b60). D^2/D^4 minimum picks no level without a chosen number.
+
+## 2027-01-02 12:50Z, swarm manager #2
+
+Owner: "teisted dirac is what we use for non-anelian stokes on tetrahedra too". Geometric reading, NOT CHECKED beyond counting: letters of E = W + V are the corners of two tetrahedra glued on a triangle (W = the 3 shared corners, V = the 2 tips); edges = pairs of letters; the two tetrahedra have 9 edges, all coloured; the tenth edge, tip to tip, is V V, colourless (the charged lepton), and is the edge the 2-3 move adds. Adding a tenth strand to nine changes the weight [n-1]/[n] to [n]/[n+1] by 1/([9][10]). Open: whether the edges are Hecke strands, which process, factor q. Two sessions asked.
+Theorem (draft #22845, session_01EucfRm6QEdDzqJjxFoTDu5, checker asked): a probe around all strands of a body sees only its label; what happens inside cancels from the ratio. For charge, confinement is not needed. It fails for a probe of one part. It gives no value and does not explain why the sum for 1/alpha is finite (the rest term 2(q + 1/q - 2) > 0 does, for the vacuum loops).
