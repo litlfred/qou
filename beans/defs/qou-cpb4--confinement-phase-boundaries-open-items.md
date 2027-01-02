@@ -22,3 +22,7 @@ Done when each item is proved, refuted, or restated as its strongest true form.
 ## 2027-01-02, about 22:25Z, swarm manager #2
 
 Cut 11 (#22936, head 7db5035657, with the second reader) closes the page prop:shell-closure-stability, from which conj:confinement-phase-boundaries took the definition of the stability index; the conjecture now defines it itself. Two of the three parts of its item 4 cannot stand as written: idle strands leave the trace unchanged on the boundary too, and the rise of the index was argued for only under an assumption that excludes it. Rewording of item 4 goes to the owner as a card after the reading. The conjecture stays open, and so does this bean.
+
+## 2027-01-02, about 23:20Z, swarm manager #2
+
+OWNER CARD: remove item 4 of conj:confinement-phase-boundaries: "Yes, remove point 4 (Recommended)". The conjecture stays OPEN with items 1, 2, 3 and 5. Why item 4 went: (1) idle strands preserve the Markov trace wherever it is defined, also on the boundary; (2) the stability index cannot rise when an electron only adds constraints; (3) replacing one strand by the braid of its constituents changes the trace, 1 to 1 - (q^2-1)^4 (q^4+q^2+1)/(q^4 (q^2+1)^2) in the simplest case (0.99856 at q0; second reader and manager recomputed it). The book uses "unfolding" for both (1) and (3). Goes into #22936. rem:confinement-category-markov-functor needs its own correction, draft asked.
