@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T01:12:18Z",
- "generatedBy": "preview-index.yml run 53227625881",
+ "generatedAt": "2027-01-02T01:15:37Z",
+ "generatedBy": "preview-index.yml run 53227987931",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1064,27 +1064,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20395,
-   "title": "Skein: restate the remaining (J) blocks in (H) (qou-8bxv, part 2)",
-   "stage": "ready",
-   "labels": [],
-   "head": "71b6b08a786998e5c2985df44fc69f7520d9d281",
-   "branch": "claude/skein-h-rest-2026-12-27",
-   "updatedAt": "2026-12-29T09:16:29Z",
-   "createdAt": "2026-12-27T03:16:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    },
    "checks": {
     "preflight": "ok",
