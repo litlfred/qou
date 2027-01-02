@@ -73,7 +73,7 @@ The loops around the three points move the roots as `σ`, `ε` and `δ` do, up t
 | uniqueness, genus, same curve as the power sums | proved, with the cited theorem of Riemann |
 | the base curve `M_0` of the model is this surface | **chosen.** No axiom connects the two |
 
-**The crossing of order 2.** The crossing of the model has the eigenvalues `q` and `−1/q`. Their ratio is `−q²`, so its square is a plain number only if `q² = ±1`, and it has order 2, up to a number, only if `q² = 1`. At other `q` the crossing gives no cone point. But the surface does not need one: leave the branch point of the crossing out, take the cover given by the permutations, and fill the holes. The result is the same surface. So the premise is "only the places of the letters count". It is not a condition on `q`.
+**The crossing of order 2.** The crossing of the model, without its scale, obeys `σ² = (q − 1/q)σ + 1`. Its square is a plain number only if `q = 1/q`, that is `q² = 1`, since `σ` itself is no number. At other `q` the crossing gives no cone point. But the surface does not need one: leave the branch point of the crossing out, take the cover given by the permutations, and fill the holes. The result is the same surface. So the premise is "only the places of the letters count". It is not a condition on `q`.
 
 **Compared with the page.** Step 5 of `chi-minus-six-chain` has two choices: `S_5` acts freely on a map, and the genus is the least possible. The first remains here. It is the exchange of unlike letters together with "only places count". The second is replaced by the one-parameter family.
 
