@@ -54,12 +54,12 @@ M1 and M2 are not derived, and `def:categorical-lagrangian` uses the integral. S
 |---|---|---|---|---|
 | 1 | counit | 20480 | 256 | all 256 |
 | 1 | integral | 660 | 4 | all 256 |
-| 1.11 | counit | 21634 | 230 to 365 | all 256 |
-| 1.11 | integral | 652 | 3.2 to 5.3 | all 256 |
+| 1.11 | counit | 21634 | 214 to 392 | all 256 |
+| 1.11 | integral | 652 | 2.9 to 5.7 | all 256 |
 | 1.3 | counit | 19300 | 538 | all 64 |
 | 1.3 | integral | 377 | 12.4 | all 64 |
 
-So in both forms least action alone joins these nucleons. They have 14 crossings against 12 apart, so "crossings first" keeps them apart, and it is needed in both forms. The colour crossing is unscaled here; its scale changes the values of words with non-zero writhe by a power of q^{1/3}, about 7 % at most at q = 1.11, and no comparison.
+So in both forms least action alone joins these nucleons. They have 14 crossings against 12 apart, so "crossings first" keeps them apart, and it is needed in both forms. The colour crossing is scaled as in `def:labelled-mass-trace`.
 
 ## 4. The second label of colour
 
