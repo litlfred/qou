@@ -581,6 +581,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Jones 1987 ────────────────────────────────────────────────
   { id: "jones1987" },
 
+  // ── Mroczkowski 2021 — roots of unity as zeros of Jones polynomials ──
+  { id: "mroczkowski2021" },
+
   // ── Birman and Lin 1993 ───────────────────────────────────────
   { id: "birmanlin1993" },
 

@@ -393,8 +393,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T10:54:51.182874+00:00",
+ "computedAt": "2027-01-02T01:05:27.574584+00:00",
  "scriptFile": "placement_probe.py",
- "scriptHash": "49a4b57c3f9b",
- "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
+ "scriptHash": "a50206ea0cd0",
+ "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009"
 }

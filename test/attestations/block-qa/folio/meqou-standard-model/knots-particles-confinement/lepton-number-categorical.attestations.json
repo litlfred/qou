@@ -611,6 +611,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "76f6b93df552",
+          "ts": "903a290f3055",
+          "lean": "5abbe431aefc",
+          "lean_statement": "6b16b7fd94e7"
+        },
+        "result": "pass",
+        "evidence": "Verified def:lepton-number-categorical, prop:lepton-number-additive, and prf:lepton-number-additive against KnotsParticlesConfinement.LeptonNumberCategorical (Lean v4.35 EXIT 0, 36/36 decls bad=0, standard axioms only): LeptonNumber sums leptonCharge (+1 lepton, -1 antilepton, 0 other) over Multiset (Particle Lambda H); item 1 = leptonNumber_add + leptonNumber_bar; item 2 = leptonNumber_beta + leptonNumber_emit; item 3 = leptonNumber_path.",
+        "notes": "Train 12 salvage of #21498 (owner card 2026-12-29 'Sum over the particles').",
+        "reviewed_at": "2027-01-02T00:48:00.000Z",
+        "reviewed_sha": "40f6511bbf9e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -644,6 +662,24 @@
           "agent_skill": "local/qa-agent-drain-heuristic",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "76f6b93df552",
+          "ts": "903a290f3055",
+          "lean": "5abbe431aefc",
+          "lean_statement": "6b16b7fd94e7"
+        },
+        "result": "pass",
+        "evidence": "Verified def:lepton-number-categorical, prop:lepton-number-additive, and prf:lepton-number-additive against KnotsParticlesConfinement.LeptonNumberCategorical (Lean v4.35 EXIT 0, 36/36 decls bad=0, standard axioms only): LeptonNumber sums leptonCharge (+1 lepton, -1 antilepton, 0 other) over Multiset (Particle Lambda H); item 1 = leptonNumber_add + leptonNumber_bar; item 2 = leptonNumber_beta + leptonNumber_emit; item 3 = leptonNumber_path.",
+        "notes": "Train 12 salvage of #21498 (owner card 2026-12-29 'Sum over the particles').",
+        "reviewed_at": "2027-01-02T00:48:00.000Z",
+        "reviewed_sha": "40f6511bbf9e",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
         }
       }
     ],

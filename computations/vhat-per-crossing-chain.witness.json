@@ -178,13 +178,13 @@
     "neutron_product_genuine": "0.987743688115809571634020165501294982055048759062591033486346"
   },
   "verdict": "V\u0302_i = z\u00b7a_i + b_i is DERIVED from the standard-channel Hoefsmit seminormal rep with zero free parameters (Markov trace of the per-generator reduced element). It DIFFERS for proton vs neutron (p/n signal present in quark-pair crossings). PRODUCTION's vertex_volume is a DIFFERENT object (W-weighted 3-channel sum), NOT the genuine per-generator Markov-trace factor \u2014 flagged RED.",
-  "timestamp": "2026-12-23T11:31:23+00:00",
+  "timestamp": "2027-01-02T01:05:10+00:00",
   "scriptFile": "vhat_per_crossing_chain.py",
-  "scriptHash": "e69d252605cc",
-  "scriptCommitSha": "175ecdd70df9faf8f25e1ba6dd4346f0572a2860",
-  "commitSha": "175ecdd70df9faf8f25e1ba6dd4346f0572a2860",
+  "scriptHash": "fb514f5bc82e",
+  "scriptCommitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
+  "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "engine": "python",
-  "computedAt": "2026-12-23T11:31:23.071414+00:00",
+  "computedAt": "2027-01-02T01:05:10.841101+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -205,6 +205,7 @@ import MathlibExt.CategoryTheory.MultiplicityTrace
 import MathlibExt.CoxeterChamber.Tits
 import MathlibExt.CoxeterChamber.TwoInvolutions
 import MathlibExt.DualTrace
+import MathlibExt.GradedModuleCat
 import MathlibExt.HyperbolicReflection.Wall
 import MathlibExt.HyperbolicReflection.Triangle
 import MathlibExt.CrossedGroupoidDefinitions
@@ -937,6 +938,7 @@ import HeckeTemperleyLieb.JonesFourBraidExample
 import HeckeTemperleyLieb.JonesFourthRoot
 import HeckeTemperleyLieb.JonesFourthRootLinks
 import HeckeTemperleyLieb.JonesKnotModEight
+import HeckeTemperleyLieb.JonesPrimePowerLevel
 import HeckeTemperleyLieb.JonesNormalisation
 import HeckeTemperleyLieb.JonesSixthRoot
 import HeckeTemperleyLieb.JonesThreeBraid
@@ -2948,6 +2950,7 @@ import QOU.BraidsAndKnots.CasimirPairRest
 import QOU.BraidsAndKnots.CasimirPairShift
 import QOU.BraidsAndKnots.CemeteryGroupInduction
 import QOU.BraidsAndKnots.ChiralTwistTransfer
+import QOU.BraidsAndKnots.Clasper.AugmentationFiltration
 import QOU.BraidsAndKnots.Clasper.CommutatorTree
 import QOU.BraidsAndKnots.Clasper.FilteredUnits
 import QOU.BraidsAndKnots.ClosedFormInterfaceFactors
@@ -4850,7 +4853,6 @@ import QOU.InformationTheory.QGLPolyJetAndBringGaugeBridges
 import QOU.InformationTheory.QGameOfLife
 import QOU.InformationTheory.QGeometricLanglands
 import QOU.InformationTheory.QouPNeqNp
-import QOU.InformationTheory.QuantumComputationalUniversality
 import QOU.InformationTheory.ReebTuringClassical
 import QOU.InformationTheory.ReversibleHistoryMap
 import QOU.InformationTheory.SkeinGradeConnective
@@ -6109,6 +6111,7 @@ import QOU.Nuclear.OctahedralShelling
 import QOU.Nuclear.CellWeightShelling
 import QOU.Nuclear.IsospinCellWeight
 import QOU.Nuclear.BondGraphUndetermined
+import QOU.Nuclear.BraidWordsNoDirection
 import QOU.Nuclear.BraidingTraceForcesGibbs
 import QOU.Nuclear.LocalBondRuleBudget
 import QOU.Nuclear.ReciprocalReductionSymmetric
@@ -6346,6 +6349,8 @@ import QOU.Nuclear.LayerSpacingExactLadder
 import QOU.Nuclear.LayerSpacingShellQuantum
 import QOU.Nuclear.ClockRateReebStep
 import QOU.Nuclear.IsospinChannelGapRate
+import QOU.Nuclear.SmoothingIndependence
+import QOU.Nuclear.SmoothPartByLimits
 import QOU.Nuclear.SmoothingWidth
 import QOU.Observations.AngleStructureExistence
 import QOU.Observations.AngleStructureFeasibility
@@ -18716,3 +18721,13 @@ import QOU.BringsSurface.TileHolonomy
 import QOU.BringsSurface.PentagonTiles
 import QOU.BringsSurface.NeutralTiles
 import QOU.BringsSurface.TwistedTile
+import QOU.PhotonReading
+import QOU.Nuclear.BondCommutator
+import QOU.Nuclear.JoiningCost
+import QOU.Nuclear.TwoParticleReading
+import QOU.StandardModel.BraidWordNatural
+import QOU.StandardModel.OperatorChart
+import QOU.StandardModel.PhotonNatural
+import QOU.StandardModel.PhotonPassage
+import QOU.StandardModel.PhotonScale
+import QOU.StandardModel.PhotonVolume
