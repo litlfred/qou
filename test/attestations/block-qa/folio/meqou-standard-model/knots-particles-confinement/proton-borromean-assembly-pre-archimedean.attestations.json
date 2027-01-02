@@ -56,6 +56,21 @@
         },
         "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
         "evidence": "Only change since the last pass: link label conj:proton-borromean-assembly -> def:proton-borromean-assembly (owner's 2027-01-01 relabelling, PR 22527). Statement, proof and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "0f41dc3f7ce9",
+          "ts": "8a5e6ce64e0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s-c-gammav-volume-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T23:56:57.471256Z",
+        "reviewed_sha": "d8c63b79b3854ae08a138073e0605394423edd1b",
+        "evidence": "Stale cause: PR 19480 adds one sentence to the remark paragraph citing Lean quotientVolume_ΓVℂ_proved (QOU/Transcendental/MassTheory/KnotComplementVolume/MappingTorusLetterPoincare.lean: quotientVolume ΓVℂ = 2 * ENNReal.ofReal VOL_4_1; built with lake on v4.35, axioms propext/Classical.choice/Quot.sound), matching 'the same value is proved for the volume of H^3/Γ_V'. Items, preamble and proof are unchanged, so the earlier agreement check still holds; the remark still says the identity is not proved and names Γ_V, not m203."
       }
     ]
   }

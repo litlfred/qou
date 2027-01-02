@@ -56,6 +56,8 @@ def main() -> int:
     log(f"OUTCOME {'(i)' if mixed else '(ii)'}: {len(mixed)} mixed passing words: {mixed}")
     for p in passing:
         log(f"  {p}: dR = {rows[p]['dR']}")
+    from qou_substrate.precision import set_compute_dps as _set_dps
+    _set_dps(70)
     wb = WitnessBuilder("gg-two-orientations", engine="mpmath", output_dir=HERE)
     wb.add_assertion("T0_pure_powers_match_gg_symmetry", computed="1" if pure_ok else "0", expected="1",
                      source="V^m, Vbar^m pass iff 3|m")

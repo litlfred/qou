@@ -6,7 +6,7 @@ Per `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-reti
 restricted Frobenius integral factors through specific hyperbolic-knot
 ideals (e.g. 6_1 at k=3, the chirality channel)."
 
-Per conj:depth-stratified-frobenius-reciprocity, the FR pullback
+Per `depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F), the FR pullback
 modifies the Wedderburn weight at depth k via:
 
   ~w_λ^{(K_k*)} := dim_q²(λ) · |χ^λ(e_{K_k*})| /
@@ -31,7 +31,7 @@ knots K_3* ∈ {4_1, 5_2, 6_1} using the repo's canonical braid words
 from `_deprecated/hyperbolic_knot_db_extended.py`.
 
 Reference: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E),
-           conj:depth-stratified-frobenius-reciprocity.
+           `depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F).
 """
 
 from __future__ import annotations
@@ -594,8 +594,8 @@ def main() -> int:
                 r["B_AME_MeV"] = fmt_datum(B_emp, AME_SIG[atom])
                 r["ratio_pred_over_AME"] = fmt(ratio)
                 results[atom] = r
-                print(f"  {atom:<6} {r['A']:>3} {float(B_pred):>10.4f} "
-                      f"{float(B_emp):>10.4f} {float(ratio):>8.4f} "
+                print(f"  {atom:<6} {r['A']:>3} {mp.nstr(B_pred, 6):>10} "
+                      f"{mp.nstr(B_emp, 6):>10} {mp.nstr(ratio, 6):>8} "
                       f"{r['B_pred_sign']:>5}")
             ratios = [abs(mp.mpf(r["ratio_pred_over_AME"]))
                       for r in results.values()]
@@ -604,7 +604,7 @@ def main() -> int:
                 mom = rmax / rmin if rmin > 0 else mp.inf
                 signs_correct = all(r["B_pred_sign"] == "+"
                                     for r in results.values())
-                print(f"  max/min = {float(mom):.4f}, "
+                print(f"  max/min = {mp.nstr(mom, 6)}, "
                       f"signs +: {signs_correct}")
                 all_results[knot_name] = {
                     "per_atom": results,
@@ -672,9 +672,9 @@ def main() -> int:
     print(f"{'family':<18} {'baseline':>10} {'best knot':>10} {'best m/m':>10}")
     for fam, a in arms.items():
         tag = "  <- CANONICAL" if fam == PRIMARY_FAMILY else "  (comparison)"
-        print(f"  {fam:<18} {float(mp.mpf(a['baseline_variance_no_fr'])):>10.4f} "
+        print(f"  {fam:<18} {mp.nstr(mp.mpf(a['baseline_variance_no_fr']), 6):>10} "
               f"{str(a['best_knot']):>10} "
-              f"{float(mp.mpf(a['best_max_over_min'])):>10.4f}{tag}")
+              f"{mp.nstr(mp.mpf(a['best_max_over_min']), 6):>10}{tag}")
     arms_agree = (arms["molien"]["best_knot"]
                   == arms["dimq2_selfnorm"]["best_knot"])
     builder.add_data("arms_agree_on_best_knot", arms_agree)
@@ -683,7 +683,7 @@ def main() -> int:
     print("\n=== Summary: variance comparison (PRIMARY arm: "
           f"{PRIMARY_FAMILY}) ===")
     print(f"{'knot':<6} {'max/min':>10} {'signs +':>8} {'vs baseline':>14}")
-    print(f"  {'(none)':<6} {float(baseline):>10.4f} "
+    print(f"  {'(none)':<6} {mp.nstr(baseline, 6):>10} "
           f"{'(yes)':>8} {'baseline':>14}")
     best_knot = None
     best_mom = baseline
@@ -691,8 +691,8 @@ def main() -> int:
         mom = mp.mpf(r["max_over_min"])
         improvement = (baseline - mom) / baseline * 100
         sign = "+" if r["all_signs_correct"] else "-"
-        print(f"  {kname:<6} {float(mom):>10.4f} {sign:>8} "
-              f"{float(improvement):>+11.1f}%")
+        print(f"  {kname:<6} {mp.nstr(mom, 6):>10} {sign:>8} "
+              f"{mp.nstr(improvement, 4):>11}%")
         if r["all_signs_correct"] and mom < best_mom:
             best_mom = mom
             best_knot = kname
@@ -718,9 +718,9 @@ def main() -> int:
         other_fam = [f for f in WEIGHT_FAMILIES if f != PRIMARY_FAMILY][0]
         arm_note = (f" SECOND ARM ({other_fam}): best knot "
                     f"{arms[other_fam]['best_knot']} at "
-                    f"{float(mp.mpf(arms[other_fam]['best_max_over_min'])):.4f}× "
+                    f"{mp.nstr(mp.mpf(arms[other_fam]['best_max_over_min']), 6)}× "
                     f"vs its own baseline "
-                    f"{float(mp.mpf(arms[other_fam]['baseline_variance_no_fr'])):.4f}×; "
+                    f"{mp.nstr(mp.mpf(arms[other_fam]['baseline_variance_no_fr']), 6)}×; "
                     f"the two arms "
                     f"{'AGREE' if arms_agree else 'DISAGREE'} on the best "
                     f"knot. Both arms are reported because the R1/R2/R3 "
@@ -731,9 +731,9 @@ def main() -> int:
             verdict = (f"[PRIMARY ARM: {PRIMARY_FAMILY}, canonical per owner "
                        f"ruling 2026-09-05] FR conjecture {general_support} "
                        f"support: K_3* = {best_knot} (matches paper) is the "
-                       f"best candidate at {float(best_mom):.4f}× vs a no-FR "
-                       f"baseline of {float(baseline):.4f}× — an improvement of "
-                       f"{float(gain) * 100:.1f}%. {n_beating_baseline} of "
+                       f"best candidate at {mp.nstr(best_mom, 6)}× vs a no-FR "
+                       f"baseline of {mp.nstr(baseline, 6)}× — an improvement of "
+                       f"{mp.nstr(gain * 100, 4)}%. {n_beating_baseline} of "
                        f"{len(all_results)} candidates beat the baseline "
                        f"at all; the others make the cross-atom variance "
                        f"WORSE. The previously published 1.82× baseline was "
@@ -741,13 +741,13 @@ def main() -> int:
                        f"large apparent variance closure it implied was "
                        f"mostly a normalization artifact." + arm_note)
         else:
-            paper_str = (f"{float(mp.mpf(paper_knot_mom)):.3f}×"
+            paper_str = (f"{mp.nstr(mp.mpf(paper_knot_mom), 5)}×"
                           if paper_knot_mom else "n/a")
             verdict = (
                 f"[PRIMARY ARM: {PRIMARY_FAMILY}, canonical per owner ruling "
                 f"2026-09-05] FR conjecture {general_support} support: "
-                f"empirically best K_3* = {best_knot} ({float(best_mom):.3f}×, "
-                f"baseline {float(baseline):.4f}×); paper's named K_3* = "
+                f"empirically best K_3* = {best_knot} ({mp.nstr(best_mom, 5)}×, "
+                f"baseline {mp.nstr(baseline, 6)}×); paper's named K_3* = "
                 f"{paper_knot} gives {paper_str} (NOT empirically best under "
                 f"this arm). Paper's naming K_3* = 6_1 NOT validated by the "
                 f"FR-VARIANCE route under this weight family — note the "

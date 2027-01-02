@@ -26,3 +26,12 @@ Four alpha-decay rows that named the polar placement as a conjecture read Select
 barrier, and the three rows with the 30-subshell spectrum (polonium-210, the heavy cohort, the 24-decade cohort).
 
 **Afterwards (2027-01-01 23:36Z).** Carl chose to show both lithium-6 shapes in the twelve-reaction fusion row. Glued tetrahedra: 11 of 12 signs, median error 25.8 %, mean 42.1 %. Alpha plus deuteron: 12 of 12, 17.9 %, 21.3 %. Neither is preferred, and the row stays Selected. All numbers were already in `computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json`.
+
+## Added 2027-01-02: the distance bound (bean qou-pb35)
+
+`prop:polar-bound-not-fixed` (`QOU.Nuclear.PolarBoundFree`): for every bound there is a larger one for which the rule
+also works and gives another placement, so no bound is singled out. The four alpha-decay rows now list two placements
+of the daughter: the polar one with bound 135, and the radial one of the tetrahedral binding energy. In that binding
+energy the radial placement binds more: 1759.7 against 1696.4 MeV at Z = 90, A = 234. This does not decide between
+them, because the Lipkin-Nogami production calculation uses the polar one. Other calculations that use the polar
+placement are not changed. Numbers: `computations/probes/alpha_decay_shape_versions_probe.py`.

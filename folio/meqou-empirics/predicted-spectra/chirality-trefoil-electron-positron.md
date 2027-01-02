@@ -9,7 +9,7 @@ The antiproton is the mirror of the Borromean word with the dual strand weights 
 $$
   \bar{\mathfrak{p}}
   = 
-  [\bar u, \bar u, \bar d]_p \oplus \mathcal{L}_H ,
+  [\bar u, \bar u, \bar d]_p ,
 $$
 
 each quark an unknot strand whose weight is replaced by its dual, so :refterm[Coulomb charge]{#meqou-foundations:writhe-character} $Q(\bar{\mathfrak{p}}) = -1$. Reversing every crossing, $\sigma_i \mapsto \sigma_i^{-1}$, gives the mirror proton $\mathfrak{p}^{\sigma}$, the parity part of the antiproton; the Borromean word $(\sigma_0\sigma_1^{-1})^3$ is conjugate to its crossing reversal, so $\mathfrak{p}^{\sigma}$ has the proton's class and trace, and the antiproton differs from the proton only by its weights ([antiparticles from crossing reversal](#meqou-standard-model:prop:antiparticle-crossing-reversal)).

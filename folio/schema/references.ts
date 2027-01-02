@@ -366,6 +366,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "vaksman-korogodsky-1989" },
 
   // ── Koelink 1994 — E_q(2) and the Hahn–Exton q-Bessel function ──
+  { id: "koike1989" },
   { id: "koelink1994" },
 
   // ── Koelink–Swarttouw 1994 — q-Bessel zeros, q-Hankel transform ──
@@ -2479,6 +2480,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "reshetikhin-turaev1990" },
 
   { id: "turaev1988" },
+  { id: "turaev1988-solid-torus" },
+  { id: "hoste-kidwell1990" },
+  { id: "turaev1990-operator-invariants" },
+  { id: "ariki1994-semisimplicity" },
+  { id: "ariki-koike1994" },
+  { id: "morton-hadji2002" },
 
   { id: "faddeev-kashaev-volkov2000" },
 
@@ -4715,6 +4722,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cochran1985" },
   { id: "hoste1984" },
   { id: "murakami1986" },
+  { id: "gyoja1986" },
+  { id: "lascoux-thibon2001" },
+  { id: "schachinger2023" },
+  { id: "costantino-le2019" },
   { id: "carpi-gaudio-giorgetti-hillier2023" },
   { id: "giorgetti-yuan-zhao2024" },
   { id: "bohr1913" },

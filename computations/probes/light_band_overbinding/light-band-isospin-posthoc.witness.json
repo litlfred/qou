@@ -361,9 +361,13 @@
       ]
     }
   },
-  "engine": "python",
-  "computedAt": "2026-12-22T18:58:30.697340+00:00",
   "scriptFile": "posthoc_isospin_probe.py",
-  "scriptHash": "f20505365336",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "389e16190ce2",
+  "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+  "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T02:47:07.816162+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

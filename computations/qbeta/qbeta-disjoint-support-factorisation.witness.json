@@ -94,13 +94,17 @@
     "peak_A": 62
   },
   "provenance": {
-    "headSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
+    "headSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
     "producer": "computations/qbeta/qbeta_disjoint_support_factorisation_probe.py",
-    "elapsed_sec": 0.816
+    "elapsed_sec": 0.147
   },
-  "engine": "python",
-  "computedAt": "2026-12-23T06:44:58.349484+00:00",
   "scriptFile": "qbeta_disjoint_support_factorisation_probe.py",
-  "scriptHash": "6b8983ab46e2",
-  "commitSha": "c4fdff7b884727459921fe6a9747b10603c9b207"
+  "scriptHash": "d0f4eede990c",
+  "scriptCommitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "commitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T09:15:33.226228+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

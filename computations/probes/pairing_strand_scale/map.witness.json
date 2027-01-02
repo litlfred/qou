@@ -26,5 +26,12 @@
   "inside_1.026_1.093": false
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T03:00:09.400178+00:00",
+ "scriptHash": "a64c4466454d",
+ "commitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+ "scriptCommitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

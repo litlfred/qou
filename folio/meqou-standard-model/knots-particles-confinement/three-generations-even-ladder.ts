@@ -8,6 +8,7 @@ export default proposition({
   uses: [
     "meqou-foundations:def:brings-surface",
     "meqou-geometry-and-mass:prop:s5-equivariant-torus-knots",
+    "def:standard-model",
   ],
   authorNotes: [
     {
